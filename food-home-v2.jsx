@@ -2457,7 +2457,7 @@ function FoodEcosystem2() {
     {
       key: 'sense', marq: 'SËNSE · STUDIO', tag: 'Le studio créatif', name: 'SËNSE', logo: 'img/eco-v2/sense-noir.svg',
       disc: 'Stratégie · prod · amplif', line: 'La stratégie et la production derrière l’influence. Pensée, tournée, amplifiée.',
-      cta: 'Entrer dans le studio', href: 'https://sense.contact?utm_source=hivingfood&utm_medium=ecosysteme&utm_campaign=crosssell',
+      cta: 'Entrer dans le studio', href: 'https://www.sense.contact/agence-social-media-food/?utm_source=hivingfood&utm_medium=ecosysteme&utm_campaign=crosssell',
       stat: { to: 50, suf: '+', lbl: 'marques' },
       photos: [
         { src: 'img/eco-v2/sense-1.jpg', name: 'Kenzo' }, { src: 'img/eco-v2/sense-2.jpg', name: 'Kenzo' },

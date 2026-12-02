@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-02 · Maxime (avec Claude) · Bloc écosystème de l'accueil : la carte SËNSE pointe maintenant vers www.sense.contact/agence-social-media-food/ (au lieu de l'accueil sense.contact), mêmes paramètres utm. Modifié dans food-home-v2.jsx et food-home-v2.js. Aucune page ni URL modifiée.
+
 - 2026-11-30 · Maxime (avec Claude) · Ancien site sauvegardé sur la branche sauvegarde/ancien-site (copie de main au 30/11, à ne jamais modifier ni supprimer) avant le lancement du nouveau site par Victor. Nouvelle règle dans CLAUDE.md §7 : une refonte ne remplace que le design et les pages, jamais la data (médias, talents, api, redirections, validations, mentions légales).
 - 2026-11-10 · Maxime (avec Claude) · Formulaires : envoi possible par Google Workspace (SMTP) en plus de Resend. Les variables Vercel SMTP_USER (compte Google expéditeur) et SMTP_PASS (son mot de passe d'application) suffisent ; SMTP_HOST, SMTP_PORT et SMTP_FROM sont facultatives. Aucun DNS à changer. Ajout de la dépendance nodemailer (package.json), seule façon simple de parler SMTP depuis une fonction Vercel. Sans ces variables, Resend reste utilisé comme avant.
 - 2026-11-09 · Maxime (avec Claude) · Équipe d'agents complétée : 4 nouveaux sous-agents dans .claude/agents/ (creatif : visuels et concepts dans docs/creatif/ ; geo : visibilité dans les IA, test mensuel dans docs/geo/suivi.md ; analyste : rapport mensuel à partir des exports de docs/data/ ; veille : note mensuelle sourcée dans docs/veille/), guide docs/equipe-agents.md et section 9 du CLAUDE.md à jour. Branche modif/w2-agents, en attente de validation.
