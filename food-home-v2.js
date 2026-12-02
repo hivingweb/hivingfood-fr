@@ -4456,7 +4456,7 @@ function FoodEcosystem2() {
     disc: 'Stratégie · prod · amplif',
     line: 'La stratégie et la production derrière l’influence. Pensée, tournée, amplifiée.',
     cta: 'Entrer dans le studio',
-    href: 'https://sense.contact?utm_source=hivingfood&utm_medium=ecosysteme&utm_campaign=crosssell',
+    href: 'https://www.sense.contact/agence-social-media-food/?utm_source=hivingfood&utm_medium=ecosysteme&utm_campaign=crosssell',
     stat: {
       to: 50,
       suf: '+',
