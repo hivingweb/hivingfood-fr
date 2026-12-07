@@ -217,6 +217,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-off
 .resa .ok{display:none;grid-column:1/-1;background:var(--lime);color:var(--petrol);border-radius:16px;padding:20px;font-weight:700}
 .resa.sent form>*:not(.ok){display:none}.resa.sent .ok{display:block}
 .resa button{border:0;cursor:pointer}
+.resa-go{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+.resa-go .pill{font-size:13px;padding:14px 24px;color:#00363E}
+.resa-go span{font-size:13px;color:rgba(255,255,255,.7)}
 .hp{position:absolute;left:-9999px}
 /* bas de page commun */
 .foot{flex-direction:column;gap:14px}
@@ -264,31 +267,11 @@ if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/
 <h2 class="sec-h">Comment ça se passe</h2>
 <div class="st-how"><div><small>01</small><b>Vous choisissez</b><span>Le plateau, la date et la durée de votre tournage.</span></div><div><small>02</small><b>On confirme</b><span>On vérifie la disponibilité et on revient vers vous avec tous les détails.</span></div><div><small>03</small><b>Vous tournez</b><span>Le plateau est prêt à votre arrivée, il ne reste qu’à allumer les feux.</span></div></div>
 <p style="margin:18px 0 0;font-size:15px;color:#173f45">Besoin de conseils avant de réserver ? Lisez notre guide <a class="in" href="carnet/index.html#location-studio-cuisine-paris">location studio cuisine Paris</a>.</p>
-<section class="resa" id="resa"><div><span class="tg out">RÉSERVATION</span><h3>Réserver<br>un plateau.</h3><p class="lead2">Dites-nous ce que vous voulez tourner, on vous répond avec une confirmation de date.</p></div>
-<form id="rf" novalidate>
- <div class="full"><label id="lp">PLATEAU</label><div class="chips" role="radiogroup" aria-labelledby="lp"><label><input type="radio" name="plateau" value="Studio Pro" checked><span>Studio Pro</span></label><label><input type="radio" name="plateau" value="Studio Famille"><span>Studio Famille</span></label><label><input type="radio" name="plateau" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label></div></div>
- <label>DATE SOUHAITÉE<input type="date" name="date"></label>
- <label>DURÉE<select name="duree"><option>1 jour</option><option>2 jours</option><option>3 jours ou plus</option></select></label>
- <label>NOM<input name="name" autocomplete="name"></label>
- <label>ENTREPRISE<input name="company" autocomplete="organization"></label>
- <label class="full">EMAIL<input type="email" name="email" autocomplete="email"></label>
- <label class="full">VOTRE PROJET<textarea name="message" placeholder="Type de tournage, nombre de personnes, besoins particuliers"></textarea></label>
- <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
- <div class="send"><span class="err" role="alert"></span><button class="pill lime" type="submit">ENVOYER LA DEMANDE →</button></div>
- <div class="ok">Merci, votre demande est partie. On revient vers vous très vite pour confirmer la date.</div>
-</form></section>
+<section class="resa" id="resa"><div><span class="tg out">RÉSERVATION</span><h3>Réserver<br>un plateau.</h3><p class="lead2">La réservation se fait sur le site de Hiving Studio. Vous y indiquez le plateau, la date et votre projet, et vous recevez un devis.</p></div><div class="resa-go"><a class="pill lime" href="https://hivingstudio.fr/pages/devis.html" target="_blank" rel="noopener">DEMANDER UN DEVIS →</a><span>Ouvre hivingstudio.fr dans un nouvel onglet.</span></div></section>
 
 <footer class="foot"><span>© 2026 Hiving. Tous droits réservés.</span><nav class="fl" aria-label="Informations légales"><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Politique de confidentialité</a><button type="button" data-hf-consent-open>Gérer mes cookies</button><a href="studios.html">Nos studios</a></nav></footer>
 </div>
-<script>var rf=document.getElementById('rf'),rs=document.getElementById('resa');
-rf.addEventListener('submit',function(e){e.preventDefault();var f=rf,err=f.querySelector('.err'),em=f.email.value.trim();
- if(!f.name.value.trim()){err.textContent='Indiquez votre nom.';return}
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Adresse e-mail invalide.';return}
- err.textContent='';var d={type:'studio',plateau:f.plateau.value,date:f.date.value,duree:f.duree.value,name:f.name.value.trim(),company:f.company.value.trim(),email:em,message:f.message.value.trim(),website:f.website.value};
- /* format attendu par /api/brief (même envoi que le brief de l'accueil) */
- var api={type:'Production de contenus / studio',company:(d.company.length>1?d.company:(d.name.length>1?d.name:'Non précisé')),budget:'À définir',deadline:'Pas encore fixée',name:d.name,email:em,website:d.website,message:'Réservation studio\nPlateau : '+d.plateau+'\nDate : '+(d.date||'à définir')+'\nDurée : '+d.duree+(d.message?'\n\n'+d.message:'')};
- if(location.protocol!=='file:'){fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(api)}).then(function(r){if(!r.ok)throw 0;rs.classList.add('sent')}).catch(function(){err.textContent='L’envoi n’a pas marché, écrivez-nous à contact@hivingfood.fr.'})}
- else{var b='Plateau : '+d.plateau+'\nDate : '+(d.date||'à définir')+'\nDurée : '+d.duree+'\nNom : '+d.name+'\nEntreprise : '+d.company+'\nEmail : '+d.email+'\n\n'+d.message;location.href='mailto:contact@hivingfood.fr?subject='+encodeURIComponent('Réservation studio, '+d.plateau)+'&body='+encodeURIComponent(b);rs.classList.add('sent')}});</script><!-- ===== bouton « retourner où vous en étiez » (commun à toutes les pages) ===== -->
+<!-- ===== bouton « retourner où vous en étiez » (commun à toutes les pages) ===== -->
 <style>
 #hv-ret{all:unset;position:fixed;right:20px;bottom:20px;z-index:150;box-sizing:border-box;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:8px 10px 8px 8px;border-radius:999px;background:#00363E;color:#fff;font-family:Poppins,Helvetica,Arial,sans-serif;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(0,30,35,.22);transform:translateY(14px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
 #hv-ret.in{transform:none;opacity:1;pointer-events:auto}
