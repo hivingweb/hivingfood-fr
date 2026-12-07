@@ -1899,6 +1899,10 @@ rest();upd();tone();
 /* décor de l'accueil : graines, pictos et talents qui flottent doucement et s'écartent de la souris */
 (function(){
   const box=document.getElementById('hdeco'); if(!box) return;
+  /* les bulles de talents sont tirées au hasard parmi les 15 talents du roster, à chaque chargement de la page (même liste que le bandeau des talents) */
+  const T15=[['qistoh','Qistoh'],['drice','Dricecook'],['chester','Chester Foodies'],['bash','Cook With Bash'],['dorian','Dorian'],['andji','Andji'],['salur','Vincent Salur'],['swiss','Swiss Fit Cook'],['flo','By Flo'],['kilian','Kilian'],['timos','Timos'],['julios','Julios'],['chefologue','Le Chefologue'],['aleratable','Alex et Laura'],['abellini','Abellini']];
+  for(let i=T15.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[T15[i],T15[j]]=[T15[j],T15[i]]}
+  box.querySelectorAll('.ftal').forEach((fig,i)=>{const t=T15[i],im=fig.querySelector('img'),cap=fig.querySelector('figcaption');if(!t||!im)return;im.src='m/s/'+t[0]+'.webp';im.alt=t[1];if(cap)cap.textContent=t[1]});
   const els=[...box.querySelectorAll('.fd')].map((el,i)=>({el,x:+el.dataset.x,y:+el.dataset.y,r:+el.dataset.r||0,ph:i*1.73,ox:0,oy:0,t:el.classList.contains('ftal')}));
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let mx=-9999,my=-9999,t0=null;
