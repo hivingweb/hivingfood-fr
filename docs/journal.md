@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Maxime (avec Claude) · Formulaires (api/_mail.js) : les espaces du mot de passe d'application Google (SMTP_PASS, affiché par groupes de 4 lettres) sont retirés avant l'envoi. Variables SMTP_USER / SMTP_PASS prévues en variables partagées de l'équipe Vercel, reliées aux 3 sites.
+
 - 2026-12-07 · Maxime (avec Claude) · Bloc écosystème de l'accueil : le lien vers www.sense.contact/agence-social-media-food/ perd ses paramètres utm (aucun outil de mesure ne les lit sur sense.contact) ; un lien propre compte mieux pour le référencement de SËNSE. Modifié dans food-home-v2.jsx et food-home-v2.js.
 
 - 2026-12-02 · Maxime (avec Claude) · Bloc écosystème de l'accueil : la carte SËNSE pointe maintenant vers www.sense.contact/agence-social-media-food/ (au lieu de l'accueil sense.contact), mêmes paramètres utm. Modifié dans food-home-v2.jsx et food-home-v2.js. Aucune page ni URL modifiée.
