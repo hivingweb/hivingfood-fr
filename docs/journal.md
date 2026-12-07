@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette », les trois pastilles au-dessus du titre (FOOD, NOS CAMPAGNES, 7 ÉTAPES) sont retirées. Le burger prend la place gagnée.
+
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette » sur une fenêtre réduite d'ordinateur. Le burger était calculé trop petit, avec les couches et les bulles tassées et beaucoup de vide. Il grossit maintenant tant que les bulles tiennent sur les côtés et il est centré dans la place libre. Sous 1000 px de large, les bulles passent en version courte (pastille et nom) et les traits sont plus courts.
 
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette » mise à la DA Hiving. Le mot « recette » du titre est dans un bloc vert lime penché, le texte suit la logique une phrase en gras puis une phrase en gris, et les 7 étapes sont des bulles blanches arrondies (pastille lime numérotée, nom, ingrédient, chevron). Le fond, les traits et le reste de la page ne changent pas.
