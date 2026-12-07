@@ -771,7 +771,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   <div style="display:flex;gap:8px;"><a class="pill lime" href="#table">CONTACT</a></div>
 </header>
 
-<div class="scroll" id="recette" style="height:232vh">
+<div class="scroll" id="recette" style="height:250vh">
   <div class="stage" id="stage">
     <img class="pic ecl" id="eclImg" src="burger-eclate.webp" alt="Le burger Hiving éclaté, ingrédient par ingrédient">
     <div class="diag" id="diag" data-m="3" data-h="2"><svg id="dsvg" aria-hidden="true"></svg><div class="dhead" id="dhead" data-h="2"><div class="dh-tags"><span class="tg lime">FOOD</span><span class="tg navy">NOS CAMPAGNES</span><span class="tg out">7 ÉTAPES</span></div><span class="tg out dh-old">LA RECETTE</span><span class="dh-no">RECETTE N°01</span><h2>Notre recette</h2><div class="dh-txt"><p class="dh-s">Chaque campagne se monte comme un burger, couche par couche.</p><p class="dh-p">Du brief jusqu’aux résultats, voici les 7 étapes qu’on suit pour réaliser la vôtre.</p></div><div class="dh-meta"><span>7 ingrédients</span><span>Pour 1 marque</span><span>Servi par 1 talent</span></div><small>Cliquez sur une étape ou continuez à défiler</small></div><div class="dhint">Cliquez sur une étape ou continuez à défiler</div><div class="dleg" id="dleg"></div></div>
@@ -1014,9 +1014,9 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   // Timelines en « unités de scroll » : l'accueil jusqu'à la planche, puis l'assiette à la fin
   const T = { hero:[0.3, 0.8], v1:[0.35, 1.9], home:[0.02, 0.16], vh:[0.07, 1.2], flo:[0.12, 0.16], toEcl:[1.205, 1.24], diag:[1.3, 1.7], end:1.75 };
   const T2 = { v2:[-1.0, 0.95], spot:[0.85, 1.2], fin:[1.05, 1.75], end:2.05 };
-  // Vitesse de la transition accueil → planche : TR = part du scroll qu'elle prend (1 = longueur d'origine, 0.65 = 35 % de scroll en moins).
+  // Vitesse de la transition accueil → planche : TR = part du scroll qu'elle prend (1 = longueur d'origine, 0.8 = 20 % de scroll en moins).
   // La suite (fiche recette) garde sa longueur. Si on change TR, recalculer la hauteur de #recette : 100 + (1.24 × TR + 0.51) × 100 vh.
-  const TR = 0.65, TCUT = T.toEcl[1], TS = TCUT * TR + (T.end - TCUT);
+  const TR = 0.8, TCUT = T.toEcl[1], TS = TCUT * TR + (T.end - TCUT);
   const uOfP = (p) => { const s = p * TS; return s < TCUT * TR ? s / TR : s - TCUT * TR + TCUT; };
   const pOfU = (u) => (u < TCUT ? u * TR : u - TCUT + TCUT * TR) / TS;
   const last = { v1:-1, v2:-1, vh:-1 };
