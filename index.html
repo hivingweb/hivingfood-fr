@@ -1536,7 +1536,9 @@ row.addEventListener('touchstart',function(){hold=Infinity},{passive:true});row.
 row.addEventListener('wheel',function(){stop(2500)},{passive:true});
 b.querySelectorAll('.pj-b').forEach(function(x){x.addEventListener('click',function(){var c=row.querySelector('.pj');var w=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(row).columnGap||0):300;stop(3500);var to=row.scrollLeft+(+x.dataset.d)*Math.max(w,Math.floor(row.clientWidth*0.8/w)*w);if(to<0){row.scrollLeft+=half();to+=half()}row.scrollTo({left:to,behavior:'smooth'})})});
 /* une video ne joue que lorsqu'elle est a l'ecran */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.4});
+/* les videos demarrent l'une apres l'autre (une toutes les 140 ms) : en lancer 6 d'un coup bloquait l'affichage pendant ~55 ms au scroll */
+var vq=[],vt=0;function vnext(){vt=0;var v=vq.shift();if(!v)return;if(v._on){var p=v.play();if(p&&p.catch)p.catch(function(){})}vt=setTimeout(vnext,140)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v._on=true;if(vq.indexOf(v)<0)vq.push(v);if(!vt)vt=setTimeout(vnext,0)}else{v._on=false;v.pause()}})},{threshold:.4});
 b.querySelectorAll('video').forEach(function(v){io.observe(v)});
 dispatchEvent(new Event('resize'));
 })();
