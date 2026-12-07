@@ -1,0 +1,140 @@
+/* ESSAI : mode nuit de l'accueil. Chargé seulement par index.html, actif seulement avec la classe "nuit" sur <html>.
+   1re partie écrite à la main. 2e partie fabriquée par docs/outils/nuit-accueil.pl à partir des styles de index.html :
+   à refaire si les styles de l'accueil changent. */
+html.nuit{--deep:#070F1B}
+/* le burger, les images de la transition et les vidéos d'ingrédients ont un fond clair intégré :
+   on garde un halo clair derrière eux, comme un projecteur, et tout le reste passe en bleu nuit */
+html.nuit .stage{background:radial-gradient(ellipse 50vmin 50vmin at 50% 62%,#F6F3EC 0,#F6F3EC 52%,#0B1626 100%)}
+html.nuit .corner.vid{mix-blend-mode:normal;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 100%);mask-image:radial-gradient(closest-side,#000 58%,transparent 100%)}
+html.nuit .diag[data-m="3"]::before{background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/48px 100%}
+html.nuit .diag svg line,html.nuit .diag svg polyline,html.nuit .diag svg path.cv{stroke:#7FA3C7}
+html.nuit .diag svg circle{fill:#7FA3C7}
+html.nuit .dhead h2 .hl{color:var(--n-ink)}
+html.nuit body.at-foot .top{background:rgba(11,22,38,.94)!important}
+/* le haut de page reste un plan de travail clair (ses images ont un fond blanc intégré) : on y remet les couleurs de jour */
+html.nuit .home,html.nuit #stage2{--petrol:#00363E;--petrol2:#0B4650;--mute:#5A6383;--line:rgba(0,54,62,.14);--paper:#F6F3EC;--paper2:#fff;--n-bloc:#00363E;--n-card:#fff;color:#00363E}
+html.nuit .home .pill:not(.lime),html.nuit #stage2 .pill:not(.lime){border-color:rgba(0,54,62,.26)}
+html.nuit .pg:nth-child(even),html.nuit .mq-sec{background:var(--paper2)}
+html.nuit .top .logo img{filter:brightness(0) invert(1)!important}
+/* partie automatique */
+html.nuit .home-t span{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .ftal figcaption{background-color:var(--n-bloc)}
+html.nuit .pill.lime{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .dlab .n span{background-color:var(--n-bloc)}
+html.nuit .foot{background-color:var(--n-bloc)}
+html.nuit .foot-soc a:hover{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .foot-soc svg path[fill="#00262C"]{fill:#fff}
+html.nuit .final.cl .pill:not(.lime){border-color:rgba(255,255,255,.26)}
+html.nuit .final.cl .tg.out{border-color:rgba(255,255,255,.26)}
+html.nuit .spot i{border-color:rgba(255,255,255,.26)}
+html.nuit .spk{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .spk:nth-of-type(even){background-color:var(--n-bloc)}
+html.nuit .spot span{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .pg-k span{background-color:var(--n-bloc)}
+html.nuit .pg-foot{border-color:rgba(255,255,255,.26)}
+html.nuit .road .g{stroke:rgba(255,255,255,0.08)}
+html.nuit .rs i{border-color:rgba(255,255,255,.26)}
+html.nuit .rs.on i{background-color:var(--n-bloc)}
+html.nuit .tal img{background-color:var(--n-card)}
+html.nuit .tal figcaption{border-color:rgba(255,255,255,.26)}
+html.nuit .card{background-color:var(--n-card)}
+html.nuit .tsw button{border-color:rgba(255,255,255,.26)}
+html.nuit .tsw button.on{background-color:var(--n-bloc)}
+html.nuit .crew figcaption{background-color:var(--n-bloc)}
+html.nuit .mq figure{background-color:var(--n-card)}
+html.nuit .tk{background-color:var(--n-card)}
+html.nuit .tk-h{border-color:rgba(255,255,255,.26)}
+html.nuit .rcp{background-color:var(--n-card)}
+html.nuit .rcp-h{border-color:rgba(255,255,255,.26)}
+html.nuit .rcp ul li{border-color:rgba(255,255,255,.26)}
+html.nuit .rcp ol li:before{background-color:var(--n-bloc)}
+html.nuit .fds{background-color:var(--n-card)}
+html.nuit .fds-h{background-color:var(--n-bloc)}
+html.nuit .fds-r{border-color:rgba(255,255,255,.26)}
+html.nuit .pick-b{background-color:var(--n-card)}
+html.nuit .pick-b button.on{background-color:var(--n-bloc)}
+html.nuit .tag em{background-color:var(--n-bloc)}
+html.nuit .chip{background-color:var(--n-card)}
+html.nuit .chip.hot{background-color:var(--n-bloc)}
+html.nuit .chip i{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .crv-p i{background-color:var(--n-bloc)}
+html.nuit .crv-x,html.nuit .crv-z{border-color:rgba(255,255,255,.26)}
+html.nuit .crv-z{border-color:rgba(255,255,255,.26)}
+html.nuit .cal{background-color:var(--n-card)}
+html.nuit .cal-h{border-color:rgba(255,255,255,.26)}
+html.nuit .cal-p{background-color:var(--n-card)}
+html.nuit .hub svg path{stroke:rgba(255,255,255,0.35)}
+html.nuit .hub-c{background-color:var(--n-bloc)}
+html.nuit .hub-c img{background-color:var(--n-card)}
+html.nuit .hub-p{background-color:var(--n-card)}
+html.nuit .bill{background-color:var(--n-card)}
+html.nuit .bill-h{border-color:rgba(255,255,255,.26)}
+html.nuit .bill-l{border-color:rgba(255,255,255,.26)}
+html.nuit .bill-l .ok{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .rep-pg{background-color:var(--n-card)}
+html.nuit .rep-h{border-color:rgba(255,255,255,.26)}
+html.nuit .rep-ch s{background-color:var(--n-bloc)}
+html.nuit .rep-ch s:last-child{background-color:var(--lime);color:var(--n-ink)}
+@media (max-width:720px){html.nuit .rs+.rs{border-color:rgba(255,255,255,.26)}}
+@media (max-width:720px){html.nuit .rs i,html.nuit .rs.on i{background-color:var(--lime);color:var(--n-ink)}}
+html.nuit .tg.lime{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .tg.navy{background-color:var(--n-bloc)}
+html.nuit .pg-foot{border-color:rgba(255,255,255,.26)}
+html.nuit .dsw button{border-color:rgba(255,255,255,.26)}
+html.nuit .dsw button.on{background-color:var(--n-bloc)}
+html.nuit .hs{background-color:var(--n-bloc)}
+html.nuit .hs:hover{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .dleg a{border-color:rgba(255,255,255,.26)}
+@media (min-width:721px){html.nuit .diag[data-m="2"] .dlab{background-color:var(--n-card)}}
+html.nuit .dhead[data-h="3"]{background-color:var(--n-card)}
+html.nuit .dhead[data-h="3"] .dh-no{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .dhead[data-h="3"] .dh-meta{border-color:rgba(255,255,255,.26)}
+html.nuit .dhead h2 .hl{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .diag[data-m] .dlab.c{background-color:var(--n-card)}
+html.nuit .diag[data-m] .dlab.c .no{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .diag[data-m] .dlab.c .go{border-color:rgba(255,255,255,.26)}
+html.nuit .home{background-color:var(--n-card)}
+html.nuit .ft figcaption{background-color:var(--n-bloc)}
+html.nuit .ft figcaption{background-color:var(--n-bloc)}
+html.nuit .tixm .see{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .tixm a.tk:hover .see{background-color:var(--n-bloc)}
+html.nuit .tixa{background-color:var(--n-bloc)}
+html.nuit .home-kit{background-color:var(--n-bloc)}
+html.nuit .hk-i{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .kp{border-color:rgba(255,255,255,.26)}
+html.nuit .h1-logo img+img{border-color:rgba(255,255,255,.26)}
+html.nuit .home-tags .tg.out{background-color:var(--n-card)}
+html.nuit #p-idee .pj-k i{background-color:var(--lime);color:var(--n-ink)}
+html.nuit #p-idee .pj-b{color:#fff}
+html.nuit #p-idee .pj-b:hover{background-color:var(--n-bloc)}
+html.nuit #p-idee .pj{background-color:var(--n-bloc)}
+html.nuit #p-idee .pj .fmt{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .mq-lg{background-color:var(--n-bloc)}
+html.nuit .bf-bar i.on{background-color:var(--n-bloc)}
+html.nuit .bf-chips span{border-color:rgba(255,255,255,.26)}
+html.nuit .bf-chips input:checked+span{background-color:var(--n-bloc)}
+html.nuit .bf input[type=text],html.nuit .bf input[type=email],html.nuit .bf select,html.nuit .bf textarea{background-color:var(--n-card);border-color:rgba(255,255,255,.26)}
+html.nuit .bf-act .pill.dark{background-color:var(--n-bloc)}
+html.nuit .bf-act .pill.ghost{border-color:rgba(255,255,255,.26)}
+html.nuit .bf-ok .st{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .fq-list{border-color:rgba(255,255,255,.26)}
+html.nuit .fq-it{border-color:rgba(255,255,255,.26)}
+html.nuit .fq-q .pl{border-color:rgba(255,255,255,.26)}
+html.nuit .fq-it.open .fq-q .pl{background-color:var(--lime);color:var(--n-ink)}
+html.nuit a.mm-r:hover .ar{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .mm-r.here .ar{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .ckb{background-color:var(--n-bloc)}
+html.nuit .ckb .ic{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .ckb .bt button.yes{background-color:var(--lime);color:var(--n-ink)}
+html.nuit #hv-ret{background-color:var(--n-bloc)}
+html.nuit #hv-ret.lt{background-color:var(--n-card);color:#fff}
+html.nuit #hv-ret.lt .hvr-ar{color:#fff}
+html.nuit #hv-ret.lt .hvr-t b{color:#fff}
+html.nuit #hv-ret.lt .hvr-t i{color:rgba(255,255,255,.65)}
+html.nuit #hv-ret.lt .hvr-x{color:rgba(255,255,255,.5)}
+html.nuit #hv-ret.lt .hvr-x:hover{color:#fff}
+html.nuit .hub .dfl .ri{background-color:var(--n-card)}
+html.nuit .hub .dfl .ri.r1{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .hub .dfl .ri.r2{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .hub .dfl .cnt{background-color:var(--n-card)}
+html.nuit .hub .dfl .cnt.lime{background-color:var(--lime);color:var(--n-ink)}
