@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Mentions légales et politique de confidentialité passées au nouveau design (Poppins, couleurs, haut et bas de page, mode nuit). Le texte des deux pages est strictement identique, vérifié par comparaison. Bandeau cookies rhabillé aux couleurs du site (consent.js, feuille de style seulement), mêmes textes, mêmes choix, même fonctionnement. Liens « Mentions légales » et « Politique de confidentialité » du bas de page réparés sur 10 pages où ils ne menaient nulle part. Demandé par Victor, design seulement.
 - 2026-12-07 · Contrôle de toutes les bulles (pastilles, boutons) sur les 56 pages, ordinateur et téléphone : aucun débordement. Deux bulles passaient sur deux lignes sur téléphone et sont corrigées, la pastille de spécialité des cartes du roster et la pastille « Décret » de la page nutrition. Demandé par Victor.
 - 2026-12-07 · Accueil en mode nuit : le bas de page à partir du bloc « Le groupe » passe en bleu nuit foncé (#0B1626), et le logo du haut y reste blanc (il devenait vert foncé, donc invisible). Sur les autres pages le logo du haut est toujours blanc en nuit. Demandé par Victor.
 - 2026-12-07 · Icône d'onglet : le v est décalé à droite dans sa case pour être plus près du titre de l'onglet. Demandé par Victor.

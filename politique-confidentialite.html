@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <script src="/consent.js?v=20261109a"></script>
+    <script src="/consent.js?v=20261207a"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Politique de Confidentialite — Hiving Food</title>
     <meta name="robots" content="noindex">
@@ -11,38 +11,61 @@
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .legal { padding: 140px 60px 80px; max-width: 900px; margin: 0 auto; }
-        .legal h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 900; margin-bottom: 10px; }
-        .legal h1 em { color: var(--accent); }
-        .legal .legal-subtitle { font-size: 1rem; color: var(--gray); margin-bottom: 60px; }
-        .legal h2 { font-size: 1.4rem; font-weight: 700; margin-top: 50px; margin-bottom: 16px; color: var(--white); }
-        .legal h3 { font-size: 1.1rem; font-weight: 600; margin-top: 20px; margin-bottom: 8px; color: var(--white); }
-        .legal p { font-size: 0.95rem; color: var(--gray-light); line-height: 1.8; margin-bottom: 14px; }
-        .legal ul { list-style: none; padding: 0; margin-bottom: 14px; }
-        .legal ul li { font-size: 0.95rem; color: var(--gray-light); line-height: 1.8; padding-left: 20px; position: relative; }
-        .legal ul li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-        .legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-        .legal a:hover { opacity: 0.8; }
-        .legal-back { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-light); margin-bottom: 40px; text-decoration: none; transition: color 0.3s; }
-        .legal-back:hover { color: var(--accent); }
-        @media (max-width: 768px) { .legal { padding: 120px 30px 60px; } }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--petrol:#00363E;--petrol2:#0B4650;--lime:#C6EE8B;--paper:#F6F3EC;--paper2:#EFEAE0;--mute:#5A6383;--line:rgba(0,54,62,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+html,body{margin:0;background:var(--paper);color:var(--petrol);font-family:Poppins,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:16px;top:16px;z-index:100;background:var(--lime);padding:10px 14px;border-radius:999px;font-weight:700}
+.top{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(20px,3vw);background:rgba(246,243,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:7px;text-decoration:none}
+.logo img{height:22px;width:auto;display:block}
+.logo img+img{height:19px}
+.top nav{display:flex;gap:22px;font-size:11px;font-weight:800;letter-spacing:.16em}
+.top nav a{text-decoration:none;opacity:.75}
+.top nav a:hover{opacity:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-size:11px;font-weight:800;letter-spacing:.18em;white-space:nowrap;text-decoration:none;color:var(--petrol)}
+.pill.lime{background:var(--lime);border-color:var(--lime)}
+.legal{max-width:860px;margin:0 auto;padding:clamp(110px,15vh,140px) max(20px,3vw) 20px}
+.legal-back{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;border:2px solid rgba(0,54,62,.3);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--petrol);margin-bottom:28px;transition:background .25s,border-color .25s}
+.legal-back:hover{background:var(--lime);border-color:var(--lime)}
+.legal h1{margin:0 0 14px;font-size:clamp(34px,6vw,62px);font-weight:800;line-height:1.02;letter-spacing:-.035em;text-transform:uppercase}
+.legal h1 em{font-style:normal;display:inline-block;background:var(--lime);padding:0 .16em;transform:rotate(-1.5deg)}
+.legal .legal-subtitle{margin:0 0 44px;padding-bottom:26px;border-bottom:1px dashed rgba(0,54,62,.25);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.legal h2{margin:46px 0 14px;font-size:clamp(19px,2.4vw,23px);font-weight:800;line-height:1.2;letter-spacing:-.015em}
+.legal h3{margin:24px 0 8px;font-size:16px;font-weight:700}
+.legal p{margin:0 0 14px;font-size:15px;line-height:1.75;color:#24474D}
+.legal p strong{color:var(--petrol);font-weight:700}
+.legal ul{list-style:none;padding:0;margin:0 0 16px}
+.legal ul li{position:relative;padding-left:22px;font-size:15px;line-height:1.75;color:#24474D}
+.legal ul li::before{content:'';position:absolute;left:0;top:.8em;width:10px;height:3px;border-radius:2px;background:var(--lime);box-shadow:0 0 0 1px rgba(0,54,62,.12)}
+.legal a:not(.legal-back){font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
+.foot{max-width:860px;margin:50px auto 0;padding:26px max(20px,3vw) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.foot a{text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (max-width:720px){.top nav{display:none}.legal .legal-subtitle{margin-bottom:34px}}
+html.nuit .legal p,html.nuit .legal ul li{color:#D5DEEC}
+html.nuit .legal p strong,html.nuit .legal h1,html.nuit .legal h2,html.nuit .legal h3{color:#fff}
+html.nuit .legal h1 em{color:#0B1626}
+html.nuit .legal-back{color:#fff;border-color:rgba(255,255,255,.3)}
+html.nuit .legal-back:hover{color:#0B1626}
+html.nuit .legal .legal-subtitle{border-color:rgba(255,255,255,.22);color:#A9B8D0}
+html.nuit .legal ul li::before{box-shadow:none}
+</style>
+<link rel="stylesheet" href="/nuit.css?v=8">
+<script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-    <!-- ====== HEADER ====== -->
-    <header class="header" id="header" style="background:rgba(0,0,0,0.95);backdrop-filter:blur(12px)">
-        <a href="/" class="header-logo">
-            <img src="/img/logo/food.svg" alt="Hiving Food" class="header-logo-food" width="183" height="48">
-        </a>
-        <nav class="header-nav">
-            <a href="/" class="nav-cta">Retour au site</a>
-        </nav>
-    </header>
+<header class="top">
+ <a class="logo" href="/" aria-label="Hiving Food"><img src="/logo-hiving.png" alt="hiving"><img src="/logo-food.png" alt="food"></a>
+ <nav><a href="/roster/index.html">LE ROSTER</a><a href="/campagnes/index.html">LES CAMPAGNES</a><a href="/carnet/index.html">LE CARNET</a></nav>
+ <a class="pill lime" href="/index.html#fin">CONTACT</a>
+</header>
 
     <main id="contenu" class="legal">
         <a href="/" class="legal-back">&larr; Retour</a>
@@ -186,13 +209,20 @@
         <p>La version la plus recente sera toujours disponible sur le site www.hivingfood.fr.</p>
     </main>
 
-    <!-- ====== FOOTER ====== -->
-    <footer class="footer">
-        <div class="footer-inner">
-            <span class="footer-logo"><img src="/img/logo/hiving-white.png" alt="Hiving" class="footer-logo-img" width="1535" height="496" loading="lazy" decoding="async"></span>
-            <span class="footer-copy">&copy; 2025 Hiving Food. Tous droits reserves. &middot; <a href="mentions-legales.html" style="color:var(--gray-light);text-decoration:underline;text-underline-offset:3px">Mentions legales</a> &middot; <a href="politique-confidentialite.html" style="color:var(--gray-light);text-decoration:underline;text-underline-offset:3px">Confidentialite</a> &middot; <a href="#" data-hf-consent-open style="color:var(--gray-light);text-decoration:underline;text-underline-offset:3px">Gérer mes cookies</a></span>
-        </div>
-    </footer>
-
+<footer class="foot"><span>© 2026 Hiving. Tous droits réservés.</span><span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/politique-confidentialite.html">Politique de confidentialité</a> · <a href="#" data-hf-consent-open>Gérer mes cookies</a></span></footer>
+<script id="acc">/* titres en capitales avec accents ou cedille, un peu plus d air entre les lignes pour que rien ne se touche */(function(){function run(){document.querySelectorAll("h1,h2,h3").forEach(function(e){var c=getComputedStyle(e);if(c.textTransform!=="uppercase")return;if(!/[àâäéèêëîïôöùûüçœ]/i.test(e.textContent))return;var fs=parseFloat(c.fontSize),lh=parseFloat(c.lineHeight);if(lh/fs<1.02)e.style.lineHeight="1.02"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();</script>
+<style id="chv-css">svg.chv{position:static!important;display:inline-block!important;width:1em!important;height:1em!important;margin:0!important;vertical-align:-.15em;fill:none!important;stroke:currentColor!important;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:none!important;flex:none;overflow:visible}svg.chv path{fill:none!important;stroke:currentColor!important;stroke-width:2.6!important;stroke-dasharray:none!important}</style>
+<script id="chv">
+(function(){
+var P={'\u2192':'M9 5l7 7-7 7','\u2190':'M15 5l-7 7 7 7','\u2197':'M9 5l7 7-7 7','\u2193':'M5 9l7 7 7-7','\u2191':'M5 15l7-7 7 7'},RE=/[\u2190-\u2193\u2197]/,SP=/([\u2190-\u2193\u2197])/,NS='http://www.w3.org/2000/svg';
+function svg(c){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','chv');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',P[c]);s.appendChild(p);return s}
+function one(n){var par=n.parentNode;if(!par||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(par.nodeName)||!RE.test(n.nodeValue))return;
+ var f=document.createDocumentFragment();n.nodeValue.split(SP).forEach(function(t){if(P[t])f.appendChild(svg(t));else if(t)f.appendChild(document.createTextNode(t))});par.replaceChild(f,n)}
+function fix(root){if(root.nodeType===3){one(root);return}if(root.nodeType!==1)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())if(RE.test(n.nodeValue))L.push(n);L.forEach(one)}
+function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')one(m.target);else m.addedNodes.forEach(fix)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<script src="/nuit.js?v=1"></script>
 </body>
 </html>

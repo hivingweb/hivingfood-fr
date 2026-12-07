@@ -156,30 +156,31 @@
   // Palette : reprend les variables de style.css (:root) ; les valeurs de repli
   // sont les mêmes, pour les pages qui ne chargent pas style.css.
   var CSS = '' +
-    '.hfc{--hfc-bg:var(--gray-dark,#1a1a1a);--hfc-fg:var(--white,#fff);--hfc-muted:var(--gray-light,#999);--hfc-accent:var(--accent,#c8ff00);--hfc-ink:var(--black,#000);' +
+    '.hfc{--hfc-bg:#00363E;--hfc-fg:#fff;--hfc-muted:#A8C2C5;--hfc-line:rgba(255,255,255,.16);--hfc-accent:#C6EE8B;--hfc-ink:#00363E;' +
     'position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;box-sizing:border-box;' +
-    'background:var(--hfc-bg);color:var(--hfc-fg);border:1px solid var(--hfc-muted);border-radius:14px;padding:20px 22px;' +
-    'font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.5;text-align:left;' +
-    'box-shadow:0 12px 40px var(--hfc-ink);cursor:auto}' +
+    'background:var(--hfc-bg);color:var(--hfc-fg);border:1px solid var(--hfc-line);border-radius:24px;padding:22px 24px;' +
+    'font-family:Poppins,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.55;text-align:left;' +
+    'box-shadow:0 18px 44px rgba(0,30,35,.35);cursor:auto}' +
+    'html.nuit .hfc{--hfc-bg:#14243D;--hfc-ink:#0B1626;--hfc-muted:#A9B8D0;box-shadow:0 18px 44px rgba(0,0,0,.5)}' +
     '.hfc[hidden]{display:none}' +
     '.hfc *{box-sizing:border-box;cursor:auto}' +
-    '.hfc h2{margin:0 0 6px;font-size:16px;font-weight:700;line-height:1.3;color:var(--hfc-fg);font-family:inherit;letter-spacing:0;text-transform:none}' +
-    '.hfc p{margin:0 0 14px;color:var(--hfc-fg)}' +
-    '.hfc a{color:var(--hfc-fg);text-decoration:underline;text-underline-offset:3px}' +
+    '.hfc h2{margin:0 0 8px;font-size:17px;font-weight:800;line-height:1.25;color:var(--hfc-fg);font-family:inherit;letter-spacing:-.01em;text-transform:none}' +
+    '.hfc p{margin:0 0 16px;color:var(--hfc-fg)}' +
+    '.hfc a{color:var(--hfc-fg);text-decoration:underline;text-decoration-color:var(--hfc-accent);text-decoration-thickness:2px;text-underline-offset:3px}' +
     '.hfc a,.hfc button,.hfc label,.hfc input{cursor:pointer}' +
     '.hfc-actions{display:flex;gap:10px;flex-wrap:wrap}' +
-    '.hfc-btn{flex:1 1 0;min-width:140px;min-height:44px;padding:10px 16px;border-radius:999px;font:inherit;font-weight:600;font-size:14px;' +
-    'background:var(--hfc-fg);color:var(--hfc-ink);border:2px solid var(--hfc-fg)}' +
-    '.hfc-btn:hover{background:var(--hfc-accent);border-color:var(--hfc-accent)}' +
-    '.hfc-link{background:none;border:0;padding:6px 0;margin-top:10px;font:inherit;font-size:13px;color:var(--hfc-fg);text-decoration:underline;text-underline-offset:3px}' +
+    '.hfc-btn{flex:1 1 0;min-width:140px;min-height:44px;padding:10px 16px;border-radius:999px;font:inherit;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;' +
+    'background:var(--hfc-accent);color:var(--hfc-ink);border:2px solid var(--hfc-accent);transition:background .2s,border-color .2s}' +
+    '.hfc-btn:hover{background:#fff;border-color:#fff}' +
+    '.hfc-link{background:none;border:0;padding:6px 0;margin-top:10px;font:inherit;font-size:13px;font-weight:600;color:var(--hfc-fg);text-decoration:underline;text-decoration-color:var(--hfc-accent);text-decoration-thickness:2px;text-underline-offset:3px}' +
     '.hfc button:focus-visible,.hfc a:focus-visible,.hfc input:focus-visible{outline:3px solid var(--hfc-accent);outline-offset:2px}' +
     '.hfc-panel{margin:0 0 14px;padding:0;border:0}' +
-    '.hfc-panel legend{padding:0;margin:0 0 8px;font-weight:600}' +
-    '.hfc-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--hfc-muted)}' +
+    '.hfc-panel legend{padding:0;margin:0 0 8px;font-weight:700}' +
+    '.hfc-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--hfc-line)}' +
     '.hfc-opt input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--hfc-accent)}' +
     '.hfc-opt small{display:block;color:var(--hfc-muted);font-size:12px}' +
     '.hfc-opt-fixed{color:var(--hfc-muted)}' +
-    '@media (max-width:480px){.hfc{left:8px;right:8px;bottom:8px;padding:16px}.hfc-btn{min-width:0}}';
+    '@media (max-width:480px){.hfc{left:8px;right:8px;bottom:8px;padding:18px;border-radius:20px}.hfc-btn{min-width:0}}';
 
   var root = null;
   var panelOpen = false;
