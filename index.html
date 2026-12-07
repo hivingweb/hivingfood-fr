@@ -1299,6 +1299,37 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   let tick = false;
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; draw(); }); } }, { passive: true });
   addEventListener('resize', draw);
+  // Transition de l'accueil : si on lâche le scroll au milieu, la page la termine toute seule
+  // (jusqu'à la planche si on descendait, retour à l'accueil si on remontait) : plus d'image coupée qui saute.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const A = T.home[0], B = T.toEcl[1]; // zone de la transition, en unités de scroll
+    let lastY = scrollY, dir = 0, idle = 0, touching = false, auto = 0;
+    const uAt = () => { if (LC.dirty) measure(); return prog(LC.sc, LC.H, T.end); };
+    const yFor = (u) => LC.sc.t + (u / T.end) * Math.max(1, LC.sc.h - LC.H);
+    const stopAuto = () => { if (auto) { cancelAnimationFrame(auto); auto = 0; } };
+    const glide = (to) => {
+      const from = scrollY, dist = to - from; if (Math.abs(dist) < 2) return;
+      const dur = Math.min(1400, Math.max(600, Math.abs(dist) * 1.1)), t0 = performance.now();
+      const ez = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur); scrollTo({ top: from + dist * ez(k), behavior: 'instant' }); auto = k < 1 ? requestAnimationFrame(step) : 0; };
+      auto = requestAnimationFrame(step);
+    };
+    const settle = () => {
+      if (touching || auto) return;
+      const u = uAt(); if (u <= A + 0.005 || u >= B - 0.005) return;
+      const down = dir ? dir > 0 : u > (A + B) / 2;
+      glide(down ? yFor(B) + 2 : 0);
+    };
+    addEventListener('scroll', () => {
+      const y = scrollY; if (!auto && y !== lastY) dir = y > lastY ? 1 : -1; lastY = y;
+      clearTimeout(idle); if (!auto) idle = setTimeout(settle, 160);
+    }, { passive: true });
+    // si la personne reprend la main, on la laisse faire
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => addEventListener(ev, stopAuto, { passive: true }));
+    addEventListener('touchstart', () => { touching = true; clearTimeout(idle); }, { passive: true });
+    addEventListener('touchend', () => { touching = false; clearTimeout(idle); idle = setTimeout(settle, 220); }, { passive: true });
+  })();
   [inoxImg, plateImg, ecl, ecl2].forEach((im) => im.addEventListener('load', draw));
   // Les vidéos sont chargées en entier en mémoire pour avancer image par image avec le scroll
   [[$('vh'), 'transition-planche-hd', 'vh'], [v2, 'transition-cloche', 'v2']].forEach(([v, name, key]) => {
