@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Accueil en mode nuit, page « Les résultats » : le logo hiving du ticket de caisse passe en blanc. Demandé par Victor, mis en ligne directement à sa demande.
+- 2026-12-07 · Mise en ligne du nouveau site : branche modif/nouveau-site fusionnée dans main (PR 15) sur le « allez on publie » de Victor. Site vérifié en production (pages, redirections, fonction du brief).
 - 2026-12-07 · Bandeau cookies : barre centrée en bas de page, contenu centré, plus de marge intérieure pour que rien ne colle au bord. Sur téléphone, titre, phrase, boutons et lien centrés sur quatre lignes. Demandé par Victor.
 - 2026-12-07 · Bandeau cookies changé de forme : une barre fine en pilule en bas à gauche (46 px de haut sur ordinateur, 116 px sur téléphone) au lieu d'une carte. Texte raccourci, « Un cookie avec ça ? Mesure d'audience et publicités, rien sans votre accord. En savoir plus ». Le détail (Google Analytics, Meta) reste dans « Personnaliser » et dans la politique de confidentialité. Texte à faire valider par Maxime. Demandé par Victor.
 - 2026-12-07 · Bandeau cookies allégé : carte blanche plus petite (320 px), ombre douce, texte gris, boutons en contour fin au lieu de boutons pleins. Bleu nuit en mode nuit. Textes et fonctionnement inchangés. Demandé par Victor.
