@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Pages expertises (les 8) : le rond avec icône du haut de page passe de 300 à 150 px et le haut de page est resserré. Page « métier par métier » : texte d’introduction élargi. Demandé par Victor.
 - 2026-12-07 · Téléphone : les grosses icônes rondes qui prenaient une ligne entière sont masquées (haut des pages studios, expertises, glossaire, article et carte à la une du carnet). Règle dans nuit.css, valable en jour comme en nuit. Demandé par Victor.
 - 2026-12-07 · Page studios : bloc « Demander un devis » redessiné (cadre, pastilles des deux plateaux, grand bouton lime avec chevron).
 - 2026-12-07 · Page studios : le formulaire de réservation est retiré. Le bloc « Réserver un plateau » renvoie vers la demande de devis de hivingstudio.fr (https://hivingstudio.fr/pages/devis.html), comme sur le site actuel (décision de Maxime du 2026-11-09). Demandé par Victor.
