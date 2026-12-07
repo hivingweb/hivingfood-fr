@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Bouton « Contact » du haut de page réparé sur les 8 pages expertises et la page studios : il ne menait nulle part, il ouvre maintenant le formulaire de brief de l'accueil comme sur les autres pages.
 - 2026-12-07 · Accueil sur téléphone : le bout de salade qui dépassait en haut à droite de la planche est effacé (masque sur #plk). Demandé par Victor.
 - 2026-12-07 · Accueil : le bas de page passe sur fond blanc à partir du bloc « Le groupe » (groupe, ressources, liens, réseaux, mentions), textes et logos en vert foncé. Mode jour seulement, le mode nuit garde son fond bleu. Demandé par Victor.
 - 2026-12-07 · Page studios : mentions de capacité retirées des deux cartes (« 2 chefs · 6 crew » et « 1 talent · 4 crew »). Demandé par Victor.
