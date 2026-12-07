@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : la 1re image de la vidéo de transition était cadrée 2 % plus serré que la photo d'accueil (planche-accueil.webp), d'où un effet d'image en double au premier scroll. La vidéo est maintenant recalée sur la photo au départ (mesure pixel par pixel), puis rejoint normalement le burger.
+
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : correction des images en double au tout début du scroll. Les aliments flottants s'effacent dès que la vidéo de la planche (qui montre les mêmes aliments) apparaît, et la transition se termine toute seule dès le premier cran de scroll.
 
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : si on lâche le scroll en pleine transition de l'accueil vers la planche, la page la termine toute seule (vers la planche en descendant, retour à l'accueil en remontant). Plus d'image coupée qui saute. Désactivé si l'ordinateur demande de réduire les animations, et stoppé dès qu'on reprend le scroll.

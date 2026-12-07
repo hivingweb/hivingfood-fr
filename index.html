@@ -1096,7 +1096,9 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     // la vidéo démarre calée sur l'accueil et finit calée sur le burger de la planche
     // (la 1re image de la vidéo est très légèrement recadrée par rapport à l'accueil, on compense)
     // test planche : la video part de la planche plein ecran et finit calee sur le burger eclate
-    const vhE = $('vh'), VW = 1920, VH = 1080, k0 = Math.max(W / VW, H / VH), x0v = (W - VW * k0) / 2, y0v = (H - VH * k0) / 2;
+    // la 1re image de la vidéo est cadrée un peu plus serré que la photo de l'accueil (mesuré : 2 % plus petite, un peu décalée en haut à gauche) :
+    // on la recale exactement sur la photo pour que le relais photo → vidéo ne se voie pas
+    const vhE = $('vh'), VW = 1920, VH = 1080, kc = Math.max(W / VW, H / VH), k0 = kc * 1.02, x0v = (W - VW * kc) / 2 + VW * kc * (0.00744 - 0.01), y0v = (H - VH * kc) / 2 + VH * kc * (0.0133 - 0.01);
     const sv = s * (0.966 * 941) / (0.927 * VH), X1 = tx + (841.9 - cx) * s, Y1 = ty + (467.7 - cy) * s;
     const x1v = X1 - 0.496 * VW * sv, y1v = Y1 - 0.4846 * VH * sv, pv0 = ease(sg(u, 0.58, 0.92));
     const kv = k0 + (sv - k0) * pv0;
