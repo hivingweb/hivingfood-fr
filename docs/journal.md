@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette » mise à la DA Hiving. Le mot « recette » du titre est dans un bloc vert lime penché, le texte suit la logique une phrase en gras puis une phrase en gris, et les 7 étapes sont des bulles blanches arrondies (pastille lime numérotée, nom, ingrédient, chevron). Le fond, les traits et le reste de la page ne changent pas.
+
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : la transition de l'accueil vers la planche est maintenant une suite de 124 images (dossier transition-planche/, 1920 px sur ordinateur, 960 px sur téléphone) affichées selon le scroll, au lieu d'une vidéo qu'on avançait. C'est la technique des sites « scroll fluide » : plus de saccades ni d'image qui saute.
 
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : la 1re image de la vidéo de transition était cadrée 2 % plus serré que la photo d'accueil (planche-accueil.webp), d'où un effet d'image en double au premier scroll. La vidéo est maintenant recalée sur la photo au départ (mesure pixel par pixel), puis rejoint normalement le burger.

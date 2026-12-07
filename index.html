@@ -598,6 +598,24 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 .dhead[data-h="3"] .dh-meta span{padding:5px 10px;border-radius:999px;border:1.5px solid rgba(11,18,53,0.2);font-size:10px;font-weight:700;letter-spacing:0.06em;color:var(--petrol2);}
 .dhead[data-h="3"] .dsw{justify-content:flex-start;}
 @media (max-width:720px){.dhead[data-h="1"],.dhead[data-h="3"]{left:20px;right:20px;width:auto;top:calc(env(safe-area-inset-top,0px) + 74px);}.dhead[data-h="3"]{padding:14px 16px;}.dhead[data-h="1"] h2{font-size:34px;}.dhead[data-h="1"] .dh-p,.dhead[data-h="3"] .dh-p,.dhead[data-h="3"] .dh-meta{display:none;}.dhead[data-h="2"] h2{font-size:10vw;}.dhead[data-h="0"]{padding:0 20px;}}
+/* page Notre recette : titre avec le mot clé surligné, phrase en gras puis phrase en gris, étapes en bulles */
+.dhead h2 .hl{display:inline-block;padding:0 .14em;background:var(--lime);border-radius:.1em;transform:rotate(-1.5deg);}
+.dhead[data-h="2"] h2{font-size:clamp(34px,5.3vw,84px);line-height:.95;letter-spacing:-.055em;margin-bottom:14px;}
+.dhead[data-h="2"] .dh-s,.dhead[data-h="2"] .dh-p{display:block;max-width:none;}
+.dhead[data-h="2"] .dh-txt{max-width:60em;}
+.dhead[data-h="2"] .dh-s:after{content:none;}
+.dhead[data-h="2"] .dh-s{font-size:clamp(14px,1.18vw,17px);font-weight:700;letter-spacing:-.01em;color:var(--petrol);}
+.dhead[data-h="2"] .dh-p{margin-top:4px;font-size:clamp(12.5px,1.04vw,15px);font-weight:500;color:var(--mute);}
+.diag[data-m] .dlab.c{flex-direction:row;align-items:center;gap:11px;padding:8px 12px 8px 8px;background:#fff;border-radius:22px;box-shadow:0 14px 34px rgba(0,54,62,.10),0 0 0 1px rgba(0,54,62,.06);text-align:left!important;align-items:center!important;transition:box-shadow .25s;}
+.diag[data-m] .dlab.c:hover{box-shadow:0 20px 40px rgba(0,54,62,.16),0 0 0 2px var(--lime);}
+.diag[data-m] .dlab.c:hover b{text-decoration:none;}
+.diag[data-m] .dlab.c .no{flex:none;width:36px;height:36px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--petrol);}
+.diag[data-m] .dlab.c .tx{display:block;}
+.diag[data-m] .dlab.c b{display:block;font-size:clamp(14px,1.3vw,19px)!important;line-height:1.05;}
+.diag[data-m] .dlab.c small{display:block;margin-top:4px;font-size:12px;font-weight:500;color:var(--mute);}
+.diag[data-m] .dlab.c .go{flex:none;width:26px;height:26px;margin-left:4px;border-radius:50%;border:1.5px solid rgba(0,54,62,.22);display:grid;place-items:center;}
+.diag[data-m] .dlab.c .go svg{position:static;inset:auto;width:10px;height:10px;fill:none;stroke:var(--petrol);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+@media (max-width:720px){.diag[data-m] .dlab.c{gap:6px;padding:4px 10px 4px 4px;border-radius:999px;box-shadow:0 6px 16px rgba(0,54,62,.12),0 0 0 1px rgba(0,54,62,.06);}.diag[data-m] .dlab.c .no{width:20px;height:20px;font-size:8px;}.diag[data-m] .dlab.c b{font-size:9.5px!important;}.diag[data-m] .dlab.c small,.diag[data-m] .dlab.c .go{display:none;}.dhead[data-h="2"] h2{font-size:10vw;}}
 
 /* Accueil blanc : ingrédients et talents en apesanteur */
 .home{position:absolute;inset:0;background:#fff;z-index:3;}
@@ -775,7 +793,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 <div class="scroll" id="recette" style="height:268vh">
   <div class="stage" id="stage">
     <img class="pic ecl" id="eclImg" src="burger-eclate.webp" alt="Le burger Hiving éclaté, ingrédient par ingrédient">
-    <div class="diag" id="diag" data-m="3" data-h="2"><svg id="dsvg" aria-hidden="true"></svg><div class="dhead" id="dhead" data-h="2"><div class="dh-tags"><span class="tg lime">FOOD</span><span class="tg navy">NOS CAMPAGNES</span><span class="tg out">7 ÉTAPES</span></div><span class="tg out dh-old">LA RECETTE</span><span class="dh-no">RECETTE N°01</span><h2>Notre recette</h2><div class="dh-txt"><p class="dh-s">Chaque campagne se monte comme un burger, couche par couche.</p><p class="dh-p">Du brief jusqu’aux résultats, voici les 7 étapes qu’on suit pour réaliser la vôtre.</p></div><div class="dh-meta"><span>7 ingrédients</span><span>Pour 1 marque</span><span>Servi par 1 talent</span></div><small>Cliquez sur une étape ou continuez à défiler</small></div><div class="dhint">Cliquez sur une étape ou continuez à défiler</div><div class="dleg" id="dleg"></div></div>
+    <div class="diag" id="diag" data-m="3" data-h="2"><svg id="dsvg" aria-hidden="true"></svg><div class="dhead" id="dhead" data-h="2"><div class="dh-tags"><span class="tg lime">FOOD</span><span class="tg navy">NOS CAMPAGNES</span><span class="tg out">7 ÉTAPES</span></div><span class="tg out dh-old">LA RECETTE</span><span class="dh-no">RECETTE N°01</span><h2>Notre <span class="hl">recette</span></h2><div class="dh-txt"><p class="dh-s">Chaque campagne se monte comme un burger, couche par couche.</p><p class="dh-p">Du brief jusqu’aux résultats, voici les 7 étapes qu’on suit pour réaliser la vôtre.</p></div><div class="dh-meta"><span>7 ingrédients</span><span>Pour 1 marque</span><span>Servi par 1 talent</span></div><small>Cliquez sur une étape ou continuez à défiler</small></div><div class="dhint">Cliquez sur une étape ou continuez à défiler</div><div class="dleg" id="dleg"></div></div>
     <div class="home" id="home">
       <canvas id="vh" width="1920" height="1080" aria-hidden="true"></canvas>
       <div class="plk" id="plk" aria-hidden="true"><i class="pa"></i><i class="pb"></i></div>
@@ -945,7 +963,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 
-  const dlabs = S.map((d, i) => { const el = document.createElement('a'); el.href = '#p-' + d.id; el.className = 'dlab ' + (DP[i].side < 0 ? 'l' : 'r'); el.innerHTML = '<div class="n"><span>' + pad(i) + '</span><em>' + d.k.toUpperCase() + '</em></div><b>' + d.t + '</b>'; $('diag').appendChild(el); return el; });
+  const dlabs = S.map((d, i) => { const el = document.createElement('a'); el.href = '#p-' + d.id; el.className = 'dlab c ' + (DP[i].side < 0 ? 'l' : 'r'); el.innerHTML = '<span class="no">' + pad(i) + '</span><span class="tx"><b>' + d.t + '</b><small>' + d.k + '</small></span><span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>'; $('diag').appendChild(el); return el; });
   let PV = 3, LS = 3;
   const hs = S.map((d, i) => { const el = document.createElement('a'); el.href = '#p-' + d.id; el.className = 'hs'; el.textContent = pad(i); el.setAttribute('aria-label', d.t); $('diag').appendChild(el); return el; });
   $('dleg').innerHTML = S.map((d, i) => '<a href="#p-' + d.id + '"><span class="tg lime">' + pad(i) + '</span><b>' + d.t + '</b><i>' + d.k + '</i></a>').join('');
