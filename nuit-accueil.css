@@ -1,3 +1,7 @@
+/* accueil : le réglage Jour / Nuit n'apparaît qu'à partir de « Notre recette ». Sur le haut de page et la scène finale (fonds clairs dans les deux modes) il est caché. Vaut en jour comme en nuit. */
+.top .hv-sw{transition:opacity .3s,visibility .3s}
+html.hv-clair .top .hv-sw{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:720px){html.hv-clair .top .hv-sw{display:none}}
 /* ESSAI : mode nuit de l'accueil. Chargé seulement par index.html, actif seulement avec la classe "nuit" sur <html>.
    1re partie écrite à la main. 2e partie fabriquée par docs/outils/nuit-accueil.pl à partir des styles de index.html :
    à refaire si les styles de l'accueil changent. */
