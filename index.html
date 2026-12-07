@@ -1731,7 +1731,7 @@ box.innerHTML='<form novalidate>'
   +'<div class="bf-f"><span class="bf-l">BUDGET INDICATIF (HT) *</span>'+chips('budget',BUDGETS)+'</div>'
   +'<div class="bf-f"><label class="bf-l" for="bfDl">ÉCHÉANCE *</label><select id="bfDl" name="deadline"><option value="">Choisir…</option>'+ECH.map(function(v){return '<option>'+v+'</option>'}).join('')+'</select></div></div>'
  +'<div class="bf-st" data-s="3"><h3>Votre projet</h3>'
-  +'<div class="bf-f"><label class="bf-l" for="bfMs">TON MESSAGE *</label><textarea id="bfMs" name="message" placeholder="Produit, cible, objectifs, formats envisagés…"></textarea></div>'
+  +'<div class="bf-f"><label class="bf-l" for="bfMs">VOTRE MESSAGE *</label><textarea id="bfMs" name="message" placeholder="Produit, cible, objectifs, formats envisagés…"></textarea></div>'
   +'<div class="bf-f"><label class="bf-l" for="bfEm">E-MAIL *</label><input type="email" id="bfEm" name="email" autocomplete="email" placeholder="votre@email.com"></div>'
   +'<div class="bf-f"><label class="bf-l" for="bfNm">NOM (FACULTATIF)</label><input type="text" id="bfNm" name="name" autocomplete="name"></div></div>'
  +'<label class="bf-hp" aria-hidden="true">Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
@@ -1759,7 +1759,7 @@ f.addEventListener('submit',function(e){e.preventDefault();if(!check(step))retur
  go.disabled=true;msg.className='bf-msg info';msg.textContent='Envoi en cours…';
  /* sur hivingfood.fr : meme envoi que le site actuel (/api/brief envoie le mail). Ailleurs (maquette) : on ouvre le mail pre-rempli */
  if(location.protocol!=='file:'){
-  fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;box.classList.add('sent')}).catch(function(){go.disabled=false;msg.className='bf-msg';msg.textContent='L’envoi n’a pas marché, réessaie ou écris-nous à contact@hivingfood.fr.'});
+  fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;box.classList.add('sent')}).catch(function(){go.disabled=false;msg.className='bf-msg';msg.textContent='L’envoi n’a pas marché, réessayez ou écrivez-nous à contact@hivingfood.fr.'});
  }else{
   var body='Type de demande : '+d.type+'\nMarque / société : '+d.company+'\nBudget indicatif : '+d.budget+'\nÉchéance : '+d.deadline+'\n\n'+d.message+'\n\n'+(d.name?d.name+'\n':'')+d.email;
   location.href='mailto:contact@hivingfood.fr?subject='+encodeURIComponent('Brief '+d.company+' · '+d.type)+'&body='+encodeURIComponent(body);

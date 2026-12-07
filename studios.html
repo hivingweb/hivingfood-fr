@@ -244,6 +244,9 @@ addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('h1,h2').forE
 if(h.tagName=='H1'&&h.textContent.trim().length>42&&!h.closest('.home-txt')){h.style.fontSize=(fs*.8)+'px'}
 if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/fs<1.02&&getComputedStyle(h).whiteSpace!='nowrap'){h.style.lineHeight='1.04'}})});
 </script>
+<link rel="stylesheet" href="/nuit.css?v=5">
+<link rel="stylesheet" href="/nuit-studios.css?v=2">
+<script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
 </head>
 <body>
 <header class="top">
@@ -283,7 +286,7 @@ rf.addEventListener('submit',function(e){e.preventDefault();var f=rf,err=f.query
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Adresse e-mail invalide.';return}
  err.textContent='';var d={type:'studio',plateau:f.plateau.value,date:f.date.value,duree:f.duree.value,name:f.name.value.trim(),company:f.company.value.trim(),email:em,message:f.message.value.trim(),website:f.website.value};
  /* format attendu par /api/brief (même envoi que le brief de l'accueil) */
- var api={type:'Production de contenus / studio',company:d.company||d.name,budget:'À définir',deadline:'Pas encore fixée',name:d.name,email:em,website:d.website,message:'Réservation studio\nPlateau : '+d.plateau+'\nDate : '+(d.date||'à définir')+'\nDurée : '+d.duree+(d.message?'\n\n'+d.message:'')};
+ var api={type:'Production de contenus / studio',company:(d.company.length>1?d.company:(d.name.length>1?d.name:'Non précisé')),budget:'À définir',deadline:'Pas encore fixée',name:d.name,email:em,website:d.website,message:'Réservation studio\nPlateau : '+d.plateau+'\nDate : '+(d.date||'à définir')+'\nDurée : '+d.duree+(d.message?'\n\n'+d.message:'')};
  if(location.protocol!=='file:'){fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(api)}).then(function(r){if(!r.ok)throw 0;rs.classList.add('sent')}).catch(function(){err.textContent='L’envoi n’a pas marché, écrivez-nous à contact@hivingfood.fr.'})}
  else{var b='Plateau : '+d.plateau+'\nDate : '+(d.date||'à définir')+'\nDurée : '+d.duree+'\nNom : '+d.name+'\nEntreprise : '+d.company+'\nEmail : '+d.email+'\n\n'+d.message;location.href='mailto:contact@hivingfood.fr?subject='+encodeURIComponent('Réservation studio, '+d.plateau)+'&body='+encodeURIComponent(b);rs.classList.add('sent')}});</script><!-- ===== bouton « retourner où vous en étiez » (commun à toutes les pages) ===== -->
 <style>
@@ -362,4 +365,5 @@ function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(fu
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
+<script src="/nuit.js?v=1"></script>
 </body></html>

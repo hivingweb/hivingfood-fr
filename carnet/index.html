@@ -391,7 +391,7 @@ document.getElementById('gl').innerHTML=GUIDES.map(function(g){return '<li><a hr
 var nl=document.getElementById('nl'),nf=nl.querySelector('form');
 nf.addEventListener('submit',function(e){e.preventDefault();var em=nf.email.value.trim(),err=nf.querySelector('.err');
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Adresse e-mail invalide.';return}err.textContent='';
- if(location.protocol!=='file:'){fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,website:nf.website.value})}).then(function(r){if(!r.ok)throw 0;nl.classList.add('sent')}).catch(function(){err.textContent='L’inscription n’a pas marché, réessayez.'})}
+ if(location.protocol!=='file:'){fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'carnet',website:nf.website.value})}).then(function(r){if(!r.ok)throw 0;nl.classList.add('sent')}).catch(function(){err.textContent='L’inscription n’a pas marché, réessayez.'})}
  else nl.classList.add('sent')});
 
 /* navigation accueil / article */

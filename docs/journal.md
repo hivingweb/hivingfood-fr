@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Mode nuit branché sur la page studios et les 15 fiches talents (nuit.css, nuit.js, petit script de démarrage). La page studios a sa feuille à elle, nuit-studios.css, fabriquée avec docs/outils/nuit-accueil.pl.
+- 2026-12-07 · Formulaires du nouveau site vérifiés : brief (accueil), réservation studio et newsletter (carnet) passent par les mêmes fonctions /api/brief et /api/newsletter que le site actuel, api/ inchangé. Retouches : la newsletter du carnet envoie sa provenance (source « carnet »), la réservation studio ne peut plus être refusée quand l’entreprise est vide, textes du brief au vouvoiement. Testé sur l’aperçu et sur le site actuel sans envoyer de vrai message (champ piège et validations).
 - 2026-12-07 · Icône du site : blanche sur les onglets sombres, vert foncé sur les onglets clairs (réglage automatique dans favicon.svg). Les navigateurs qui ne lisent pas ce fichier gardent l’icône blanche.
 - 2026-12-07 · Icône du site passée en blanc, sans fond, à la demande de Victor. Icône iPhone en blanc sur fond bleu pétrole. Attention, sur un onglet clair le blanc se voit très peu.
 - 2026-12-07 · Icône du site (onglet, téléphone) refaite : le rond au v du logo en vert foncé, sans fond. Elle passe en vert lime quand le navigateur est en thème sombre. Icône iPhone sur fond blanc, car iOS met du noir derrière une image sans fond. manifest.json : fond blanc et vert lime Hiving à la place du noir et du fluo.
