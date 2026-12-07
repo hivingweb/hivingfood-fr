@@ -11,7 +11,7 @@ html.nuit .diag svg circle{fill:#7FA3C7}
 html.nuit .dhead h2 .hl{color:var(--n-ink)}
 html.nuit body.at-foot .top{background:rgba(11,22,38,.94)!important}
 /* le haut de page reste un plan de travail clair (ses images ont un fond blanc intégré) : on y remet les couleurs de jour */
-html.nuit .home,html.nuit #stage2{--petrol:#00363E;--petrol2:#0B4650;--mute:#5A6383;--line:rgba(0,54,62,.14);--paper:#F6F3EC;--paper2:#fff;--n-bloc:#00363E;--n-card:#fff;color:#00363E}
+html.nuit .home,html.nuit #stage2{--petrol:#0B1626;--petrol2:#14243D;--mute:#4A5A78;--line:rgba(11,22,38,.14);--paper:#F6F3EC;--paper2:#fff;--n-bloc:#14243D;--n-card:#fff;--n-ink:#0B1626;color:#0B1626}
 html.nuit .home .pill:not(.lime),html.nuit #stage2 .pill:not(.lime){border-color:rgba(0,54,62,.26)}
 html.nuit .pg:nth-child(even),html.nuit .mq-sec{background:var(--paper2)}
 html.nuit .top .logo img{filter:brightness(0) invert(1)!important}
@@ -23,10 +23,10 @@ html.nuit .mq-sec .mq-lg{background-color:#fff}
 html.nuit .pages::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:var(--hv-br,50vmin);pointer-events:none;background:radial-gradient(ellipse var(--hv-br,50vmin) var(--hv-br,50vmin) at 50% calc(var(--hv-by,62vh) - 100vh),#F6F3EC 0,#F6F3EC 52%,rgba(11,22,38,0) 100%)}
 html.nuit #p-brief .pg-in{clip-path:inset(-60px -100vmax -200px)}
 /* barre du haut : claire tant que la scène derrière est claire (haut de page, scène finale), nuit dès que le bleu arrive */
-html.nuit.hv-clair .top{background:transparent!important;--petrol:#00363E;--mute:#5A6383;color:#00363E}
+html.nuit.hv-clair .top{background:transparent!important;--petrol:#0B1626;--mute:#4A5A78;--n-ink:#0B1626;color:#0B1626}
 html.nuit.hv-clair .top .logo img{filter:none!important}
 html.nuit.hv-clair .hv-sw{background:rgba(0,54,62,.08)}
-html.nuit.hv-clair .hv-sw button{color:#00363E}
+html.nuit.hv-clair .hv-sw button{color:#0B1626}
 /* sur l'accueil, .cta est juste la ligne qui porte le bouton, pas un bloc : pas de bande bleue derrière */
 html.nuit #pages .cta,html.nuit .pg .cta,html.nuit .final .cta{background:transparent}
 /* ligne du process (Le brief) : la partie parcourue en lime, les étapes atteintes en lime aussi, au lieu d'un gros trait blanc */

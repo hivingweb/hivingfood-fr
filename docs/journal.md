@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Mode nuit de l'accueil : sur le haut de page et la scène finale (fonds clairs), les textes et les blocs passent du vert foncé au bleu nuit.
 - 2026-12-07 · Mode nuit de l'accueil : la ligne du process (Le brief) passe en lime avec ses étapes, au lieu d'un gros trait blanc.
 - 2026-12-07 · Mode nuit de l'accueil : bande bleue retirée derrière les boutons de bas de page (Envoyer un brief, etc.).
 - 2026-12-07 · Téléphone : la bulle « Retourner où vous en étiez » ne s'affiche plus sur l'accueil (elle reste sur ordinateur).
