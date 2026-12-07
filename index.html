@@ -972,11 +972,12 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
       const tt = t / 1000, W = hW, H = hH;
       const f = hN ? W / FW * 1.45 : Math.max(W / FW, H / FH), ox0 = (W - FW * f) / 2, oy0 = (H - FH * f) / 2;
       const c = 0, fo = 1 - sg(hu, ...T.flo), am = 1 - sg(hu, 0.02, T.flo[0]); // am : on fige le flottement avant le relais vidéo
+      const tbF = $('homeTxt').getBoundingClientRect(); // mesuré une seule fois par image, avant toute écriture (évite 11 recalculs de mise en page)
       fItems.forEach((it) => {
         const kin = introK(tt, (it.fg ? 0.25 : 0) + it.i * 0.05);
         let cx, cy;
-        if (hN) { cx = W / 2 + (it.x + it.w / 2 - FW / 2) * (W / FW) * 1.05; cy = H / 2 + (it.y + it.h / 2 - FH / 2) * (H / FH) * 0.95; const tr0 = $('homeTxt').getBoundingClientRect(), b0 = tr0.top - 30, b1 = tr0.bottom + 30; if (cy > b0 && cy < b1) cy = cy < (b0 + b1) / 2 ? b0 - (cy - b0) * 0.15 - 10 : b1 + (b1 - cy) * 0.15 + 12; } // sur téléphone : rien ne passe sur le texte
-        else { cx = ox0 + (it.x + it.w / 2) * f; cy = oy0 + (it.y + it.h / 2) * f; const tb = $('homeTxt').getBoundingClientRect(), hw = it.w * f / 2, hh = it.h * f / 2; if (!it.fg && cx + hw > tb.left - 10 && cx - hw < tb.right + 10 && cy - hh < tb.bottom + 14 && cy + hh > tb.bottom - 40) cy = tb.bottom + 14 + hh; } // rien ne touche le bloc de texte et ses boutons
+        if (hN) { cx = W / 2 + (it.x + it.w / 2 - FW / 2) * (W / FW) * 1.05; cy = H / 2 + (it.y + it.h / 2 - FH / 2) * (H / FH) * 0.95; const tr0 = tbF, b0 = tr0.top - 30, b1 = tr0.bottom + 30; if (cy > b0 && cy < b1) cy = cy < (b0 + b1) / 2 ? b0 - (cy - b0) * 0.15 - 10 : b1 + (b1 - cy) * 0.15 + 12; } // sur téléphone : rien ne passe sur le texte
+        else { cx = ox0 + (it.x + it.w / 2) * f; cy = oy0 + (it.y + it.h / 2) * f; const tb = tbF, hw = it.w * f / 2, hh = it.h * f / 2; if (!it.fg && cx + hw > tb.left - 10 && cx - hw < tb.right + 10 && cy - hh < tb.bottom + 14 && cy + hh > tb.bottom - 40) cy = tb.bottom + 14 + hh; } // rien ne touche le bloc de texte et ses boutons
         const dep = it.fg ? 1.7 : 1;
         let x = W / 2 + (cx - W / 2) * kin + Math.sin(tt * 0.5 + it.ph) * 10 * dep * kin * am, y = H / 2 + (cy - H / 2) * kin + Math.cos(tt * 0.42 + it.ph * 1.3) * 9 * dep * kin * am;
         const dx = x - mx, dy = y - my, dd = Math.hypot(dx, dy), R = hN ? 0 : 230;
@@ -985,12 +986,12 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
         x += it.ox; y += it.oy;
         x += (x - W / 2) * c * 1.3 * dep; y += (y - H / 2) * c * 1.3 * dep;
         const w = it.w * f, sc = (0.2 + 0.8 * kin) * (1 + c * 0.4 * dep), r = (1 - kin) * (it.i % 2 ? 50 : -50) + Math.sin(tt * 0.35 + it.ph) * 3 * am;
-        it.el.style.width = w + 'px';
+        if (it.lw !== w) { it.lw = w; it.el.style.width = w + 'px'; }
         it.el.style.transform = 'translate(' + (x - w / 2) + 'px,' + (y - it.h * f / 2) + 'px) rotate(' + r + 'deg) scale(' + sc + ')';
         it.el.style.opacity = Math.min(sg(kin, 0, 0.25), fo);
       });
       const pk = introK(tt, 0.5), pw = FW * f;
-      part.style.width = pw + 'px';
+      if (part.lw !== pw) { part.lw = pw; part.style.width = pw + 'px'; }
       part.style.transform = 'translate(' + (hN ? (W - pw) / 2 : ox0) + 'px,' + (hN ? (H - FH * f) / 2 : oy0) + 'px) scale(' + ((0.85 + 0.15 * pk) * (1 + c * 0.5)) + ') translateY(' + (Math.sin(tt * 0.3) * 6 * am) + 'px)';
       part.style.opacity = Math.min(pk, fo);
       tItems.forEach((it) => {
@@ -999,7 +1000,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
         const dx = x - mx, dy = y - my, dd = Math.hypot(dx, dy), push = dd < 230 ? (1 - dd / 230) * 60 * am : 0;
         it.ox += ((dd ? dx / dd * push : 0) - it.ox) * 0.08; it.oy += ((dd ? dy / dd * push : 0) - it.oy) * 0.08; x += it.ox; y += it.oy;
         const r = (it.rot + Math.sin(tt * 0.4 + it.ph) * 4 * am) * kin + (1 - kin) * (it.i % 2 ? 40 : -40);
-        it.el.style.width = fw + 'px'; it.el.style.transform = 'translate(' + (x - fw / 2) + 'px,' + (y - fw / 2) + 'px) rotate(' + r + 'deg) scale(' + (0.25 + 0.75 * kin) + ')';
+        if (it.lw !== fw) { it.lw = fw; it.el.style.width = fw + 'px'; } it.el.style.transform = 'translate(' + (x - fw / 2) + 'px,' + (y - fw / 2) + 'px) rotate(' + r + 'deg) scale(' + (0.25 + 0.75 * kin) + ')';
         it.el.style.opacity = Math.min(sg(kin, 0, 0.3), 1 - sg(hu, 0.04, T.flo[0]));
       });
     }
@@ -1030,7 +1031,26 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     const m = k >= 0.999 ? 'none' : 'radial-gradient(closest-side, #000 ' + Math.round(100 - (1 - k) * 90) + '%, transparent 100%)';
     v.style.webkitMaskImage = m; v.style.maskImage = m; layer.style.mixBlendMode = k < 0.999 ? 'multiply' : 'normal';
   }
-  const prog = (sc, H, end) => { const r = sc.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - H))) * end; };
+  // Mesures de mise en page gardées en mémoire : on ne remesure plus la page à chaque image (c'était la cause des saccades).
+  // Elles sont recalculées seulement quand la mise en page change (redimensionnement, chargement, images, pages bloquées).
+  const LC = { dirty: true, W: 0, H: 0, sc: null, sc2: null, pagesT: 0, pg: [], rd: [], dh: { t: 0, h: 0 } };
+  const roadPg = roads.map((rd) => pages.indexOf(rd.closest('.pg')));
+  const absR = (el, y) => { const r = el.getBoundingClientRect(); return { t: r.top + y, h: r.height, none: !r.width && !r.height }; };
+  const topOf = (c) => c.none ? 0 : c.t - scrollY;
+  function measure() {
+    const y = scrollY;
+    LC.W = stage.clientWidth; LC.H = stage.clientHeight;
+    LC.sc = absR(scroller, y); LC.sc2 = absR(scroller2, y); LC.pagesT = $('pages').getBoundingClientRect().top + y;
+    LC.pg = pages.map((pg) => absR(pg, y)); LC.rd = roads.map((rd) => absR(rd, y));
+    const dh = $('dhead'); LC.dh = dh ? { t: dh.offsetTop, h: dh.offsetHeight } : { t: 0, h: 0 };
+    LC.dirty = false;
+  }
+  const relayout = () => { LC.dirty = true; };
+  addEventListener('resize', relayout); addEventListener('load', relayout);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(relayout); [document.body, stage, scroller, scroller2, $('pages')].concat(pages).forEach((el) => el && ro.observe(el)); }
+  const prog = (c, H, end) => Math.min(1, Math.max(0, -topOf(c) / Math.max(1, c.h - H))) * end;
+  // n'écrit un style que s'il change (évite de redemander au navigateur de recalculer les masques des vidéos à chaque image)
+  const setS = (el, k, v) => { const m = el._ls || (el._ls = {}); if (m[k] !== v) { m[k] = v; el.style[k] = v; } };
   let uS = null, uLoop = false;
   // la fiche recette (titre, traits, étiquettes) se joue toute seule dès que le burger est posé
   // dA[0] : titre. dA[1..7] : les 7 étiquettes, chacune part quand son ingrédient est posé dans la vidéo
@@ -1038,9 +1058,9 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   let dRaf = 0, dLast = 0; const dCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function dStep(t) { dRaf = 0; const dt = Math.min(0.05, Math.max(0, (t - dLast) / 1000)); dLast = t; for (let k = 0; k < 8; k++) dA[k] = dTg[k] > dA[k] ? Math.min(1, dA[k] + dt / dDur[k]) : Math.max(0, dA[k] - dt / 0.25); draw(); }
   function draw() {
-    const W = stage.clientWidth, H = stage.clientHeight, narrow = W <= 720;
-    const uRaw = prog(scroller, H, T.end), u2 = prog(scroller2, H, T2.end);
-    // lissage du defilement sur l'ouverture : la video glisse au lieu de suivre chaque cran de molette
+    if (LC.dirty) measure();
+    const W = LC.W, H = LC.H, narrow = W <= 720;
+    const uRaw = prog(LC.sc, H, T.end), u2 = prog(LC.sc2, H, T2.end);    // lissage du defilement sur l'ouverture : la video glisse au lieu de suivre chaque cran de molette
     if (uS === null) uS = uRaw; uS += (uRaw - uS) * 0.16;
     if (Math.abs(uRaw - uS) < 0.0006) uS = uRaw; else if (!uLoop) { uLoop = true; requestAnimationFrame(() => { uLoop = false; draw(); }); }
     const u = Math.min(uRaw, uS) < 1.3 ? uS : uRaw;
@@ -1053,7 +1073,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     const HV = $('diag').dataset.h; if (!narrow && (HV === '1' || HV === '3')) { D.tx = W * 0.62; D.ty = H * 0.54; }
     if (HV === '2') { if (narrow) { D.s *= 1.05; D.ty = H * 0.58; } else { D.s *= 0.92; D.ty = H * 0.64; } }
     if (HV === '2') { // le burger reste toujours sous le texte, avec de l'air, quelle que soit la taille d'écran
-      const dh = $('dhead'), hb = dh.offsetTop + dh.offsetHeight + (narrow ? 26 : 40), lb = H - (narrow ? 58 : 64);
+      const hb = LC.dh.t + LC.dh.h + (narrow ? 26 : 40), lb = H - (narrow ? 58 : 64);
       const sMax = Math.max(0.05, (lb - hb) / 914); if (narrow) { D.s = Math.min(W * 0.29 / 650, sMax * 0.86); D.ty = (hb + lb) / 2 + 5 * D.s; } if (D.s > sMax) D.s = sMax;
       const top = D.ty - 462 * D.s, bot = D.ty + 452 * D.s;
       if (top < hb) D.ty = hb + 462 * D.s; else if (bot > lb) D.ty = lb - 452 * D.s;
@@ -1079,10 +1099,10 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     const sv = s * (0.966 * 941) / (0.927 * VH), X1 = tx + (841.9 - cx) * s, Y1 = ty + (467.7 - cy) * s;
     const x1v = X1 - 0.496 * VW * sv, y1v = Y1 - 0.4846 * VH * sv, pv0 = ease(sg(u, 0.58, 0.92));
     const kv = k0 + (sv - k0) * pv0;
-    vhE.style.width = VW + 'px'; vhE.style.height = VH + 'px';
+    setS(vhE, 'width', VW + 'px'); setS(vhE, 'height', VH + 'px');
     vhE.style.transform = 'translate(' + (x0v + (x1v - x0v) * pv0) + 'px,' + (y0v + (y1v - y0v) * pv0) + 'px) scale(' + kv + ')';
     { const e = Math.min(14, 30 * pv0); const m = pv0 > 0.001 ? 'linear-gradient(to right,transparent,#000 ' + e + '%,#000 ' + (100 - e) + '%,transparent),linear-gradient(to bottom,transparent,#000 ' + e + '%,#000 ' + (100 - e) + '%,transparent)' : 'none';
-      vhE.style.webkitMaskImage = m; vhE.style.maskImage = m; vhE.style.webkitMaskComposite = 'source-in'; vhE.style.maskComposite = 'intersect'; }
+      setS(vhE, 'webkitMaskImage', m); setS(vhE, 'maskImage', m); setS(vhE, 'webkitMaskComposite', 'source-in'); setS(vhE, 'maskComposite', 'intersect'); }
     if (vhE.readyState >= 2) vhE._ok = true; // une fois la video prete, on ne la cache plus pendant les recherches d'image (sinon flash blanc)
     const vOn = !!vhE._ok && u > 0.004;
     vhE.style.opacity = u < T.toEcl[0] ? (vOn ? 1 : 0) : 0;
@@ -1158,31 +1178,32 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
         const el = dlabs[i]; el.style.opacity = sg(pr, 0.45, 0.9); el.style.pointerEvents = pr > 0.8 ? 'auto' : 'none';
         el.style.transform = 'translate(' + (left ? 'calc(' + (lx - 14) + 'px - 100%)' : (lx + 14) + 'px') + ',calc(' + ly + 'px - 50%))';
       });
-      $('dsvg').innerHTML = svg;
+      { const ds = $('dsvg'); if (ds._svg !== svg) { ds._svg = svg; ds.innerHTML = svg; } }
     }
 
     // 3. Les pages : le chemin de chaque page se dessine au défilement
     // la page se bloque à l'écran le temps que les étapes 01, 02, 03 s'allument, puis on repart
-    roads.forEach((rd) => {
-      const pg = rd.closest('.pg'), pin = pg && pg.classList.contains('pin');
+    roads.forEach((rd, ri) => {
+      const pi = roadPg[ri], pg = pi >= 0 ? pages[pi] : null, pin = pg && pg.classList.contains('pin');
       let lp;
-      if (pin) { const r = pg.getBoundingClientRect(), d0 = +pg.dataset.p0, ex = +pg.dataset.ex; lp = sg(-r.top - d0, ex * 0.02, ex * 0.55); if (r.bottom < H * 0.98) lp = 1; }
-      else { const r = rd.getBoundingClientRect(); lp = sg(innerHeight * 0.9 - r.top, 0, innerHeight * 0.55); }
-      rd.querySelector('.rcr').setAttribute('width', lp >= 0.999 ? 900 : 10 + 780 * lp); /* la ligne se remplit de 01 vers 03, sans jamais déborder */ rd.querySelectorAll('.rs').forEach((x, k) => x.classList.toggle('on', narrow ? lp >= [0.05, 0.45, 0.9][k] : lp >= +x.dataset.at));
+      if (pin) { const c = LC.pg[pi], rt = topOf(c), d0 = +pg.dataset.p0, ex = +pg.dataset.ex; lp = sg(-rt - d0, ex * 0.02, ex * 0.55); if (rt + c.h < H * 0.98) lp = 1; }
+      else { const rt = topOf(LC.rd[ri]); lp = sg(innerHeight * 0.9 - rt, 0, innerHeight * 0.55); }
+      const w = lp >= 0.999 ? 900 : 10 + 780 * lp; if (rd._w !== w) { rd._w = w; (rd._rcr || (rd._rcr = rd.querySelector('.rcr'))).setAttribute('width', w); } /* la ligne se remplit de 01 vers 03, sans jamais déborder */
+      (rd._rs || (rd._rs = [...rd.querySelectorAll('.rs')])).forEach((x, k) => x.classList.toggle('on', narrow ? lp >= [0.05, 0.45, 0.9][k] : lp >= +x.dataset.at));
     });
-    const pr0 = $('pages').getBoundingClientRect(), inPages = pr0.top < 70;
-    let cur = -1; pages.forEach((pg, i) => { const r = pg.getBoundingClientRect(); if (r.top < H * 0.5 && r.bottom > H * 0.5) cur = i; });
+    const inPages = LC.pagesT - scrollY < 70;
+    let cur = -1; LC.pg.forEach((c, i) => { const rt = topOf(c); if (rt < H * 0.5 && rt + c.h > H * 0.5) cur = i; });
     navA.forEach((a, i) => a.classList.toggle('on', i === cur));
 
     // 4. À la fin : la cloche se soulève et laisse l'assiette vide, prête pour le produit de la marque
     ecl2.style.display = 'none'; plateImg.style.display = 'none'; $('vdark').style.display = 'none';
     $('plate').style.opacity = 1; $('plate').style.visibility = 'visible';
     // la cloche commence à se soulever dès que la fin entre dans l'écran
-    const ent = Math.min(1, Math.max(0, 1 - scroller2.getBoundingClientRect().top / H));
+    const ent = Math.min(1, Math.max(0, 1 - topOf(LC.sc2) / H));
     scrub(v2, 'v2', sg(u2 + (ent - 1) * 1.0, ...T2.v2));
     const vs = narrow ? W * 1.15 / 854 : Math.min(W * 0.66 / 854, H * 0.62 / 480), vw = 854 * vs, vh = 480 * vs, vx = (W - vw) / 2, vy = H * (narrow ? 0.66 : 0.63) - 0.6 * vh;
-    v2.style.objectFit = 'fill'; v2.style.inset = 'auto'; v2.style.left = vx + 'px'; v2.style.top = vy + 'px'; v2.style.width = vw + 'px'; v2.style.height = vh + 'px';
-    const mk = 'linear-gradient(to bottom, transparent 0%, #000 30%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)'; v2.style.webkitMaskComposite = 'source-in'; v2.style.maskComposite = 'intersect'; v2.style.webkitMaskImage = mk; v2.style.maskImage = mk;
+    setS(v2, 'objectFit', 'fill'); setS(v2, 'inset', 'auto'); setS(v2, 'left', vx + 'px'); setS(v2, 'top', vy + 'px'); setS(v2, 'width', vw + 'px'); setS(v2, 'height', vh + 'px');
+    const mk = 'linear-gradient(to bottom, transparent 0%, #000 30%, #000 88%, transparent 100%), linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)'; setS(v2, 'webkitMaskComposite', 'source-in'); setS(v2, 'maskComposite', 'intersect'); setS(v2, 'webkitMaskImage', mk); setS(v2, 'maskImage', mk);
     const sp = $('spot'), spv = ease(sg(u2, ...T2.spot));
     sp.style.left = (vx + 0.5 * vw) + 'px'; sp.style.top = (vy + 0.6 * vh) + 'px'; sp.style.setProperty('--w', (0.36 * vw) + 'px');
     // la pastille tombe sur l'assiette avec un petit rebond, l'anneau s'ouvre et quelques éclats partent
@@ -1205,9 +1226,12 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   // le téléphone du « 1 contenu » tourne et monte avec le défilement
   const phw = document.querySelector('.phw');
   // il flotte et pivote doucement en continu, et le défilement ajoute sa rotation par-dessus
+  // on ne mesure le téléphone que lorsqu'il est près de l'écran (avant : une mesure de la page à chaque image, partout)
+  let phVis = false; const phCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (phw) { if (window.IntersectionObserver) new IntersectionObserver((es) => { phVis = es[es.length - 1].isIntersecting; }, { rootMargin: '200px 0px' }).observe(phw.parentElement); else phVis = true; }
   function phoneLoop(t) {
     requestAnimationFrame(phoneLoop);
-    if (!phw || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!phw || !phVis || phCalm) return;
     const r = phw.parentElement.getBoundingClientRect(), H = innerHeight;
     if (r.bottom < -200 || r.top > H + 200) return;
     const p = Math.min(1, Math.max(0, (H - r.top) / (H + r.height))) - 0.5, e = Math.sign(p) * Math.pow(Math.abs(p) * 2, 1.2) / 2, s = t / 1000;
@@ -1256,9 +1280,16 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     w.querySelector('.next').addEventListener('click', () => { boost += step() * 2; });
     w.querySelector('.prev').addEventListener('click', () => { boost -= step() * 2; });
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // largeur du défilé gardée en mémoire (avant : remesurée à chaque image) ; rien n'est écrit quand il est hors de l'écran
+    let halfW = 0, vis = true; const remeasure = () => { halfW = 0; };
+    addEventListener('resize', remeasure); addEventListener('load', remeasure);
+    if (window.ResizeObserver) new ResizeObserver(remeasure).observe(tr);
+    if (window.IntersectionObserver) new IntersectionObserver((es) => { vis = es[es.length - 1].isIntersecting; }, { rootMargin: '100px 0px' }).observe(w);
     (function loop(t) {
       const dt = Math.min(0.05, (t - last) / 1000); last = t;
-      const half = tr.scrollWidth / 2 + 10, mv = boost * 0.12; boost -= mv;
+      if (!vis) { requestAnimationFrame(loop); return; }
+      if (!halfW) halfW = tr.scrollWidth / 2 + 10;
+      const half = halfW, mv = boost * 0.12; boost -= mv;
       x -= (hover || reduce ? 0 : 34 * dt) + mv;
       if (x <= -half) x += half; if (x > 0) x -= half;
       tr.style.transform = 'translateX(' + x + 'px)';
@@ -1333,7 +1364,9 @@ function put(el,y,o,extra){if(!el)return;el.style.setProperty('translate','0 '+y
 var sy=scrollY;
 function loop(){
  sy+=(scrollY-sy)*.14;if(Math.abs(scrollY-sy)<.3)sy=scrollY;var lag=scrollY-sy,vh=innerHeight;
- for(var i=0;i<st.length;i++){var s=st[i],r=s.pg.getBoundingClientRect(),top=r.top+lag,bot=r.bottom+lag;
+ /* toutes les positions sont lues d'abord, puis les styles écrits (avant : une mesure entre chaque écriture, ce qui forçait un recalcul par page) */
+ var RS=[];for(var j=0;j<st.length;j++)RS.push(st[j].pg.getBoundingClientRect());
+ for(var i=0;i<st.length;i++){var s=st[i],r=RS[i],top=r.top+lag,bot=r.bottom+lag;
   if(bot<-vh*.3||top>vh*1.3)continue;
   var e=cl(1-top/vh),x=cl((vh-bot)/vh);
   if(Math.abs(e-s.e)<.0005&&Math.abs(x-s.x)<.0005)continue;s.e=e;s.x=x;
@@ -1410,10 +1443,17 @@ PROJ.concat(PROJ).forEach(function(p,i){h+='<a class="pj'+(p.vid?' has-vid':'')+
  +'<div class="tx"><span class="ty">'+p.ty+'</span><span class="br">'+p.br+'</span><span class="ta">'+p.ta+'</span></div></a>'});
 b.innerHTML=h+'</div>';
 var row=b.querySelector('.pj-row'),hold=0,pos=0,last=0,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function half(){return row.scrollWidth/2}
+/* largeurs gardées en mémoire (avant : remesurées à chaque image) ; le carrousel ne bouge pas quand il est hors de l'écran */
+var HW=0,OV=false,VIS=true;function meas(){HW=row.scrollWidth/2;OV=row.scrollWidth>row.clientWidth}function dirty(){HW=0}
+addEventListener('resize',dirty);addEventListener('load',dirty);if(window.ResizeObserver)new ResizeObserver(dirty).observe(row);
+row.querySelectorAll('img,video').forEach(function(m){m.addEventListener(m.tagName==='IMG'?'load':'loadedmetadata',dirty)});
+if(window.IntersectionObserver)new IntersectionObserver(function(es){VIS=es[es.length-1].isIntersecting},{rootMargin:'100px 0px'}).observe(row);
+function half(){if(!HW)meas();return HW}
 function stop(ms){hold=performance.now()+(ms||2500)}
 function tick(t){var dt=last?Math.min(t-last,60):16;last=t;
- if(t>hold&&!RM&&row.scrollWidth>row.clientWidth){pos+=dt*0.045;if(pos>=half())pos-=half();row.scrollLeft=pos}else{pos=row.scrollLeft;if(pos>=half()){pos-=half();row.scrollLeft=pos}}
+ if(!VIS){requestAnimationFrame(tick);return}
+ if(!HW)meas();
+ if(t>hold&&!RM&&OV){pos+=dt*0.045;if(pos>=half())pos-=half();row.scrollLeft=pos}else{pos=row.scrollLeft;if(pos>=half()){pos-=half();row.scrollLeft=pos}}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
 row.addEventListener('mouseenter',function(){hold=Infinity});row.addEventListener('mouseleave',function(){stop(400)});
@@ -1769,7 +1809,8 @@ if(g('hv-min'))b.classList.add('min');
 function tone(){if(!b.classList.contains('in'))return;var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;b.style.visibility='hidden';var el=document.elementFromPoint(x,y);b.style.visibility='';var dark=false;
  while(el&&el!==document.documentElement){var m=(getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[]);if(m.length>=3&&(m.length<4||+m[3]>.5)){dark=(.299*m[0]+.587*m[1]+.114*m[2])/255<.45;break}el=el.parentElement}
  b.classList.toggle('lt',dark)}
-var tq=0;function tt(){if(tq)return;tq=requestAnimationFrame(function(){tq=0;tone()})}
+/* au défilement, la couleur du bouton est revérifiée au plus toutes les 200 ms (avant : à chaque image) */
+var tq=0;function tt(){if(tq)return;tq=setTimeout(function(){tq=0;requestAnimationFrame(tone)},200)}
 addEventListener('scroll',tt,{passive:true});addEventListener('resize',tt);setInterval(tone,1200);
 rest();upd();tone();
 })();
@@ -1782,17 +1823,25 @@ rest();upd();tone();
   const els=[...box.querySelectorAll('.fd')].map((el,i)=>({el,x:+el.dataset.x,y:+el.dataset.y,r:+el.dataset.r||0,ph:i*1.73,ox:0,oy:0,t:el.classList.contains('ftal')}));
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let mx=-9999,my=-9999,t0=null;
-  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+  /* mesures gardées en mémoire (avant : taille du décor et de chaque élément remesurées à chaque image) */
+  let W=0,H=0,rb={left:0,top:0},vis=true,dirty=true;
+  const remeasure=()=>{dirty=true}, place=()=>{if(mx>-9999){const r=box.getBoundingClientRect();rb={left:r.left,top:r.top}}};
+  addEventListener('resize',remeasure); addEventListener('load',remeasure);
+  if(window.ResizeObserver) new ResizeObserver(remeasure).observe(box);
+  if(window.IntersectionObserver) new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(vis)dirty=true}).observe(box);
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;place()},{passive:true});
+  addEventListener('scroll',place,{passive:true});
   (function loop(ts){
-    if(t0===null)t0=ts; const t=(ts-t0)/1000, W=box.clientWidth, H=box.clientHeight, rb=box.getBoundingClientRect();
-    if(W&&box.offsetParent!==null&&getComputedStyle(box).opacity!=='0'){
+    if(t0===null)t0=ts; const t=(ts-t0)/1000;
+    if(vis&&dirty){W=box.clientWidth;H=box.clientHeight;const r=box.getBoundingClientRect();rb={left:r.left,top:r.top};els.forEach(it=>{it.w=it.el.offsetWidth;it.h=it.el.offsetHeight});dirty=false}
+    if(vis&&W&&(parseFloat(box.style.opacity)||(box.style.opacity===''?1:0))>0){
       els.forEach(it=>{
         const k=Math.min(1,Math.max(0,(t-0.15-it.ph*0.06)/1.2)), e=1-Math.pow(1-k,3);
         const amp=calm?0:(it.t?10:7);
         let x=it.x*W+Math.sin(t*0.5+it.ph)*amp, y=it.y*H+Math.cos(t*0.42+it.ph*1.3)*amp*1.2;
         const dx=x+rb.left-mx, dy=y+rb.top-my, d=Math.hypot(dx,dy), R=180, push=d<R&&!calm?(1-d/R)*(it.t?38:26):0;
         it.ox+=((d?dx/d*push:0)-it.ox)*0.08; it.oy+=((d?dy/d*push:0)-it.oy)*0.08;
-        const w=it.el.offsetWidth, h=it.el.offsetHeight, rot=it.r+(calm?0:Math.sin(t*0.35+it.ph)*(it.t?3:9));
+        const w=it.w, h=it.h, rot=it.r+(calm?0:Math.sin(t*0.35+it.ph)*(it.t?3:9));
         it.el.style.transform='translate('+(x+it.ox-w/2)+'px,'+(y+it.oy-h/2)+'px) rotate('+rot+'deg) scale('+(0.6+0.4*e)+')';
         it.el.style.visibility=e>0?'visible':'hidden';
       });
@@ -1880,7 +1929,9 @@ function f(n){n=Math.round(n);return n>=1e6?(n/1e6).toFixed(2).replace('.',',')+
 var c=[];
 function init(){c=[].slice.call(document.querySelectorAll('.dfl .cnt'));c.forEach(function(e){if(e._v)return;e._v=+e.dataset.v;e._s=+e.dataset.s;e.querySelector('strong').textContent=f(e._v)})}
 function go(){init();if(!c.length){setTimeout(go,500);return}
-setInterval(function(){c.forEach(function(e){if(Math.random()<.55){e._v+=e._s*(.3+Math.random()*1.7);e.querySelector('strong').textContent=f(e._v)}})},140)}
+/* les compteurs ne sont réécrits que lorsqu'ils sont à l'écran */
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(x){x.target._off=!x.isIntersecting})});c.forEach(function(e){io.observe(e)})}
+setInterval(function(){c.forEach(function(e){if(!e._off&&Math.random()<.55){e._v+=e._s*(.3+Math.random()*1.7);e.querySelector('strong').textContent=f(e._v)}})},140)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
 </body></html>
