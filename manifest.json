@@ -8,7 +8,7 @@
     "start_url": "/",
     "display": "standalone",
     "background_color": "#00363E",
-    "theme_color": "#C6EE8B",
+    "theme_color": "#F6F3EC",
     "icons": [
         {
             "src": "/icon-192.png",

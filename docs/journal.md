@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Téléphone : la barre du navigateur tout en haut prenait le vert lime (couleur de thème du fichier manifest.json). Elle prend maintenant la couleur du fond de la page, blanc sur l'accueil, crème ailleurs, bleu nuit en mode nuit (réglage ajouté dans nuit.js, manifest.json corrigé). Demandé par Victor.
 - 2026-12-07 · Accueil en mode nuit, page « Les résultats » : le logo hiving du ticket de caisse passe en blanc. Demandé par Victor, mis en ligne directement à sa demande.
 - 2026-12-07 · Mise en ligne du nouveau site : branche modif/nouveau-site fusionnée dans main (PR 15) sur le « allez on publie » de Victor. Site vérifié en production (pages, redirections, fonction du brief).
 - 2026-12-07 · Bandeau cookies : barre centrée en bas de page, contenu centré, plus de marge intérieure pour que rien ne colle au bord. Sur téléphone, titre, phrase, boutons et lien centrés sur quatre lignes. Demandé par Victor.

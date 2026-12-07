@@ -21,6 +21,16 @@
     if (cta) { top.insertBefore(g, cta); g.appendChild(sw); g.appendChild(cta); } else { g.appendChild(sw); top.appendChild(g); }
     poser(lire());
   }
+  // couleur de la barre du navigateur sur téléphone : la même que le fond de la page (jamais le vert lime)
+  function barre() {
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+    var accueil = !!document.getElementById('plk'), nuit = R.classList.contains('nuit') && !R.classList.contains('hv-clair');
+    var c = nuit ? '#0B1626' : (accueil ? '#ffffff' : '#F6F3EC');
+    if (m.content !== c) m.content = c;
+  }
+  try { new MutationObserver(barre).observe(R, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   if (lire()) R.classList.add('nuit');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', monter); else monter();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', barre); else barre();
 })();
