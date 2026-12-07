@@ -776,7 +776,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     <img class="pic ecl" id="eclImg" src="burger-eclate.webp" alt="Le burger Hiving éclaté, ingrédient par ingrédient">
     <div class="diag" id="diag" data-m="3" data-h="2"><svg id="dsvg" aria-hidden="true"></svg><div class="dhead" id="dhead" data-h="2"><div class="dh-tags"><span class="tg lime">FOOD</span><span class="tg navy">NOS CAMPAGNES</span><span class="tg out">7 ÉTAPES</span></div><span class="tg out dh-old">LA RECETTE</span><span class="dh-no">RECETTE N°01</span><h2>Notre recette</h2><div class="dh-txt"><p class="dh-s">Chaque campagne se monte comme un burger, couche par couche.</p><p class="dh-p">Du brief jusqu’aux résultats, voici les 7 étapes qu’on suit pour réaliser la vôtre.</p></div><div class="dh-meta"><span>7 ingrédients</span><span>Pour 1 marque</span><span>Servi par 1 talent</span></div><small>Cliquez sur une étape ou continuez à défiler</small></div><div class="dhint">Cliquez sur une étape ou continuez à défiler</div><div class="dleg" id="dleg"></div></div>
     <div class="home" id="home">
-      <video id="vh" muted playsinline preload="auto" aria-hidden="true"></video>
+      <canvas id="vh" width="1920" height="1080" aria-hidden="true"></canvas>
       <div class="plk" id="plk" aria-hidden="true"><i class="pa"></i><i class="pb"></i></div>
       <div class="hdeco" id="hdeco" aria-hidden="true"><div class="hb hb-a"></div><div class="hb hb-b"></div><img class="fd" src="deco/sesame-1.png" alt="" data-x="0.24" data-y="0.15" data-r="-10" style="width:55px;opacity:0.75"><img class="fd" src="deco/sesame-5.png" alt="" data-x="0.5" data-y="0.13" data-r="8" style="width:62px;opacity:0.6"><img class="fd" src="deco/sesame-7.png" alt="" data-x="0.62" data-y="0.87" data-r="-6" style="width:64px;opacity:0.6"><img class="fd" src="deco/sesame-4.png" alt="" data-x="0.84" data-y="0.93" data-r="12" style="width:58px;opacity:0.75"><img class="fd" src="deco/picto-toque.png" alt="" data-x="0.25" data-y="0.43" data-r="-8" style="width:34px;opacity:0.55"><img class="fd" src="deco/picto-basilic.png" alt="" data-x="0.69" data-y="0.71" data-r="10" style="width:36px;opacity:0.55"><figure class="fd ftal" data-x="0.13" data-y="0.31" data-r="-6" style="width:92px;opacity:1"><img src="m/qistoh.webp" alt="Qistoh"><figcaption>Qistoh</figcaption></figure><figure class="fd ftal" data-x="0.37" data-y="0.15" data-r="5" style="width:84px;opacity:1"><img src="m/swiss.webp" alt="Swiss Fit Cook"><figcaption>Swiss Fit Cook</figcaption></figure><figure class="fd ftal" data-x="0.79" data-y="0.8" data-r="6" style="width:92px;opacity:1"><img src="m/drice.webp" alt="Dricecook"><figcaption>Dricecook</figcaption></figure><figure class="fd ftal" data-x="0.93" data-y="0.71" data-r="-5" style="width:84px;opacity:1"><img src="m/flo.webp" alt="By Flo"><figcaption>By Flo</figcaption></figure></div>
       <div class="flo" id="flo"></div>
@@ -1052,6 +1052,22 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   const prog = (c, H, end) => Math.min(1, Math.max(0, -topOf(c) / Math.max(1, c.h - H))) * end;
   // n'écrit un style que s'il change (évite de redemander au navigateur de recalculer les masques des vidéos à chaque image)
   const setS = (el, k, v) => { const m = el._ls || (el._ls = {}); if (m[k] !== v) { m[k] = v; el.style[k] = v; } };
+  // Transition de l'accueil vers la planche : une suite de 124 images (dossier transition-planche/) au lieu d'une vidéo.
+  // Afficher une image déjà prête est instantané, alors qu'une vidéo doit recalculer chaque image au scroll : c'est ce qui saccadait.
+  // Les images arrivent du plus grossier au plus fin (1 sur 16, puis 1 sur 8…) : la transition est utilisable très vite, et se précise ensuite.
+  const SEQ = (() => {
+    const N = 124, dir = 'transition-planche/' + (innerWidth > 820 ? 'd' : 'm') + '/', cv = $('vh'), g = cv.getContext('2d'), im = new Array(N);
+    let want = 0, shown = -1;
+    const nearest = (i) => { for (let d = 0; d < N; d++) { if (i - d >= 0 && im[i - d] && im[i - d].ok) return i - d; if (i + d < N && im[i + d] && im[i + d].ok) return i + d; } return -1; };
+    const paint = () => { const j = nearest(want); if (j < 0 || j === shown) return; const m = im[j];
+      if (cv.width !== m.naturalWidth) { cv.width = m.naturalWidth; cv.height = m.naturalHeight; }
+      g.drawImage(m, 0, 0, cv.width, cv.height); shown = j; };
+    const order = []; const seen = new Set(); [16, 8, 4, 2, 1].forEach((st) => { for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } }); order.splice(order.indexOf(N - 1), 1); order.splice(1, 0, N - 1); // la dernière image tôt aussi
+    order.forEach((i) => { const m = new Image(); m.decoding = 'async'; im[i] = m;
+      m.src = dir + String(i).padStart(3, '0') + '.webp';
+      (m.decode ? m.decode() : new Promise((ok) => { m.onload = ok; })).then(() => { m.ok = true; if (i === 0) cv._ok = true; if (Math.abs(i - want) < Math.abs(shown - want) || shown < 0) paint(); }).catch(() => {}); });
+    return { show(f) { want = Math.round(Math.min(1, Math.max(0, f)) * (N - 1)); paint(); } };
+  })();
   let uS = null, uLoop = false;
   // la fiche recette (titre, traits, étiquettes) se joue toute seule dès que le burger est posé
   // dA[0] : titre. dA[1..7] : les 7 étiquettes, chacune part quand son ingrédient est posé dans la vidéo
@@ -1106,11 +1122,10 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     vhE.style.transform = 'translate(' + (x0v + (x1v - x0v) * pv0) + 'px,' + (y0v + (y1v - y0v) * pv0) + 'px) scale(' + kv + ')';
     { const e = Math.min(14, 30 * pv0); const m = pv0 > 0.001 ? 'linear-gradient(to right,transparent,#000 ' + e + '%,#000 ' + (100 - e) + '%,transparent),linear-gradient(to bottom,transparent,#000 ' + e + '%,#000 ' + (100 - e) + '%,transparent)' : 'none';
       setS(vhE, 'webkitMaskImage', m); setS(vhE, 'maskImage', m); setS(vhE, 'webkitMaskComposite', 'source-in'); setS(vhE, 'maskComposite', 'intersect'); }
-    if (vhE.readyState >= 2) vhE._ok = true; // une fois la video prete, on ne la cache plus pendant les recherches d'image (sinon flash blanc)
     const vOn = !!vhE._ok && u > 0.004;
     vhE.style.opacity = u < T.toEcl[0] ? (vOn ? 1 : 0) : 0;
     $('plk').style.opacity = vOn ? 1 - sg(u, 0.004, 0.09) : 1;
-    scrub(vhE, 'vh', sg(u, ...T.vh));
+    SEQ.show(sg(u, ...T.vh));
     const L1 = $('inox');
     if (u > T.v1[1]) { const qx = tx + (BX - cx) * s, qy = ty + (BY - cy) * s; L1.style.transformOrigin = Pvx + 'px ' + Pvy + 'px'; L1.style.transform = 'translate(' + (qx - Pvx) + 'px,' + (qy - Pvy) + 'px) scale(' + (s / rest) + ')'; }
     else L1.style.transform = '';
@@ -1334,16 +1349,12 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     addEventListener('touchend', () => { touching = false; clearTimeout(idle); idle = setTimeout(settle, 220); }, { passive: true });
   })();
   [inoxImg, plateImg, ecl, ecl2].forEach((im) => im.addEventListener('load', draw));
-  // Les vidéos sont chargées en entier en mémoire pour avancer image par image avec le scroll
-  [[$('vh'), 'transition-planche-hd', 'vh'], [v2, 'transition-cloche', 'v2']].forEach(([v, name, key]) => {
+  // La vidéo de la cloche est chargée en entier en mémoire pour avancer image par image avec le scroll
+  // (la transition de l'accueil, elle, est maintenant une suite d'images : voir SEQ)
+  [[v2, 'transition-cloche', 'v2']].forEach(([v, name, key]) => {
     v.addEventListener('loadedmetadata', () => { last[key] = -1; draw(); });
     const file = name + (v.canPlayType('video/mp4') ? '.mp4' : '.webm');
-    const one = () => fetch(file).then((res) => res.blob()).then((bl) => { v.src = URL.createObjectURL(bl); }).catch(() => { v.src = file; });
-    // sur ordinateur, la transition de l'accueil est en 2K : le fichier est coupé en deux morceaux qu'on recolle ici
-    if (key === 'vh' && innerWidth > 820 && v.canPlayType('video/mp4')) {
-      Promise.all(['transition-planche-2k-a.mp4', 'transition-planche-2k-b.mp4'].map((f) => fetch(f).then((res) => { if (!res.ok) throw 0; return res.arrayBuffer(); })))
-        .then((parts) => { v.src = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })); }).catch(one);
-    } else one();
+    fetch(file).then((res) => res.blob()).then((bl) => { v.src = URL.createObjectURL(bl); }).catch(() => { v.src = file; });
   });
   // liens : la table, et le retour sur la planche de la recette
   const go = (y) => scrollTo({ top: y, behavior: 'smooth' });

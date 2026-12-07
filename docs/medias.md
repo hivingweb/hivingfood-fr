@@ -163,3 +163,5 @@ Les vidéos de l'ccueil (scene-*, transition-*) sont rangées dans le dossier Bl
 | 4.5 Mo | `campagnes/v/swiss-mortadella-salamini-2.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-mortadella-salamini-2.mp4 |
 | 4.3 Mo | `campagnes/v/swiss-mortadella-salamini.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-mortadella-salamini.mp4 |
 | 2.5 Mo | `campagnes/v/swiss-ninja.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-ninja.mp4 |
+
+> Depuis le 2026-12-07, la transition de l'accueil vers la planche n'utilise plus les vidéos `transition-planche-*.mp4` : elle est jouée à partir de 124 images WebP rangées dans le dépôt, `transition-planche/d/` (1920 px, ordinateur, 10 Mo) et `transition-planche/m/` (960 px, téléphone, 3,7 Mo). Elles ont été tirées de la vidéo 2K (une image sur deux). Les trois vidéos restent sur Blob en secours ; on peut les supprimer une fois le nouveau site validé.
