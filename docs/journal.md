@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Accueil : le bouton Contact est revenu à sa place, tout à droite. Le réglage Jour / Nuit est juste avant lui.
 - 2026-12-07 · Mode nuit de l'accueil : logos des marques en blanc, petits objets des pages (grille-pain, tomate...) retirés en nuit seulement.
 - 2026-12-07 · Mode nuit de l'accueil, retouches : barre du haut claire tant que la scène derrière est claire, halo du burger qui continue jusqu'au brief, rond de lumière net (lampe torche) autour des petits objets.
 - 2026-12-07 · Essai de mode nuit sur l'accueil (`nuit-accueil.css`, fabriqué en partie par `docs/outils/nuit-accueil.pl`). Le haut de page et la scène finale restent clairs, le burger est éclairé par un halo, tout le texte sur fond foncé est en blanc. Le mode jour ne change pas.
