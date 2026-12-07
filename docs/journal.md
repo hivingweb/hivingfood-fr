@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Victor (avec Claude) · Roster (branche modif/nouveau-site) : test d'un mode nuit, repris du mode nuit du CRM Hiving (fond bleu nuit #0B1626, cartes #14243D, blocs #213E6B, lime, texte blanc). Un bouton Jour / Nuit est ajouté dans la barre du haut, le choix est gardé dans le navigateur du visiteur. Pour l'instant sur la page roster seulement, fichiers nuit.css et nuit.js. L'accueil n'est pas concerné : son burger et ses vidéos sont faits pour un fond clair.
+
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette », les trois pastilles au-dessus du titre (FOOD, NOS CAMPAGNES, 7 ÉTAPES) sont retirées. Le burger prend la place gagnée.
 
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette » sur une fenêtre réduite d'ordinateur. Le burger était calculé trop petit, avec les couches et les bulles tassées et beaucoup de vide. Il grossit maintenant tant que les bulles tiennent sur les côtés et il est centré dans la place libre. Sous 1000 px de large, les bulles passent en version courte (pastille et nom) et les traits sont plus courts.

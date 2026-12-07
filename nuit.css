@@ -1,0 +1,42 @@
+/* Mode nuit du site, repris du mode nuit du CRM Hiving.
+   Fond bleu nuit #0B1626, cartes #14243D, blocs #213E6B, lime #C6EE8B, texte blanc, texte secondaire #A9B8D0.
+   Le mode s'active avec la classe "nuit" sur <html> (voir nuit.js). Sans cette classe, rien ne change. */
+
+/* le bouton Jour / Nuit, visible dans les deux modes */
+.hv-r{display:flex;align-items:center;gap:10px;flex:none}
+.hv-sw{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,54,62,.08)}
+.hv-sw button{border:0;border-radius:999px;padding:7px 12px;background:transparent;color:#00363E;font:800 10px Poppins,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;line-height:1.2}
+.hv-sw button[aria-pressed=true]{background:#C6EE8B;color:#00363E}
+.hv-sw button:focus-visible{outline:2px solid #C6EE8B;outline-offset:2px}
+@media (max-width:720px){.hv-sw{padding:2px}.hv-sw button{padding:5px 7px;font-size:8px;letter-spacing:.08em}.hv-r{gap:6px}.hv-r .pill{padding:8px 11px;font-size:10px;letter-spacing:.12em}.top{gap:8px}}
+
+html.nuit{color-scheme:dark;--paper:#0B1626;--paper2:#14243D;--petrol:#FFFFFF;--petrol2:#D5DEEC;--mute:#A9B8D0;--line:rgba(255,255,255,.14);
+  --n-bg:#0B1626;--n-card:#14243D;--n-bloc:#213E6B;--n-ink:#00363E}
+html.nuit .hv-sw{background:rgba(255,255,255,.08)}
+html.nuit .hv-sw button{color:#fff}
+html.nuit .hv-sw button[aria-pressed=true]{color:#00363E}
+
+/* éléments communs aux pages */
+html.nuit .logo img,html.nuit .tick .t1 img,html.nuit .fc .lg{filter:brightness(0) invert(1)}
+html.nuit .top,html.nuit .bar{background:rgba(11,22,38,.92)}
+html.nuit .pill.lime,html.nuit .tg.lime,html.nuit .add,html.nuit .stamp,html.nuit .ok .st,html.nuit .chip.sz.on{color:var(--n-ink)}
+html.nuit .stamp,html.nuit .ok .st{border-color:var(--n-ink)}
+html.nuit .pill.dark,html.nuit .tg.navy,html.nuit .chip.on,html.nuit .tk .ro,html.nuit .tk.in .add,html.nuit .fc .x,html.nuit .mob{background:var(--n-bloc);border-color:var(--n-bloc);color:#fff}
+html.nuit .chip.sz.on{background:var(--lime);border-color:var(--lime)}
+html.nuit .fc .x{color:var(--lime)}
+html.nuit .tg.out,html.nuit .chip{border-color:rgba(255,255,255,.3)}
+html.nuit h1 em,html.nuit h2 em{color:var(--n-ink)}
+
+/* roster */
+html.nuit .ph,html.nuit .tk-h,html.nuit .tick .t2,html.nuit .tick .tot{border-color:rgba(255,255,255,.25)}
+html.nuit .tk,html.nuit .tick{background:var(--n-card);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+html.nuit .tk:hover{box-shadow:0 18px 34px rgba(0,0,0,.4)}
+html.nuit .tick::before{background:linear-gradient(-45deg,var(--n-card) 7px,transparent 0) 0 0/14px 10px,linear-gradient(45deg,var(--n-card) 7px,transparent 0) 0 0/14px 10px;background-repeat:repeat-x}
+html.nuit .tick::after{background:linear-gradient(-135deg,var(--n-card) 7px,transparent 0) 0 0/14px 10px,linear-gradient(135deg,var(--n-card) 7px,transparent 0) 0 0/14px 10px;background-repeat:repeat-x}
+html.nuit .fc{background:var(--n-card)}
+html.nuit .fc .pic{background:var(--n-bg)}
+html.nuit .fc .nts>div{background:var(--n-bloc);box-shadow:none}
+html.nuit .fc .pt{color:#D5DEEC}
+html.nuit .fc .sts div{border-color:rgba(255,255,255,.18)}
+html.nuit .fc .idl .tg.out{border-color:rgba(255,255,255,.5);color:#fff}
+html.nuit #hv-ret{background:var(--n-bloc)}
