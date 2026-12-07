@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Accueil en mode nuit : le bas de page à partir du bloc « Le groupe » passe en bleu nuit foncé (#0B1626), et le logo du haut y reste blanc (il devenait vert foncé, donc invisible). Sur les autres pages le logo du haut est toujours blanc en nuit. Demandé par Victor.
 - 2026-12-07 · Icône d'onglet : le v est décalé à droite dans sa case pour être plus près du titre de l'onglet. Demandé par Victor.
 - 2026-12-07 · Icône d'onglet (le v dans son rond) réduite pour être à la hauteur du texte de l'onglet, trait légèrement épaissi pour rester lisible. favicon.svg, favicon-32.png, favicon.png et favicon.ico refaits. Demandé par Victor.
 - 2026-12-07 · Bouton « Contact » du haut de page réparé sur les 8 pages expertises et la page studios : il ne menait nulle part, il ouvre maintenant le formulaire de brief de l'accueil comme sur les autres pages.

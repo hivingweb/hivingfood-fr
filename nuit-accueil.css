@@ -161,3 +161,8 @@ html.nuit .hub .dfl .cnt.lime{background-color:var(--lime);color:var(--n-ink)}
 html.nuit .rsx-k{color:#0B1626}
 html.nuit .pj-b{border-color:#fff}
 html.nuit .tg.out.wh{background:rgba(11,22,38,.35)}
+/* Bas de l'accueil à partir de « Le groupe » : bleu nuit foncé (pendant du fond blanc en mode jour) */
+html.nuit .foot .mm,html.nuit .foot .rsx,html.nuit .foot .foot-mid,html.nuit .foot .foot-bot{background:#0B1626;box-shadow:0 0 0 100vmax #0B1626;clip-path:inset(0 -100vmax)}
+html.nuit .foot .foot-bot{clip-path:inset(0 -100vmax -120px)}
+html.nuit .foot .mm{border-top:0;margin-top:0}
+html.nuit body.at-foot .top .logo img{filter:brightness(0) invert(1)!important}
