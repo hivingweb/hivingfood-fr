@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Maxime (avec Claude) · Bloc écosystème de l'accueil : le lien vers www.sense.contact/agence-social-media-food/ perd ses paramètres utm (aucun outil de mesure ne les lit sur sense.contact) ; un lien propre compte mieux pour le référencement de SËNSE. Modifié dans food-home-v2.jsx et food-home-v2.js.
+
 - 2026-12-02 · Maxime (avec Claude) · Bloc écosystème de l'accueil : la carte SËNSE pointe maintenant vers www.sense.contact/agence-social-media-food/ (au lieu de l'accueil sense.contact), mêmes paramètres utm. Modifié dans food-home-v2.jsx et food-home-v2.js. Aucune page ni URL modifiée.
 
 - 2026-11-30 · Maxime (avec Claude) · Ancien site sauvegardé sur la branche sauvegarde/ancien-site (copie de main au 30/11, à ne jamais modifier ni supprimer) avant le lancement du nouveau site par Victor. Nouvelle règle dans CLAUDE.md §7 : une refonte ne remplace que le design et les pages, jamais la data (médias, talents, api, redirections, validations, mentions légales).
