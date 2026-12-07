@@ -615,7 +615,8 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 .diag[data-m] .dlab.c small{display:block;margin-top:4px;font-size:12px;font-weight:500;color:var(--mute);}
 .diag[data-m] .dlab.c .go{flex:none;width:26px;height:26px;margin-left:4px;border-radius:50%;border:1.5px solid rgba(0,54,62,.22);display:grid;place-items:center;}
 .diag[data-m] .dlab.c .go svg{position:static;inset:auto;width:10px;height:10px;fill:none;stroke:var(--petrol);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
-@media (max-width:720px){.diag[data-m] .dlab.c{gap:6px;padding:4px 10px 4px 4px;border-radius:999px;box-shadow:0 6px 16px rgba(0,54,62,.12),0 0 0 1px rgba(0,54,62,.06);}.diag[data-m] .dlab.c .no{width:20px;height:20px;font-size:8px;}.diag[data-m] .dlab.c b{font-size:9.5px!important;}.diag[data-m] .dlab.c small,.diag[data-m] .dlab.c .go{display:none;}.dhead[data-h="2"] h2{font-size:10vw;}}
+@media (max-width:1000px){.diag[data-m] .dlab.c{gap:8px;padding:6px 14px 6px 6px;border-radius:999px;}.diag[data-m] .dlab.c .no{width:28px;height:28px;font-size:11px;}.diag[data-m] .dlab.c small,.diag[data-m] .dlab.c .go{display:none;}}
+@media (max-width:720px){.diag[data-m] .dlab.c{gap:5px;padding:4px 8px 4px 4px;border-radius:999px;box-shadow:0 6px 16px rgba(0,54,62,.12),0 0 0 1px rgba(0,54,62,.06);}.diag[data-m] .dlab.c .no{width:20px;height:20px;font-size:8px;}.diag[data-m] .dlab.c b{font-size:9px!important;}.diag[data-m] .dlab.c small,.diag[data-m] .dlab.c .go{display:none;}.dhead[data-h="2"] h2{font-size:10vw;}}
 
 /* Accueil blanc : ingrédients et talents en apesanteur */
 .home{position:absolute;inset:0;background:#fff;z-index:3;}
@@ -1137,7 +1138,8 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     if (HV === '2') { if (narrow) { D.s *= 1.05; D.ty = H * 0.58; } else { D.s *= 0.92; D.ty = H * 0.64; } }
     if (HV === '2') { // le burger reste toujours sous le texte, avec de l'air, quelle que soit la taille d'écran
       const hb = LC.dh.t + LC.dh.h + (narrow ? 26 : 40), lb = H - (narrow ? 58 : 64);
-      const sMax = Math.max(0.05, (lb - hb) / 914); if (narrow) { D.s = Math.min(W * 0.29 / 650, sMax * 0.86); D.ty = (hb + lb) / 2 + 5 * D.s; } if (D.s > sMax) D.s = sMax;
+      const sMax = Math.max(0.05, (lb - hb) / 914); if (narrow) { D.s = Math.min(W * 0.29 / 650, sMax * 0.86); D.ty = (hb + lb) / 2 + 5 * D.s; } if (!narrow) { const sW = (W / 2 - (W <= 1000 ? 246 : 344)) / 385; D.s = Math.max(D.s, Math.min(sMax, sW)); D.ty = (hb + lb) / 2 + 5 * D.s; } // fenêtre réduite sur ordinateur : le burger grossit tant que les bulles tiennent sur les côtés
+      if (D.s > sMax) D.s = sMax;
       const top = D.ty - 462 * D.s, bot = D.ty + 452 * D.s;
       if (top < hb) D.ty = hb + 462 * D.s; else if (bot > lb) D.ty = lb - 452 * D.s;
     }
@@ -1225,8 +1227,8 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
             const c1 = ax3 + (end - ax3) * 0.5;
             svg += '<path class="cv" d="M' + ax3 + ',' + ay3 + ' C' + c1 + ',' + ay3 + ' ' + c1 + ',' + ly + ' ' + end + ',' + ly + '" stroke-dasharray="' + len + '" stroke-dashoffset="' + (len * (1 - pr)) + '"/><circle cx="' + ax3 + '" cy="' + ay3 + '" r="' + (4 * Math.min(1, pr * 4)) + '"/>';
           } else {
-            const cx3 = ax3 + dir * 12, pl = eo(sg(pr, 0.2, 0.75)), pc = sg(pr, 0, 0.4); lx = cx3 + dir * (94 + (1 - eo(sg(pr, 0.4, 1))) * 28);
-            svg += (pl > 0 ? '<line x1="' + (cx3 + dir * 14) + '" y1="' + ay3 + '" x2="' + (cx3 + dir * (14 + 60 * pl)) + '" y2="' + ay3 + '"/>' : '') + '<circle cx="' + cx3 + '" cy="' + ay3 + '" r="' + Math.max(0, 4 * bk(pc)) + '"/>';
+            const cx3 = ax3 + dir * 12, pl = eo(sg(pr, 0.2, 0.75)), pc = sg(pr, 0, 0.4); lx = cx3 + dir * ((W <= 1000 ? 58 : 94) + (1 - eo(sg(pr, 0.4, 1))) * 28);
+            svg += (pl > 0 ? '<line x1="' + (cx3 + dir * 14) + '" y1="' + ay3 + '" x2="' + (cx3 + dir * (14 + (W <= 1000 ? 26 : 60) * pl)) + '" y2="' + ay3 + '"/>' : '') + '<circle cx="' + cx3 + '" cy="' + ay3 + '" r="' + Math.max(0, 4 * bk(pc)) + '"/>';
           }
           const el = dlabs[i]; el.style.opacity = sg(pr, 0.45, 0.9); el.style.pointerEvents = pr > 0.8 ? 'auto' : 'none';
           el.style.transform = 'translate(' + (left ? (LS === 3 ? 'calc(' + lx + 'px - 100%)' : lx + 'px') : (LS === 3 ? lx + 'px' : 'calc(' + lx + 'px - 100%)')) + ',calc(' + ly + 'px - 50%))';

@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette » sur une fenêtre réduite d'ordinateur. Le burger était calculé trop petit, avec les couches et les bulles tassées et beaucoup de vide. Il grossit maintenant tant que les bulles tiennent sur les côtés et il est centré dans la place libre. Sous 1000 px de large, les bulles passent en version courte (pastille et nom) et les traits sont plus courts.
+
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette » mise à la DA Hiving. Le mot « recette » du titre est dans un bloc vert lime penché, le texte suit la logique une phrase en gras puis une phrase en gris, et les 7 étapes sont des bulles blanches arrondies (pastille lime numérotée, nom, ingrédient, chevron). Le fond, les traits et le reste de la page ne changent pas.
 
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : la transition de l'accueil vers la planche est maintenant une suite de 124 images (dossier transition-planche/, 1920 px sur ordinateur, 960 px sur téléphone) affichées selon le scroll, au lieu d'une vidéo qu'on avançait. C'est la technique des sites « scroll fluide » : plus de saccades ni d'image qui saute.
