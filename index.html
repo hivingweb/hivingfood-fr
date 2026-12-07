@@ -1857,6 +1857,21 @@ dispatchEvent(new Event('resize'));
 })();
 </script>
 <style>
+/* bas de page sur fond blanc à partir de « Le groupe » (mode jour seulement, le mode nuit garde son fond bleu) */
+html:not(.nuit) .foot .mm,html:not(.nuit) .foot .rsx,html:not(.nuit) .foot .foot-mid,html:not(.nuit) .foot .foot-bot{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+html:not(.nuit) .foot .foot-bot{clip-path:inset(0 -100vmax -120px)}
+html:not(.nuit) .foot .mm{border-top:0;margin-top:0}
+html:not(.nuit) .foot .mm-hd .tg.out{border-color:rgba(0,54,62,.3);color:#5A6383}
+html:not(.nuit) .foot .mm-hd h3,html:not(.nuit) .foot .mm-r,html:not(.nuit) .foot .mm-r.here,html:not(.nuit) .foot .mm-r .n,html:not(.nuit) .foot .rsx a,html:not(.nuit) .foot .foot-mid nav a,html:not(.nuit) .foot .foot-soc a{color:#00363E}
+html:not(.nuit) .foot .mm-r,html:not(.nuit) .foot .rsx,html:not(.nuit) .foot .foot-mid{border-color:rgba(0,54,62,.14)}
+html:not(.nuit) .foot .mm-r .d,html:not(.nuit) .foot .foot-bot,html:not(.nuit) .foot .foot-bot a,html:not(.nuit) .foot .foot-bot button{color:#5A6383}
+html:not(.nuit) .foot .mm-r .ar,html:not(.nuit) .foot .foot-soc a{border-color:rgba(0,54,62,.3)}
+html:not(.nuit) .foot .foot-mid nav a,html:not(.nuit) .foot .rsx a{opacity:1}
+html:not(.nuit) .foot .rsx a span{color:#00363E}
+html:not(.nuit) .foot .foot-mid nav a:hover,html:not(.nuit) .foot .rsx a:hover{color:#00363E;text-decoration:underline;text-decoration-color:#C6EE8B;text-decoration-thickness:3px;text-underline-offset:5px}
+html:not(.nuit) .foot .foot-soc a:hover{background:#C6EE8B;border-color:#C6EE8B}
+</style>
+<style>
 .top nav a.ext{opacity:.8!important;pointer-events:auto!important}
 .top nav a.ext:hover{opacity:1!important}
 .ckb{position:fixed;left:20px;bottom:20px;z-index:200;width:min(420px,calc(100vw - 40px));background:#00363E;color:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(0,30,35,.3);display:none;grid-template-columns:52px 1fr;gap:14px;transform:translateY(20px);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s;font-family:Poppins,sans-serif}
