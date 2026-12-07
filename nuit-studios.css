@@ -1,0 +1,56 @@
+/* Mode nuit de la page studios. Chargé seulement par studios.html, après nuit.css.
+   Partie automatique fabriquée par : perl docs/outils/nuit-accueil.pl studios.html */
+/* textes vert foncé écrits en dur : gris clair en mode nuit */
+html.nuit p[style*="#173f45"]{color:#A9B8D0!important}
+html.nuit .plate img{filter:brightness(0) invert(1);opacity:.85}
+html.nuit .st p,html.nuit .c p,html.nuit .bul li,html.nuit .cases span,html.nuit .tal span,html.nuit .chk li,html.nuit .an-hero .sub,html.nuit .legal p,html.nuit .legal ul li,html.nuit .ck-row span{color:#A9B8D0}
+/* partie automatique */
+html.nuit .pill.lime{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .tg.lime{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .tg.navy{background-color:var(--n-bloc)}
+html.nuit .tg.out{border-color:rgba(255,255,255,.26)}
+html.nuit .hero{border-color:rgba(255,255,255,.26)}
+html.nuit .bul{border-color:rgba(255,255,255,.26)}
+html.nuit .bul li{border-color:rgba(255,255,255,.26)}
+html.nuit .bul li::before{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .trio div{background-color:var(--n-bloc)}
+html.nuit .law{border-color:rgba(255,255,255,.26)}
+html.nuit .law .k{background-color:var(--n-bloc)}
+html.nuit .law li span{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .steps li i{background-color:var(--n-bloc)}
+html.nuit .faq{border-color:rgba(255,255,255,.26)}
+html.nuit .fi{border-color:rgba(255,255,255,.26)}
+html.nuit .fq .pl{border-color:rgba(255,255,255,.26)}
+html.nuit .fi.open .pl{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .end{background-color:var(--n-bloc)}
+html.nuit .mrow a{background-color:var(--n-card)}
+html.nuit .mrow a:hover{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .mrow a.here{background-color:var(--n-bloc)}
+html.nuit .rule{background-color:var(--n-bloc)}
+html.nuit .rule span{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .cases a,html.nuit .tal a{background-color:var(--n-card)}
+html.nuit .cases a:first-child{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .duo div{border-color:rgba(255,255,255,.26)}
+html.nuit .duo small{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .chk.yes li::before{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .chk.no li::before{background-color:var(--n-bloc)}
+html.nuit .an-hero{border-color:rgba(255,255,255,.26)}
+html.nuit .legal h2 i{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .legal ul{border-color:rgba(255,255,255,.26)}
+html.nuit .legal ul li{border-color:rgba(255,255,255,.26)}
+html.nuit .legal ul li::before{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .idc{background-color:var(--n-card)}
+html.nuit .ck-row{background-color:var(--n-card)}
+html.nuit .ck-row em.on{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .ck-row em.opt{border-color:rgba(255,255,255,.26)}
+html.nuit .st{background-color:var(--n-card)}
+html.nuit .st .ph .m2{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .st .ft{border-color:rgba(255,255,255,.26)}
+html.nuit .st-how div{background-color:var(--n-bloc)}
+html.nuit .st-how small{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .resa{background-color:var(--n-bloc)}
+html.nuit .chips input:checked+span{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .resa .ok{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .ckb{background-color:var(--n-bloc)}
+html.nuit .ckb .ic{background-color:var(--lime);color:var(--n-ink)}
+html.nuit .ckb .bt button.yes{background-color:var(--lime);color:var(--n-ink)}

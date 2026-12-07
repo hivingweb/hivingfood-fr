@@ -15,42 +15,42 @@
     },
     {
       "source": "/agence-influence-food",
-      "destination": "/food/agence.html",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/agence-influence-food/",
-      "destination": "/food/agence.html",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/influenceurs-food",
-      "destination": "/food/talents.html",
+      "destination": "/roster/",
       "permanent": true
     },
     {
       "source": "/influenceurs-food/",
-      "destination": "/food/talents.html",
+      "destination": "/roster/",
       "permanent": true
     },
     {
       "source": "/studio-food",
-      "destination": "/food/studios.html",
+      "destination": "/studios.html",
       "permanent": true
     },
     {
       "source": "/studio-food/",
-      "destination": "/food/studios.html",
+      "destination": "/studios.html",
       "permanent": true
     },
     {
       "source": "/campagnes-influence-food",
-      "destination": "/food/campagnes.html",
+      "destination": "/campagnes/",
       "permanent": true
     },
     {
       "source": "/campagnes-influence-food/",
-      "destination": "/food/campagnes.html",
+      "destination": "/campagnes/",
       "permanent": true
     },
     {
@@ -84,38 +84,38 @@
       "permanent": true
     },
     {
-      "source": "/campagnes/:slug(metro|president|picard)",
-      "destination": "/food/campagnes/:slug/",
+      "source": "/campagnes/:slug(president|picard)",
+      "destination": "/campagnes/",
       "permanent": true
     },
     {
       "source": "/projects(/.*)?",
-      "destination": "/food/campagnes.html",
+      "destination": "/campagnes/",
       "permanent": true
     },
     {
       "source": "/case-study(/.*)?",
-      "destination": "/food/campagnes.html",
+      "destination": "/campagnes/",
       "permanent": true
     },
     {
       "source": "/blogs(/.*)?",
-      "destination": "/food/blog.html",
+      "destination": "/carnet/",
       "permanent": true
     },
     {
       "source": "/about(/.*)?",
-      "destination": "/food/agence.html",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/expertise(/.*)?",
-      "destination": "/food/agence.html",
+      "destination": "/expertises/",
       "permanent": true
     },
     {
       "source": "/talent(/.*)?",
-      "destination": "/food/talents.html",
+      "destination": "/roster/",
       "permanent": true
     },
     {
@@ -144,7 +144,142 @@
       "permanent": true
     },
     {
-      "source": "/:file(.*\\.(?:mp4|glb))",
+      "source": "/food/agence.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/food/talents.html",
+      "destination": "/roster/",
+      "permanent": true
+    },
+    {
+      "source": "/food/studios.html",
+      "destination": "/studios.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/campagnes.html",
+      "destination": "/campagnes/",
+      "permanent": true
+    },
+    {
+      "source": "/food/blog.html",
+      "destination": "/carnet/",
+      "permanent": true
+    },
+    {
+      "source": "/food/article.html",
+      "destination": "/carnet/",
+      "permanent": true
+    },
+    {
+      "source": "/food/campagne.html",
+      "destination": "/campagnes/",
+      "permanent": true
+    },
+    {
+      "source": "/food/talent.html",
+      "destination": "/roster/",
+      "permanent": true
+    },
+    {
+      "source": "/food/agence-influenceurs-gastronomie(/.*)?",
+      "destination": "/expertises/gastronomie.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/influence-restaurant(/.*)?",
+      "destination": "/expertises/restaurant.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/influence-grande-distribution(/.*)?",
+      "destination": "/expertises/grande-distribution.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/influence-vins-spiritueux(/.*)?",
+      "destination": "/expertises/vins-spiritueux.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/influence-nutrition-sport(/.*)?",
+      "destination": "/expertises/nutrition-sport.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/influence-patisserie-boulangerie(/.*)?",
+      "destination": "/expertises/patisserie-boulangerie.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/glossaire-influence-food(/.*)?",
+      "destination": "/expertises/glossaire.html",
+      "permanent": true
+    },
+    {
+      "source": "/campagnes/metro",
+      "destination": "/campagnes/qistoh-metro.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/campagnes/metro(/.*)?",
+      "destination": "/campagnes/qistoh-metro.html",
+      "permanent": true
+    },
+    {
+      "source": "/food/campagnes(/.*)?",
+      "destination": "/campagnes/",
+      "permanent": true
+    },
+    {
+      "source": "/talents/chefologue(/.*)?",
+      "destination": "/talents/chefologue.html",
+      "permanent": true
+    },
+    {
+      "source": "/talents/chester-foodies(/.*)?",
+      "destination": "/talents/chester.html",
+      "permanent": true
+    },
+    {
+      "source": "/talents/drice-cook(/.*)?",
+      "destination": "/talents/drice.html",
+      "permanent": true
+    },
+    {
+      "source": "/talents/julios(/.*)?",
+      "destination": "/talents/julios.html",
+      "permanent": true
+    },
+    {
+      "source": "/talents/killian-franceschi(/.*)?",
+      "destination": "/talents/kilian.html",
+      "permanent": true
+    },
+    {
+      "source": "/talents/qistoh(/.*)?",
+      "destination": "/talents/qistoh.html",
+      "permanent": true
+    },
+    {
+      "source": "/talents/vincent-salur(/.*)?",
+      "destination": "/talents/salur.html",
+      "permanent": true
+    },
+    {
+      "source": "/talents/:slug(damien-pichon|eliot-pastry|julia|mohamed-patissier|peppe|romeo-san-food|spicy-noemie)(/.*)?",
+      "destination": "/roster/",
+      "permanent": true
+    },
+    {
+      "source": "/:file((?:scene|transition)-[^/]*\\.(?:mp4|webm))",
+      "destination": "https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/:file",
+      "permanent": false
+    },
+    {
+      "source": "/:file(.*\\.(?:mp4|webm|glb))",
       "destination": "https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/:file",
       "permanent": false
     }

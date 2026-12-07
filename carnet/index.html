@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="/consent.js?v=20261207f"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiving Food, le carnet</title>
+<meta name="description" content="Stratégie, tarifs, formats, cas pratiques. Ce qu'on apprend en faisant de la food, pour les marques et les créateurs food.">
+<link rel="canonical" href="https://www.hivingfood.fr/carnet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hiving Food, le carnet">
+<meta property="og:description" content="Stratégie, tarifs, formats, cas pratiques. Ce qu'on apprend en faisant de la food, pour les marques et les créateurs food.">
+<meta property="og:url" content="https://www.hivingfood.fr/carnet/">
+<meta property="og:image" content="https://www.hivingfood.fr/img/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--petrol:#00363E;--petrol2:#0B4650;--lime:#C6EE8B;--paper:#F6F3EC;--paper2:#EFEAE0;--kraft:#C9A578;--mute:#5A6383;--line:rgba(0,54,62,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--petrol);font-family:Poppins,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block}
+.mono{font-family:Poppins,sans-serif;font-weight:600}
+.top{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(20px,3vw);background:rgba(246,243,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.sc{border-color:var(--line)}
+.logo{display:flex;align-items:center;gap:7px;text-decoration:none}
+.logo img{height:22px;width:auto}
+.logo img+img{height:19px}
+.top nav{display:flex;gap:22px;font-size:11px;font-weight:800;letter-spacing:.16em}
+.top nav a{text-decoration:none;opacity:.75}
+.top nav a.on{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-size:11px;font-weight:800;letter-spacing:.18em;white-space:nowrap;text-decoration:none;color:var(--petrol)}
+.pill.lime{background:var(--lime);border-color:var(--lime)}
+.pill.dark{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.tg{display:inline-block;padding:7px 15px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.18em;line-height:1.2;white-space:nowrap}
+.tg.lime{background:var(--lime)}
+.tg.navy{background:var(--petrol);color:#fff}
+.tg.out{border:1.5px solid rgba(0,54,62,.3);color:var(--mute);letter-spacing:.3em;padding:6px 15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,3vw)}
+.view[hidden]{display:none}
+
+/* accueil du carnet */
+.hero{padding:clamp(120px,16vh,170px) 0 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.hero h1{margin:18px 0 0;font-size:clamp(44px,6.4vw,100px);font-weight:800;letter-spacing:-.055em;line-height:.9}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 0)}
+.hero p{margin:16px 0 0;max-width:560px;font-size:16px;line-height:1.6;color:var(--mute)}
+.stamp{transform:rotate(-6deg);border:2px solid var(--petrol);border-radius:10px;padding:12px 16px;text-align:center;font-size:11px;letter-spacing:.14em;line-height:1.6;background:var(--paper)}
+.stamp{position:relative}.st-emo{position:absolute;right:-26px;top:-30px;width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;transform:rotate(10deg)}.st-emo img{width:28px;height:28px}
+.feat .ing img,.card .im img,.art-ing img{mix-blend-mode:normal!important}
+.card .im{background:var(--lime)!important;border-radius:4px}
+.card:hover .im{background:#B9E672!important}
+.feat .ing,.art-ing{background:var(--lime)!important}
+.card .im img{inset:30% 0!important;width:100%!important;height:40%!important}
+.feat .ing img{inset:27%!important;width:46%!important;height:46%!important}
+.art-ing img{inset:28%!important;width:44%!important;height:44%!important}
+.stamp b{display:block;font-family:Poppins;font-size:15px;letter-spacing:-.01em;font-style:italic;font-weight:600}
+.une{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:22px;margin-top:20px}
+.feat{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 42%;align-items:center;gap:10px;background:var(--petrol);color:#fff;border-radius:26px;padding:clamp(26px,3.4vw,46px);text-decoration:none;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.feat:hover{transform:translateY(-4px)}
+.feat .k{display:flex;gap:6px;flex-wrap:wrap}
+.feat .k .tg.out{border-color:rgba(255,255,255,.35);color:#cfdadb}
+.feat h2{margin:16px 0 0;font-size:clamp(30px,3.6vw,52px);font-weight:800;letter-spacing:-.04em;line-height:.98}
+.feat p{margin:14px 0 0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.78);max-width:460px}
+.feat .meta{margin-top:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.12em;color:#cfdadb}
+.feat .ing{position:relative;aspect-ratio:1;border-radius:50%;background:var(--paper)}
+.feat .ing img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
+.nl{background:var(--lime);border-radius:26px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.nl h3{margin:12px 0 0;font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.nl p{margin:10px 0 0;font-size:14px;line-height:1.55}
+.nl small{font-size:11px;letter-spacing:.1em}
+.nl form{display:flex;flex-direction:column;gap:10px}
+.nl input[type=email]{width:100%;border:2px solid var(--petrol);background:var(--paper);border-radius:999px;padding:12px 16px;font:500 14px Poppins,sans-serif;color:var(--petrol);outline:none}
+.nl .pill{justify-content:center;cursor:pointer}
+.nl .ok{display:none;font-weight:700;font-size:15px}
+.nl.sent form{display:none}.nl.sent .ok{display:block}
+.nl .err{min-height:18px;font-size:12px;font-weight:600;color:#8a2a1e}
+.hp{position:absolute!important;left:-9999px!important}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:64px 0 22px;padding-bottom:14px;border-bottom:1.5px dashed rgba(0,54,62,.3)}
+.sec-h h2{margin:0;font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.03em}
+.sec-h span{font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 22px}
+.chip{border:1.5px solid rgba(0,54,62,.3);background:transparent;border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:.12em}
+.chip.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
+.card{position:relative;display:flex;flex-direction:column;background:#fff;padding:16px 16px 18px;text-decoration:none;box-shadow:0 12px 28px rgba(0,54,62,.08);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .3s;
+ -webkit-mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/12px 100%;mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/12px 100%}
+.card:nth-child(3n+1){--r:-.8deg}.card:nth-child(3n+2){--r:.7deg}.card:nth-child(3n){--r:-.4deg}
+.card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 20px 40px rgba(0,54,62,.14)}
+.card[hidden]{display:none}
+.card .hd{display:flex;justify-content:space-between;padding:4px 0 10px;border-bottom:1.5px dashed rgba(0,54,62,.3);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
+.card .im{position:relative;height:150px;margin-top:12px;background:var(--paper)}
+.card .im img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .im img{transform:scale(1.06) rotate(-3deg)}
+.card .im .tg{position:absolute;left:8px;bottom:8px}
+.card h3{margin:14px 0 0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.card p{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--mute);flex:1}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:11px;letter-spacing:.1em}
+.card .ft b{font-family:Poppins;font-size:11px;font-weight:800;letter-spacing:.16em}
+.guides{margin-top:64px;background:var(--paper2);border-radius:26px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:26px}
+.guides h2{margin:12px 0 0;font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.guides p{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.guides ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+.guides li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.guides li a{display:flex;justify-content:space-between;gap:10px;padding:11px 2px;font-size:14px;font-weight:600;text-decoration:none}
+.guides li a:hover{padding-left:8px;transition:padding .25s}
+.guides li a span{opacity:.5}
+
+/* article */
+.art{padding:clamp(110px,14vh,150px) 0 40px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;text-decoration:none;opacity:.8}
+.art-hd{max-width:860px;margin:26px auto 0;text-align:center}
+.art-hd .ed{font-size:11px;letter-spacing:.14em;color:var(--mute)}
+.art-hd h1,.art-hd #aT{margin:18px 0 0;font-size:clamp(38px,5.6vw,78px);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.art-hd .meta{margin-top:18px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.art-ing{width:min(240px,50vw);aspect-ratio:1;margin:26px auto 0;border-radius:50%;background:var(--paper2);position:relative}
+.art-ing img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply}
+.body{max-width:720px;margin:34px auto 0}
+.chapo{font-size:clamp(19px,1.8vw,23px);line-height:1.5;font-weight:600;letter-spacing:-.01em;padding-left:20px;border-left:4px solid var(--lime)}
+.body h2{margin:44px 0 0;font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.03em}
+.body p{margin:14px 0 0;font-size:17px;line-height:1.75;color:#173f45}
+.note{position:relative;margin:44px auto 0;max-width:560px;background:var(--kraft);color:#2d2416;padding:34px 28px 24px;clip-path:polygon(8% 0,92% 0,100% 10%,100% 100%,0 100%,0 10%);transform:rotate(-1.2deg);box-shadow:0 18px 30px rgba(0,0,0,.15)}
+.note::before{content:"";position:absolute;left:50%;top:12px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--petrol);box-shadow:inset 0 0 0 3px #e9dcc4}
+.note small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;opacity:.7}
+.note p{margin:10px 0 0;font-size:15px;line-height:1.6;color:#2d2416}
+.note b{display:block;margin-top:10px;font-style:italic}
+.bul{list-style:none;margin:18px 0 0;padding:0;counter-reset:b;border-top:1.5px dashed rgba(0,54,62,.28)}
+.bul li{counter-increment:b;position:relative;padding:16px 0 16px 58px;border-bottom:1.5px dashed rgba(0,54,62,.28);font-size:16px;line-height:1.6;color:#173f45}
+.bul li::before{content:counter(b,decimal-leading-zero);position:absolute;left:0;top:50%;transform:translateY(-50%);font-family:Poppins,sans-serif;font-weight:600;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--petrol);background:var(--lime);border-radius:6px;padding:4px 8px}
+.bul li b{display:block;font-weight:800;color:var(--petrol);font-size:17px;margin-bottom:2px}
+.body a{font-weight:600;text-decoration:none;background:linear-gradient(transparent 70%,var(--lime) 0)}
+.note a{background:none;text-decoration:underline}
+.retient{margin-top:44px;background:var(--lime);border-radius:20px;padding:26px 28px}
+.retient h2{margin:0!important;font-size:22px!important}
+.retient p{color:var(--petrol)!important}
+.sign{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1.5px dashed rgba(0,54,62,.3)}
+.sign small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--mute)}
+.sign b{font-size:16px}
+.share{display:flex;gap:8px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.16em}
+.share a{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(0,54,62,.3);display:grid;place-items:center;text-decoration:none}
+.share a:hover{background:var(--lime);border-color:var(--lime)}
+.share svg{width:17px;height:17px}
+.soon{margin-top:34px;padding:22px;border:2px dashed rgba(0,54,62,.25);border-radius:18px;font-size:14px;color:var(--mute);text-align:center}
+.cta{margin:70px 0 0;background:var(--petrol);color:#fff;border-radius:26px;padding:clamp(30px,4vw,52px);display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.cta h2{margin:12px 0 0;font-size:clamp(32px,4.4vw,62px);font-weight:800;letter-spacing:-.045em;line-height:.92;text-transform:uppercase}
+.cta p{margin:12px 0 0;color:#cfdadb;font-size:15px}
+.cta .tg.out{border-color:rgba(255,255,255,.35);color:#cfdadb}
+.foot{margin-top:70px;padding:26px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.foot a{text-decoration:none}
+
+@media (max-width:900px){
+ .top nav{display:none}
+ .hero{grid-template-columns:1fr}.stamp{justify-self:start}
+ .une{grid-template-columns:1fr}
+ .feat{grid-template-columns:1fr}.feat .ing{width:58%;justify-self:end;margin-top:-10px}
+ .grid{grid-template-columns:1fr 1fr}
+ .guides{grid-template-columns:1fr}.guides ul{columns:1}
+}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style id="da-titres">
+h1,h2{text-transform:uppercase;letter-spacing:-.045em}
+h1 em,h2 em{font-style:normal;display:inline-block;padding:0 .14em;margin:.04em 0;background:var(--lime,#C6EE8B)!important;color:var(--petrol,#00363E);border-radius:.12em;transform:rotate(-1.5deg);line-height:1.02}
+</style>
+<script id="da-titres-js">
+addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('h1,h2').forEach(h=>{const cs=getComputedStyle(h),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.2;
+if(h.tagName=='H1'&&h.textContent.trim().length>42&&!h.closest('.home-txt')){h.style.fontSize=(fs*.8)+'px'}
+if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/fs<1.02&&getComputedStyle(h).whiteSpace!='nowrap'){h.style.lineHeight='1.04'}})});
+</script>
+<link rel="stylesheet" href="/nuit.css?v=8">
+<script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
+</head>
+<body data-hashpages>
+<header class="top" id="top">
+ <a class="logo" href="../index.html" aria-label="Hiving Food"><img src="logo-hiving.png" alt="hiving"><img src="logo-food.png" alt="food"></a>
+ <nav><a href="../roster/index.html">LE ROSTER</a><a href="../campagnes/index.html">LES CAMPAGNES</a><a href="#" class="on" data-home>LE CARNET</a></nav>
+ <a class="pill lime" href="../index.html#fin">CONTACT</a>
+</header>
+
+<main id="home" class="view">
+ <div class="wrap">
+  <section class="hero">
+   <div>
+    <div class="tags"><span class="tg lime">BLOG</span><span class="tg navy">LE CARNET</span><span class="tg out">INSIGHTS FOOD</span></div>
+    <h1>Tout ce qu’on apprend<br>en faisant de la <em>food.</em></h1>
+    <p>Stratégie, tarifs, formats, cas pratiques. On documente ce qu’on observe sur le terrain, pour les marques et les créateurs food.</p>
+   </div>
+   <div class="stamp mono"><span class="st-emo"><img src="ico/carnet.svg" alt=""></span>★ LE CARNET · N°555 ★<b>« Si on l’a appris, on le partage. »</b>UN NOUVEL ARTICLE TOUTES LES 2 SEMAINES</div>
+  </section>
+
+  <div class="une">
+   <a class="feat" id="feat" href="#"></a>
+   <div class="nl" id="nl">
+    <div><span class="tg navy">LA LETTRE DU CHEF</span><h3>Un mail par mois. Zéro spam.</h3><p>Insights food, tarifs, cas d’études et coups de cœur de la rédac’, à lire en mangeant.</p></div>
+    <form novalidate>
+     <label class="hp" aria-hidden="true">Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+     <input type="email" name="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail" autocomplete="email">
+     <span class="err" role="status" aria-live="polite"></span>
+     <button class="pill dark" type="submit">S’ABONNER →</button>
+    </form>
+    <p class="ok">C’est noté, rendez-vous dans votre boîte le mois prochain.</p>
+    <small class="mono">1 MAIL / MOIS · DÉSINSCRIPTION EN 1 CLIC</small>
+   </div>
+  </div>
+
+  <div class="sec-h"><h2>Les autres rubriques</h2><span class="mono" id="cnt"></span></div>
+  <div class="filt" id="filt"></div>
+  <div class="grid" id="grid"></div>
+
+  <section class="guides">
+   <div><span class="tg out">GUIDES PRATIQUES</span><h2>Les essentiels</h2><p>Les sujets qu’on nous demande le plus.</p></div>
+   <ul id="gl"></ul>
+  </section>
+
+  <section class="cta"><div><span class="tg out">À VOUS DE JOUER</span><h2>Votre marque<br>au menu</h2><p>Un produit à mettre en avant ? Envoyez-nous le brief, on vous répond sous 48h.</p></div><a class="pill lime" href="#">LANCER UN BRIEF</a></section>
+  <footer class="foot"><span>© 2026 Hiving. Tous droits réservés.</span><span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/politique-confidentialite.html">Politique de confidentialité</a></span></footer>
+ </div>
+</main>
+
+<main id="art" class="view" hidden>
+ <div class="wrap art">
+  <a class="back" href="#" data-home data-back>← LE CARNET</a>
+  <header class="art-hd">
+   <div class="ed mono" id="aEd"></div>
+   <div class="tags" style="justify-content:center;margin-top:16px" id="aTags"></div>
+   <h2 id="aT"></h2>
+   <div class="meta mono" id="aMeta"></div>
+   <div class="art-ing"><img id="aImg" alt=""></div>
+  </header>
+  <article class="body" id="aBody"></article>
+  <div class="body">
+   <div class="sign"><div><small>SIGNÉ</small><b>La rédac’ Hiving</b></div>
+    <div class="share">PARTAGER
+     <a id="shLi" href="#" aria-label="Partager sur LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 9h3v12H3zM9 9h2.9v1.7c.4-.8 1.5-1.9 3.4-1.9 3.2 0 3.7 2.1 3.7 4.8V21h-3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H9z"/></svg></a>
+     <a id="shMail" href="#" aria-label="Partager par e-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+    </div>
+   </div>
+  </div>
+  <div class="sec-h"><h2>À lire ensuite</h2><span class="mono">LE CARNET</span></div>
+  <div class="grid" id="next"></div>
+  <section class="cta"><div><span class="tg out">À VOUS DE JOUER</span><h2>Votre marque<br>au menu</h2><p>Un produit à mettre en avant ? Envoyez-nous le brief, on vous répond sous 48h.</p></div><a class="pill lime" href="#">LANCER UN BRIEF</a></section>
+  <footer class="foot"><span>© 2026 Hiving. Tous droits réservés.</span><span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/politique-confidentialite.html">Politique de confidentialité</a></span></footer>
+ </div>
+</main>
+
+<script>
+/* les articles du carnet (textes repris de hivingfood.fr). "body" vide = texte complet a reprendre */
+var ING={'STRATÉGIE':'ing/scene-3.webp','TARIFS':'ing/scene-2.webp','TENDANCES':'ing/scene-5.webp','GUIDE':'ing/scene-1.webp','STUDIOS':'ing/scene-4.webp'};
+var A=[
+ {slug:'guide-marketing-influence-food-2026',n:'01',cat:'STRATÉGIE',t:'Guide du Marketing d’Influence Food en 2026',d:'12 MARS 2026',min:15,x:'Comment réussir votre campagne d’influence culinaire, avec la stratégie, choix des créateurs, formats, budget et KPIs. Le guide de référence en 15 minutes.',une:true},
+ {slug:'tarifs-campagne-influence-food-2026',n:'02',cat:'TARIFS',t:'Tarifs d’une campagne d’influence food en 2026',d:'02 AVRIL 2026',min:10,x:'Pas de grille toute faite chez nous, chaque campagne se chiffre sur demande. Voici ce qui fait varier le prix, poste par poste, pour arriver au rendez-vous en sachant quoi demander.',ed:'N°631',
+  body:[['h','Pourquoi maintenant'],['p','L’influence food a basculé. Là où elle reposait sur quelques figures macro, elle s’est recomposée autour de créateurs spécialisés (chefs, pâtissiers, food storytellers) qui produisent des contenus mieux que la plupart des agences créa traditionnelles. C’est un changement structurel, la marque qui veut performer en food doit jouer sur ce terrain-là.'],
+   ['h','Les 3 leviers à activer'],['p','D’abord, le casting. Pas le créateur le plus gros, mais celui dont la cuisine ressemble à votre produit. Ensuite, le format. Recettes filmées, UGC ou lives, chacun a sa logique de performance. Enfin, la diffusion. Trop de marques sous-investissent dans le paid post-publication.'],
+   ['ret','La food est devenue l’un des terrains de marque les plus exigeants, mais aussi les plus rémunérateurs. Les marques qui prennent le sujet au sérieux gagnent en notoriété, en considération et en ventes mesurables.']]},
+ {slug:'top-10-tendances-marketing-food-2026',n:'03',cat:'TENDANCES',t:'Top 10 tendances du marketing food en 2026',d:'08 AVRIL 2026',min:12,x:'IA générative, nano-influenceurs, shoppable video, sustainability, live cooking, les 10 leviers food à activer cette année.'},
+ {slug:'brief-campagne-influence-food-template',n:'04',cat:'GUIDE',t:'Brief campagne influence food, le modèle 2026',d:'15 AVRIL 2026',min:15,x:'Le modèle de brief utilisé par Hiving Food pour ses campagnes. 13 sections clés et checklist finale.'},
+ {slug:'comment-choisir-agence-influence-food',n:'05',cat:'GUIDE',t:'Comment choisir son agence d’influence food',d:'20 AVRIL 2026',min:10,x:'Les critères essentiels pour sélectionner la bonne agence et maximiser le ROI de vos campagnes culinaires.'},
+ {slug:'influenceur-food-tiktok-2026',n:'06',cat:'TENDANCES',t:'Influenceur food TikTok, les tendances 2026',d:'25 MARS 2026',min:7,x:'Les formats, trends et créateurs qui dominent TikTok food cette année. Ce qui marche vraiment en influence culinaire.'},
+ {slug:'location-studio-cuisine-paris',n:'07',cat:'STUDIOS',t:'Location studio cuisine Paris, le guide complet',d:'02 MARS 2026',min:8,x:'Tout ce qu’il faut savoir pour louer un studio cuisine professionnel en région parisienne, prix, équipements et conseils.'}
+];
+/* Textes complets des articles du carnet. Types : h = intertitre, p = paragraphe, ul = liste [titre, texte], note = note de la redac, ret = ce qu'on retient */
+var BODY={
+'guide-marketing-influence-food-2026':[
+ ['p','Une marque food qui veut exister sur les réseaux en 2026 ne peut plus compter seulement sur la publicité classique. Les gens découvrent les produits dans une recette, chez un chef qu’ils suivent, dans une vidéo de trente secondes qu’ils regardent jusqu’au bout. Ce guide reprend la méthode qu’on applique chez Hiving Food, de la stratégie à la mesure.'],
+ ['h','Partir d’un objectif clair'],
+ ['p','Lancer un produit, faire revenir une gamme dans les paniers, recruter une nouvelle cible, installer une marque dans la cuisine du quotidien. Chaque objectif appelle des créateurs, des formats et des indicateurs différents. Une campagne qui veut tout faire à la fois finit souvent par ne rien faire bien, alors on choisit une priorité et on construit autour.'],
+ ['h','Choisir les bons créateurs'],
+ ['p','La taille de la communauté compte moins que la cohérence. Un chef pâtissier parlera mieux d’une farine ou d’un chocolat qu’un créateur lifestyle avec deux fois plus d’abonnés. On regarde trois choses avant de proposer un talent.'],
+ ['ul',[['L’univers.','Sa cuisine ressemble-t-elle à votre produit, à votre prix, à votre façon de manger ?'],['L’audience.','Âge, pays, répartition hommes femmes, et surtout le niveau d’engagement réel, pas seulement le nombre d’abonnés.'],['La crédibilité.','Un créateur qui cuisine vraiment donne au produit une légitimité qu’aucun script ne remplace.']]],
+ ['h','Les formats qui marchent'],
+ ['p','La recette filmée reste le format roi parce qu’elle montre le produit en situation. Le Reel ou le TikTok court sert la découverte, le format long sur YouTube installe la confiance, l’UGC alimente vos propres comptes et vos publicités. Le live cooking et l’événement créent un moment, à condition d’avoir une vraie raison de se réunir.'],
+ ['h','Le budget'],
+ ['p','Le coût d’une campagne dépend du nombre de créateurs, des formats, de la production et des droits d’usage. On le détaille poste par poste dans notre article sur <a class="in" href="#tarifs-campagne-influence-food-2026">les tarifs d’une campagne d’influence food</a>. Retenez surtout qu’il faut prévoir une part pour amplifier les meilleurs contenus après publication, c’est souvent là que la campagne prend toute sa valeur.'],
+ ['h','Mesurer ce qui compte'],
+ ['p','Les vues sont un début, pas une fin. On fixe dès le brief des indicateurs reliés à votre activité, comme l’engagement, la portée, le coût par vue, le sentiment dans les commentaires, et quand c’est possible un effet sur les ventes ou les visites. Le reporting arrive avec des recommandations pour la prochaine fois.'],
+ ['note','Vous voulez poser votre projet ? Notre <a href="#brief-campagne-influence-food-template">modèle de brief</a> reprend les 13 questions qu’on pose à chaque marque.'],
+ ['ret','Une bonne campagne d’influence food tient en trois choix. Un objectif unique, des créateurs qui cuisinent vraiment comme votre produit, et des contenus pensés pour durer au-delà de leur date de publication.']],
+'tarifs-campagne-influence-food-2026':[
+ ['p','« Combien ça coûte ? » est la première question qu’on nous pose. Chez Hiving Food, on ne publie pas de grille, parce que deux campagnes ne se ressemblent jamais. Le prix se fait sur demande, à partir de votre objectif et de votre enveloppe. Voici les postes qui le composent.'],
+ ['h','Ce qui fait varier le prix'],
+ ['ul',[['La taille et la notoriété du créateur.','Plus la communauté est grande et engagée, plus la rémunération monte. Un nano ou un micro créateur coûte nettement moins qu’un chef très suivi.'],['Le nombre et le type de contenus.','Un Reel, un TikTok, une vidéo longue YouTube ou une série de stories ne demandent pas le même travail.'],['La production.','Un contenu tourné par le créateur chez lui ne coûte pas la même chose qu’un tournage en studio avec une équipe.'],['Les droits d’usage.','Réutiliser les vidéos sur vos comptes ou en publicité, sur quelle durée et dans quels pays, se négocie à part.'],['L’exclusivité.','Demander à un créateur de ne pas travailler avec vos concurrents pendant une période a un coût.']]],
+ ['h','Les grandes familles de créateurs'],
+ ['p','On parle souvent de nano, micro, macro et celebrity. Les nano et micro créateurs ont des communautés plus petites mais très proches, avec un engagement souvent plus fort. Les macro et les grandes figures apportent la portée et la notoriété. Une campagne efficace mélange souvent plusieurs tailles plutôt que de tout miser sur un seul nom.'],
+ ['h','Le budget à ne pas oublier'],
+ ['p','Beaucoup de marques dépensent tout dans la création et rien dans la diffusion. Garder une part pour sponsoriser les meilleurs contenus après publication, par exemple avec les Spark Ads sur TikTok, permet de toucher bien plus de monde avec des vidéos qui ont déjà prouvé qu’elles plaisent.'],
+ ['h','Un devis sur demande'],
+ ['p','On part de votre objectif et de votre enveloppe, puis on vous propose une sélection de créateurs avec le détail de chaque poste. Vous savez exactement ce que vous payez et pourquoi. Pour louer seulement un studio, les tarifs sont fixes, 850 € HT la journée pour le Studio Pro et 1 000 € HT pour le Studio Famille.'],
+ ['note','Nos tarifs sont sur demande. Envoyez-nous un brief, même court, et on revient vers vous sous 48h avec un devis clair.'],
+ ['ret','Le prix d’une campagne se construit sur demande, poste par poste. Créateurs, formats, production, droits et diffusion. En comprenant chaque ligne, vous savez où mettre l’argent pour qu’il travaille vraiment.']],
+'top-10-tendances-marketing-food-2026':[
+ ['p','Chaque année apporte son lot de nouveaux formats. Voici les dix tendances qu’on voit vraiment fonctionner sur les campagnes food en 2026, et comment les utiliser sans tomber dans l’effet de mode.'],
+ ['ul',[['Les créateurs experts.','Chefs, pâtissiers, boulangers. Le public veut apprendre autant qu’il veut se divertir, et la crédibilité culinaire fait la différence.'],['Les nano et micro créateurs.','Des communautés plus petites mais plus fidèles, idéales pour les lancements locaux et les tests.'],['L’IA générative en coulisses.','Elle aide à préparer les scripts, les déclinaisons et les visuels, mais les contenus qui marchent restent incarnés par de vraies personnes.'],['La vidéo qui fait acheter.','Les liens produits dans les vidéos et les boutiques intégrées rapprochent la découverte de l’achat.'],['Le live cooking.','Cuisiner en direct crée un rendez-vous et un échange qu’aucune vidéo montée ne remplace.'],['Le fait maison et l’anti gaspi.','Les recettes avec les restes, les produits de saison et les petits budgets parlent à beaucoup de foyers.'],['La transparence sur l’origine.','Producteurs, terroir, fabrication. Montrer d’où vient le produit rassure et donne de la matière aux créateurs.'],['Le sain sans culpabilité.','Protéines, airfryer, meal prep. Manger mieux sans renoncer au plaisir, une attente forte du public.'],['Les séries récurrentes.','Un format qui revient chaque semaine installe un rendez-vous et fidélise mieux qu’une vidéo isolée.'],['L’amplification payante.','Sponsoriser les meilleurs contenus après publication pour les montrer à beaucoup plus de monde.']]],
+ ['h','Comment choisir parmi ces tendances'],
+ ['p','Toutes ne conviennent pas à toutes les marques. Partez de votre produit et de votre cible, puis gardez deux ou trois leviers maximum. Une tendance bien exécutée vaut mieux que dix effleurées.'],
+ ['note','On détaille ce qui marche spécifiquement sur TikTok dans notre article <a href="#influenceur-food-tiktok-2026">Influenceur food TikTok, tendances 2026</a>.'],
+ ['ret','Les tendances changent, le fond reste. Des créateurs crédibles, du contenu utile ou gourmand, et une vraie diffusion derrière.']],
+'brief-campagne-influence-food-template':[
+ ['p','Un bon brief fait gagner des semaines. C’est lui qui permet de proposer les bons créateurs, les bonnes idées et un devis juste dès le premier échange. Voici les 13 sections qu’on retrouve dans les briefs de nos campagnes, et une checklist pour ne rien oublier.'],
+ ['h','Les 13 sections du brief'],
+ ['ul',[['La marque.','Qui vous êtes, votre histoire, votre ton.'],['Le produit.','Ce qu’on met en avant, son prix, où on le trouve.'],['L’objectif.','Lancement, notoriété, ventes, recrutement d’une nouvelle cible. Un objectif principal.'],['La cible.','Âge, habitudes, ce qu’elle cuisine et où elle s’informe.'],['Le message clé.','La seule chose que le public doit retenir.'],['Les créateurs envisagés.','Des profils ou des noms si vous en avez, sinon on vous propose.'],['Les formats.','Reels, TikTok, YouTube, stories, UGC, événement.'],['Les plateformes.','Où la campagne doit vivre en priorité.'],['Le calendrier.','Date de lancement, temps forts, période de publication.'],['Le budget.','Une enveloppe ou une fourchette pour calibrer la proposition.'],['Les contraintes.','Mentions obligatoires, allergènes, alcool, concurrence, sujets à éviter.'],['Les droits et l’exclusivité.','Réutilisation des contenus, durée, exclusivité sectorielle.'],['Les indicateurs.','Comment vous jugerez que la campagne a réussi.']]],
+ ['h','La checklist avant d’envoyer'],
+ ['p','Relisez votre brief avec trois questions. L’objectif tient-il en une phrase ? Le message clé est-il compréhensible par quelqu’un qui ne connaît pas votre marque ? Le budget et le calendrier sont-ils réalistes l’un par rapport à l’autre ? Si oui, il est prêt.'],
+ ['note','Pas encore de brief complet ? Envoyez-nous ce que vous avez, même trois lignes. On le construit ensemble lors du premier appel.'],
+ ['ret','Un brief court et précis vaut mieux qu’un long document flou. Un objectif, un message, une cible, un budget, et les créateurs font le reste.']],
+'comment-choisir-agence-influence-food':[
+ ['p','Il existe beaucoup d’agences d’influence, et peu qui connaissent vraiment la cuisine. Voici les critères qu’on vous conseille de regarder avant de signer, que vous travailliez avec nous ou non.'],
+ ['ul',[['La spécialisation.','Une agence food connaît les codes de la recette, de la production culinaire et des réglementations comme la loi Évin. Elle va plus vite et se trompe moins.'],['Le roster.','Regardez les créateurs avec qui elle travaille vraiment, et s’ils sont en exclusivité ou simplement listés.'],['Les références.','Des campagnes déjà faites dans votre secteur, avec des résultats concrets.'],['La production.','Peut-elle tourner elle-même, a-t-elle des studios, ou sous-traite-t-elle tout ?'],['La transparence.','Un devis détaillé poste par poste, des droits clairs, un contrat conforme à la loi sur l’influence commerciale.'],['La mesure.','Des indicateurs fixés dès le départ et un vrai reporting à la fin, avec des recommandations.']]],
+ ['h','Les questions à poser au premier rendez-vous'],
+ ['p','Comment choisissez-vous les créateurs pour ma marque ? Qui valide les contenus avant publication ? Que se passe-t-il si un contenu ne fonctionne pas ? Comment mesurez-vous le résultat ? Les réponses vous diront vite si l’agence travaille sur mesure ou avec une recette toute faite.'],
+ ['note','Chez Hiving Food, on ne fait que de la food depuis 2022, avec nos créateurs en exclusivité et deux studios cuisine à Clichy.'],
+ ['ret','La bonne agence est celle qui comprend votre produit aussi bien que l’influence. Spécialisation, créateurs crédibles, transparence et mesure.']],
+'influenceur-food-tiktok-2026':[
+ ['p','TikTok est devenu l’une des premières sources d’idées recettes pour beaucoup de gens. La plateforme récompense les vidéos qu’on regarde jusqu’au bout, ce qui change la façon de penser une campagne food.'],
+ ['h','Les formats qui marchent'],
+ ['ul',[['La recette en moins d’une minute.','Un résultat appétissant dès les premières secondes, puis les étapes.'],['Le test et la réaction.','Goûter un produit, comparer, donner un avis franc. Le public aime la sincérité.'],['Le défi.','Une contrainte de temps, de budget ou d’ingrédients qui crée du suspense.'],['La série.','Un rendez-vous récurrent avec le même principe, qui fidélise.'],['Les coulisses.','La cuisine d’un chef, un marché, une production en studio.']]],
+ ['h','Ce qui fait la différence'],
+ ['p','Les deux premières secondes décident de tout. Le son compte autant que l’image, du grésillement de la poêle au commentaire du créateur. Et la vidéo doit ressembler à TikTok, pas à une publicité télé recadrée en vertical.'],
+ ['h','Amplifier avec les Spark Ads'],
+ ['p','Les Spark Ads permettent de sponsoriser une vidéo publiée par le créateur, depuis son propre compte. Le contenu garde son authenticité et touche beaucoup plus de monde. C’est souvent le meilleur rapport entre coût et résultat sur une campagne food.'],
+ ['note','Nos créateurs publient aussi sur Instagram et YouTube. On adapte chaque contenu à sa plateforme plutôt que de copier la même vidéo partout.'],
+ ['ret','Sur TikTok, la sincérité et le rythme gagnent. Des créateurs qui cuisinent vraiment, des formats courts et une diffusion payante sur les meilleures vidéos.']],
+'location-studio-cuisine-paris':[
+ ['p','Tourner une recette demande une vraie cuisine, de la lumière et de la place pour l’équipe. Louer un studio cuisine évite de bloquer un restaurant ou de bricoler chez soi. Voici ce qu’il faut savoir avant de réserver en région parisienne.'],
+ ['h','Ce qu’il faut vérifier'],
+ ['ul',[['L’équipement.','Feux, four, plan de travail, vaisselle, et ce qui est fourni ou non.'],['La lumière.','Lumière naturelle, softboxes, possibilité de faire le noir.'],['L’espace.','Assez de recul pour la caméra et la place pour l’équipe et les invités.'],['L’ambiance.','Inox et cuisine pro, ou cuisine de maison chaleureuse selon votre marque.'],['L’accès.','Transports, parking, livraison des produits, horaires.']]],
+ ['h','Nos deux studios à Clichy'],
+ ['p','Le Studio Pro fait 80 m², tout en inox sous un plafond noir, pour les recettes de chef et les plans les plus pros. Il se loue 850 € HT la journée. Le Studio Famille fait 65 m², avec plan de travail bois, parquet et softboxes, pour une ambiance lifestyle et chaleureuse. Il se loue 1 000 € HT la journée.'],
+ ['p','Les studios sont ouverts à toutes les marques, agences, photographes, vidéastes et créateurs, même sans passer par nos talents. Ils sont au 4-10 rue Mozart à Clichy.'],
+ ['note','Pour réserver une date, écrivez-nous à contact@hivingfood.fr avec le jour souhaité, la durée et le nombre de personnes.'],
+ ['ret','Un bon studio cuisine fait gagner du temps et de la qualité. Vérifiez l’équipement, la lumière et l’espace, et choisissez l’ambiance qui ressemble à votre marque.']]
+};
+A.forEach(function(a){if(BODY[a.slug])a.body=BODY[a.slug]});
+var GUIDES=[['Marketing d’influence food, le guide','guide-marketing-influence-food-2026'],['Choisir son agence d’influence food','comment-choisir-agence-influence-food'],['Tarifs des campagnes food en 2026','tarifs-campagne-influence-food-2026'],['Influenceurs food TikTok en 2026','influenceur-food-tiktok-2026'],['Agence influence food, les 10 questions','agence-influence-food-10-questions'],['Louer un studio cuisine à Paris','location-studio-cuisine-paris'],['Spark Ads food, le mode d’emploi','spark-ads-food-2026'],['Tendances food marketing 2026','top-10-tendances-marketing-food-2026'],['IA et food marketing','ia-food-marketing-2026'],['Modèle de brief campagne food','brief-campagne-influence-food-template']];
+var ICO={'guide-marketing-influence-food-2026':'ico/livre.svg','tarifs-campagne-influence-food-2026':'ico/cloche.svg','top-10-tendances-marketing-food-2026':'ico/flamme.svg','brief-campagne-influence-food-template':'ico/ticket.svg','comment-choisir-agence-influence-food':'ico/toque.svg','influenceur-food-tiktok-2026':'ico/telephone.svg','location-studio-cuisine-paris':'ico/clap.svg'};
+function ico(a){return ICO[a.slug]||ING[a.cat]}
+/* trois nouveaux articles du carnet */
+A.push(
+ {slug:'spark-ads-food-2026',n:'08',cat:'TENDANCES',t:'Spark Ads food, le mode d’emploi',d:'06 MAI 2026',min:8,x:'Sponsoriser la vidéo d’un créateur depuis son propre compte, sans perdre ce qui la rend crédible. Comment marchent les Spark Ads sur TikTok et comment s’en servir pour une marque food.',
+  body:[
+   ['p','Une vidéo de créateur qui marche bien en organique a déjà fait la moitié du travail. Elle a prouvé qu’elle accroche, qu’elle donne faim et que la communauté la regarde jusqu’au bout. Les Spark Ads servent à lui donner plus de portée, sans la transformer en publicité classique.'],
+   ['h','Ce que sont les Spark Ads'],
+   ['p','C’est un format publicitaire de TikTok qui permet de sponsoriser une publication déjà en ligne, celle de la marque ou celle d’un créateur avec son accord. La vidéo garde le nom du créateur, sa légende, son son et ses commentaires. Les vues, les mentions j’aime et les abonnements gagnés grâce à la diffusion payante reviennent à la publication d’origine.'],
+   ['h','Pourquoi c’est si utile en food'],
+   ['ul',[['La confiance reste intacte.','Le public voit la recette d’un créateur qu’il connaît, pas un spot de marque.'],['On sponsorise ce qui marche déjà.','Plutôt que de parier sur une création publicitaire, on pousse la vidéo qui a les meilleurs résultats en organique.'],['On vise plus juste.','La diffusion payante permet de cibler une zone, un âge ou des centres d’intérêt, utile pour un lancement en magasin ou une adresse locale.']]],
+   ['h','Comment ça se passe concrètement'],
+   ['ul',[['L’accord du créateur.','Il génère depuis son application un code d’autorisation pour la vidéo concernée, avec une durée qu’il choisit.'],['La mise en place.','La marque ou l’agence entre ce code dans son gestionnaire de publicités TikTok et construit la campagne autour.'],['Le suivi.','On regarde la vidéo vivre jour après jour et on ajuste le budget sur celles qui performent le mieux.']]],
+   ['h','Ce qu’on prévoit dès le contrat'],
+   ['p','L’usage des vidéos en Spark Ads se discute avec le créateur avant le tournage, comme tout droit d’usage. On fixe la durée de l’autorisation et les contenus concernés. Et la mention de collaboration commerciale reste bien visible, la diffusion payante ne change rien à cette obligation.'],
+   ['note','Les mêmes vidéos peuvent aussi être déclinées sur Instagram avec les publicités partenaires. On adapte le plan de diffusion à chaque plateforme.'],
+   ['ret','Les Spark Ads font d’une bonne vidéo de créateur une vraie campagne. On garde l’authenticité, on ajoute la portée, et on met le budget là où le public a déjà dit oui.']]},
+ {slug:'ia-food-marketing-2026',n:'09',cat:'TENDANCES',t:'IA et food marketing, ce qui change vraiment',d:'13 MAI 2026',min:7,x:'Scripts, déclinaisons, analyse des commentaires. L’IA s’installe dans les coulisses du marketing food, mais l’envie de manger passe toujours par de vraies personnes. Ce qu’elle fait bien et ce qu’on ne lui laisse pas faire.',
+  body:[
+   ['p','L’intelligence artificielle est partout dans les conversations des marques. En food, elle change surtout la façon de préparer et d’analyser une campagne. Le cœur du sujet, lui, ne bouge pas. Une recette donne envie quand quelqu’un la cuisine pour de vrai.'],
+   ['h','Là où l’IA aide vraiment'],
+   ['ul',[['Préparer.','Explorer des pistes d’idées, structurer un brief, proposer des variantes d’accroche à tester.'],['Décliner.','Adapter une légende, un sous-titre ou un format à plusieurs plateformes, plus vite.'],['Écouter.','Résumer des centaines de commentaires pour comprendre ce que la communauté a aimé ou demandé.'],['Organiser.','Suivre les plannings de publication et rassembler les résultats pour le reporting.']]],
+   ['h','Là où elle ne remplace rien'],
+   ['p','Le geste d’un chef, la texture d’une sauce, la réaction de quelqu’un qui goûte. C’est exactement ce que le public vient chercher dans un contenu food, et c’est ce qui crée la confiance. Une recette générée sans avoir été cuisinée ne passe pas, les communautés food repèrent vite ce qui sonne faux.'],
+   ['h','La transparence avant tout'],
+   ['p','Quand une image ou une vidéo est retouchée ou produite avec l’IA, mieux vaut le dire clairement. La loi du 9 juin 2023 sur l’influence commerciale encadre déjà ces usages, et la confiance d’une communauté se perd beaucoup plus vite qu’elle ne se gagne.'],
+   ['note','Chez Hiving Food, l’IA nous fait gagner du temps sur la préparation et l’analyse. Les recettes, elles, sont toujours cuisinées par nos créateurs.'],
+   ['ret','L’IA accélère tout ce qui se passe autour du contenu. Le contenu lui-même reste humain, et c’est ce qui fait sa valeur en food.']]},
+ {slug:'agence-influence-food-10-questions',n:'10',cat:'GUIDE',t:'Agence influence food, les 10 questions à poser',d:'20 MAI 2026',min:6,x:'Avant de signer avec une agence, quelques questions suffisent pour savoir si elle connaît vraiment la food. Les dix qu’on vous conseille de poser, et ce que les réponses doivent vous dire.',
+  body:[
+   ['p','Comparer des agences d’influence n’est pas simple, les présentations se ressemblent souvent. Le plus efficace reste de poser les bonnes questions au premier rendez-vous. Voici les dix qu’on vous conseille, que vous travailliez avec nous ou non.'],
+   ['ul',[['Travaillez-vous uniquement en food ?','Une agence spécialisée connaît les codes de la recette et les règles du secteur.'],['Qui sont vos créateurs ?','Des chefs, des pâtissiers, des passionnés ? En exclusivité ou simplement référencés ?'],['Comment choisissez-vous les créateurs pour ma marque ?','La réponse doit parler d’univers, d’audience et de crédibilité, pas seulement d’abonnés.'],['Qui a les idées ?','Les meilleurs contenus viennent souvent des créateurs eux-mêmes, cadrés par le message de la marque.'],['Pouvez-vous produire ?','Studio, matériel, équipe de tournage, ou tout est sous-traité ?'],['Est-ce que je valide avant publication ?','La réponse doit être oui, à chaque fois.'],['Comment gérez-vous la loi sur l’influence ?','Contrat écrit, mention de collaboration, règles sur l’alcool ou les allégations santé.'],['Que comprend le devis ?','Créateurs, production, droits d’usage, diffusion. Chaque poste doit être clair.'],['Comment mesurez-vous le résultat ?','Des indicateurs fixés dès le brief et un vrai reporting à la fin.'],['Que se passe-t-il si un contenu ne marche pas ?','Une bonne agence ajuste, propose et apprend pour la suite.']]],
+   ['h','Comment lire les réponses'],
+   ['p','Méfiez-vous des réponses trop vagues ou trop rapides. Une agence qui connaît son métier donne des exemples concrets, parle de ses créateurs par leur prénom et vous pose autant de questions qu’elle en reçoit.'],
+   ['note','Pour aller plus loin, notre article <a href="#comment-choisir-agence-influence-food">Comment choisir son agence d’influence food</a> détaille les critères un par un.'],
+   ['ret','Dix questions, un rendez-vous, et vous savez si l’agence parle la même langue que votre marque. La spécialisation, la transparence et la mesure font toute la différence.']]}
+);
+ICO['spark-ads-food-2026']='ico/fusee.svg';ICO['ia-food-marketing-2026']='ico/ia.svg';ICO['agence-influence-food-10-questions']='ico/loupe.svg';
+var bySlug={};A.forEach(function(a){bySlug[a.slug]=a});
+function card(a){return '<a class="card" href="#'+a.slug+'" data-cat="'+a.cat+'"><div class="hd mono"><span>N°'+a.n+'</span><span>'+a.min+' MIN</span></div><div class="im"><img src="'+ico(a)+'" alt="" loading="lazy" decoding="async"><span class="tg navy">'+a.cat+'</span></div><h3>'+a.t+'</h3><p>'+a.x+'</p><div class="ft mono"><span>'+a.d+'</span><b>LIRE →</b></div></a>'}
+var f=A.filter(function(a){return a.une})[0];
+var feat=document.getElementById('feat');feat.href='#'+f.slug;
+feat.innerHTML='<div><div class="k"><span class="tg lime">À LA UNE</span><span class="tg out">'+f.cat+'</span></div><h2>'+f.t+'</h2><p>'+f.x+'</p><div class="meta mono"><span>'+f.d+' · '+f.min+' MIN</span><span class="pill lime">LIRE L’ARTICLE →</span></div></div><div class="ing"><img src="'+ico(f)+'" alt=""></div>';
+var rest=A.filter(function(a){return !a.une});
+document.getElementById('grid').innerHTML=rest.map(card).join('');
+document.getElementById('cnt').textContent=rest.length+' ARTICLES';
+var cats=['TOUT'].concat(rest.map(function(a){return a.cat}).filter(function(c,i,s){return s.indexOf(c)===i}));
+var filt=document.getElementById('filt');filt.innerHTML=cats.map(function(c,i){return '<button class="chip'+(i?'':' on')+'" data-c="'+c+'">'+c+'</button>'}).join('');
+filt.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;[].forEach.call(filt.children,function(x){x.classList.toggle('on',x===b)});
+ [].forEach.call(document.querySelectorAll('#grid .card'),function(c){c.hidden=!(b.dataset.c==='TOUT'||c.dataset.cat===b.dataset.c)})});
+document.getElementById('gl').innerHTML=GUIDES.map(function(g){return '<li><a href="#'+g[1]+'">'+g[0]+'<span>→</span></a></li>'}).join('');
+
+/* newsletter : sur hivingfood.fr, meme envoi que le site actuel (/api/newsletter) */
+var nl=document.getElementById('nl'),nf=nl.querySelector('form');
+nf.addEventListener('submit',function(e){e.preventDefault();var em=nf.email.value.trim(),err=nf.querySelector('.err');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){err.textContent='Adresse e-mail invalide.';return}err.textContent='';
+ if(location.protocol!=='file:'){fetch('/api/newsletter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,source:'carnet',website:nf.website.value})}).then(function(r){if(!r.ok)throw 0;nl.classList.add('sent')}).catch(function(){err.textContent='L’inscription n’a pas marché, réessayez.'})}
+ else nl.classList.add('sent')});
+
+/* navigation accueil / article */
+function render(){var s=location.hash.slice(1),a=bySlug[s];
+ document.getElementById('home').hidden=!!a;document.getElementById('art').hidden=!a;
+ if(!a){document.title='Hiving Food, le carnet';return}
+ document.title=a.t+' · Hiving Food';
+ document.getElementById('aEd').textContent='★ ÉDITION · '+a.d+(a.ed?' · '+a.ed:'')+' ★';
+ document.getElementById('aTags').innerHTML='<span class="tg navy">'+a.cat+'</span>';
+ document.getElementById('aT').textContent=a.t;
+ document.getElementById('aMeta').textContent=a.d+' · '+a.min+' MIN · PAR LA RÉDAC’ HIVING';
+ document.getElementById('aImg').src=ico(a);
+ var h='<p class="chapo">'+a.x+'</p>';
+ if(a.body)a.body.forEach(function(b){if(b[0]==='h')h+='<h2>'+b[1]+'</h2>';else if(b[0]==='p')h+='<p>'+b[1]+'</p>';else if(b[0]==='ul')h+='<ul class="bul">'+b[1].map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul>';else if(b[0]==='note')h+='<aside class="note"><small>NOTE DE LA RÉDAC’</small><p>'+b[1]+'</p><b>la rédac’.</b></aside>';else if(b[0]==='ret')h+='<div class="retient"><h2>Ce qu’on retient</h2><p>'+b[1]+'</p></div>'});
+ else h+='<div class="soon">Le texte complet de cet article sera repris tel quel du site actuel une fois le modèle validé.</div>';
+ document.getElementById('aBody').innerHTML=h;
+ var u=encodeURIComponent(location.href);document.getElementById('shLi').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;document.getElementById('shMail').href='mailto:?subject='+encodeURIComponent(a.t)+'&body='+u;
+ document.getElementById('next').innerHTML=A.filter(function(x){return x!==a}).slice(0,3).map(card).join('');
+ scrollTo(0,0)}
+addEventListener('hashchange',render);
+document.addEventListener('click',function(e){var h=e.target.closest('[data-home]');if(h){e.preventDefault();history.pushState('',document.title,location.pathname);render();scrollTo(0,0)}});
+addEventListener('scroll',function(){document.getElementById('top').classList.toggle('sc',scrollY>10)},{passive:true});
+render();
+</script>
+<!-- ===== bouton « retourner où vous en étiez » (commun à toutes les pages) ===== -->
+<style>
+#hv-ret{all:unset;position:fixed;right:20px;bottom:20px;z-index:150;box-sizing:border-box;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:8px 10px 8px 8px;border-radius:999px;background:#00363E;color:#fff;font-family:Poppins,Helvetica,Arial,sans-serif;text-align:left;cursor:pointer;box-shadow:0 12px 30px rgba(0,30,35,.22);transform:translateY(14px);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s}
+#hv-ret.in{transform:none;opacity:1;pointer-events:auto}
+#hv-ret *{box-sizing:border-box;margin:0;padding:0;font-family:inherit}
+#hv-ret .hvr-ar{width:auto;flex:none;padding-left:8px;background:none;color:#C6EE8B;font-size:18px;font-weight:700;line-height:1;letter-spacing:0;transition:transform .3s}
+#hv-ret:hover .hvr-ar{transform:translateX(-3px)}
+#hv-ret .hvr-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#hv-ret .hvr-t b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;line-height:1.2;white-space:nowrap;color:#fff}
+#hv-ret .hvr-t i{display:block;font-style:normal;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.2;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+#hv-ret .hvr-x{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:16px;line-height:1;color:rgba(255,255,255,.55)}
+#hv-ret .hvr-x:hover{color:#fff;background:rgba(255,255,255,.12)}
+#hv-ret:focus-visible{outline:2px solid #C6EE8B;outline-offset:3px}
+#hv-ret .hvr-o{display:none;width:30px;height:30px;flex:none;background:currentColor;-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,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) center/contain no-repeat}#hv-ret.min{width:54px;height:54px;padding:0;gap:0;justify-content:center}#hv-ret.min .hvr-ar,#hv-ret.min .hvr-t,#hv-ret.min .hvr-x{display:none}#hv-ret.min .hvr-o{display:block;position:absolute;left:50%;top:50%;margin:-15px 0 0 -15px}#hv-ret.min:hover{transform:scale(1.06)}#hv-ret{transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s,background-color .3s,color .3s}#hv-ret.lt{background:#fff;color:#00363E;box-shadow:0 12px 30px rgba(0,0,0,.28)}#hv-ret.lt .hvr-ar{color:#00363E}#hv-ret.lt .hvr-t b{color:#00363E}#hv-ret.lt .hvr-t i{color:rgba(0,54,62,.65)}#hv-ret.lt .hvr-x{color:rgba(0,54,62,.5)}#hv-ret.lt .hvr-x:hover{color:#00363E;background:rgba(0,54,62,.08)}
+@media (max-width:700px){#hv-ret{right:16px;bottom:16px}}
+@media (prefers-reduced-motion:reduce){#hv-ret{transition:none}}
+</style>
+<script>
+(function(){
+var K='hv-from',RK='hv-restore';
+function g(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
+function here(){return location.pathname+location.hash}
+var hashPages=document.body.hasAttribute('data-hashpages');
+function title(){var t=document.title.split('·')[0].trim();if(/Hiving Burger/.test(t))t='L’accueil';var h=document.querySelector('#art:not([hidden]) h1');return hashPages&&h?h.textContent.trim():t}
+/* le bouton */
+var b=document.createElement('button');b.type='button';b.id='hv-ret';b.setAttribute('aria-label','Retourner où vous en étiez');
+b.innerHTML='<span class="hvr-ar" aria-hidden="true">←</span><span class="hvr-t"><b>RETOURNER OÙ VOUS EN ÉTIEZ</b><i></i></span><span class="hvr-x" role="button" aria-label="Réduire">×</span><span class="hvr-o" aria-hidden="true"></span>';
+document.body.appendChild(b);
+/* on retient d'ou l'on part, et a quelle hauteur */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented&&!a.hasAttribute('data-ret'))return;
+ var h=a.getAttribute('href')||'';if(a.target==='_blank'||/^(mailto:|tel:|https?:|javascript:)/i.test(h))return;
+ if(h.charAt(0)==='#'&&!hashPages)return;if(a.hasAttribute('data-back')&&b._f&&b.classList.contains('in')){e.preventDefault();e.stopImmediatePropagation();b.click();return}if(a.closest('#hv-ret')||a.hasAttribute('data-noret'))return;
+ s(K,JSON.stringify({u:here(),y:Math.round(scrollY),t:title()}))},true);
+function upd(){var f=g(K);if(f){try{f=JSON.parse(f)}catch(e){f=null}}
+ if(!f||f.u===here()){b.classList.remove('in');return}
+ b.querySelector('.hvr-t i').textContent=nom(f);b.classList.add('in');b._f=f;auto()}
+/* un nom court et lisible pour la page d'où l'on vient, au lieu de son titre technique */
+function nom(f){var u=(f.u||'').split('#'),p=u[0],t=(f.t||'').replace(/^Hiving Food,\s*/i,'').trim();
+ if(/^\/(index\.html)?$/.test(p))return 'L’accueil';if(/\/roster\/?(index\.html)?$/.test(p))return 'Le roster';if(/\/campagnes\/?(index\.html)?$/.test(p))return 'Les campagnes';
+ if(/\/expertises\/?(index\.html)?$/.test(p))return 'Nos expertises';if(/\/studios(\.html)?$/.test(p))return 'Les studios';if(/\/carnet\/?(index\.html)?$/.test(p)&&!u[1])return 'Le carnet';
+ if(!t)return 'Page précédente';t=t.charAt(0).toUpperCase()+t.slice(1);if(t.length>30)t=t.slice(0,30).replace(/\s+\S*$/,'')+'…';return t}
+/* la bulle se replie toute seule en pastille après quelques secondes ou dès qu'on fait défiler ; un clic sur la pastille la rouvre */
+function auto(){if(b._auto||b.classList.contains('min'))return;b._auto=1;var y0=scrollY,fini=0;
+ function plier(){if(fini)return;if(b.matches(':hover')){setTimeout(plier,1500);return}fini=1;removeEventListener('scroll',surDefil);if(b.classList.contains('in')&&!b._keep)b.classList.add('min')}
+ function surDefil(){if(Math.abs(scrollY-y0)>160)plier()}
+ addEventListener('scroll',surDefil,{passive:true});setTimeout(plier,6000)}
+b.addEventListener('click',function(e){if(e.target.closest('.hvr-x')){b.classList.add('min');s('hv-min','1');return}if(b.classList.contains('min')){b.classList.remove('min');s('hv-min',null);b._keep=1;return}
+ var f=b._f;if(!f)return;s(K,null);s(RK,String(f.y));b.classList.remove('in');
+ var p=f.u.split('#');if(p[0]===location.pathname&&hashPages){if(location.hash!=='#'+(p[1]||''))location.hash=p[1]||'';else rest()}else location.href=f.u});
+/* retour pile a la bonne hauteur, meme si la page se met en place un peu apres */
+function rest(){var y=g(RK);if(y==null)return;s(RK,null);y=+y;[30,250,700,1400].forEach(function(t){setTimeout(function(){scrollTo(0,y)},t)})}
+addEventListener('hashchange',function(){setTimeout(function(){rest();upd()},20)});
+addEventListener('pageshow',function(){rest();upd()});
+if(g('hv-min'))b.classList.add('min');
+function tone(){if(!b.classList.contains('in'))return;var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;b.style.visibility='hidden';var el=document.elementFromPoint(x,y);b.style.visibility='';var dark=false;
+ while(el&&el!==document.documentElement){var m=(getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[]);if(m.length>=3&&(m.length<4||+m[3]>.5)){dark=(.299*m[0]+.587*m[1]+.114*m[2])/255<.45;break}el=el.parentElement}
+ b.classList.toggle('lt',dark)}
+var tq=0;function tt(){if(tq)return;tq=requestAnimationFrame(function(){tq=0;tone()})}
+addEventListener('scroll',tt,{passive:true});addEventListener('resize',tt);setInterval(tone,1200);
+rest();upd();tone();
+})();
+</script>
+
+<script id="acc">/* titres en capitales avec accents ou cedille, un peu plus d air entre les lignes pour que rien ne se touche */(function(){function run(){document.querySelectorAll("h1,h2,h3").forEach(function(e){var c=getComputedStyle(e);if(c.textTransform!=="uppercase")return;if(!/[àâäéèêëîïôöùûüçœ]/i.test(e.textContent))return;var fs=parseFloat(c.fontSize),lh=parseFloat(c.lineHeight);if(lh/fs<1.02)e.style.lineHeight="1.02"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();</script><!-- ===== flèches du site : uniquement le petit chevron, sans tige (commun à toutes les pages) ===== -->
+<style id="chv-css">svg.chv{position:static!important;display:inline-block!important;width:1em!important;height:1em!important;margin:0!important;vertical-align:-.15em;fill:none!important;stroke:currentColor!important;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:none!important;flex:none;overflow:visible}svg.chv path{fill:none!important;stroke:currentColor!important;stroke-width:2.6!important;stroke-dasharray:none!important}</style>
+<script id="chv">
+(function(){
+var P={'\u2192':'M9 5l7 7-7 7','\u2190':'M15 5l-7 7 7 7','\u2197':'M9 5l7 7-7 7','\u2193':'M5 9l7 7 7-7','\u2191':'M5 15l7-7 7 7'},RE=/[\u2190-\u2193\u2197]/,SP=/([\u2190-\u2193\u2197])/,NS='http://www.w3.org/2000/svg';
+function svg(c){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','chv');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',P[c]);s.appendChild(p);return s}
+function one(n){var par=n.parentNode;if(!par||/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(par.nodeName)||!RE.test(n.nodeValue))return;
+ var f=document.createDocumentFragment();n.nodeValue.split(SP).forEach(function(t){if(P[t])f.appendChild(svg(t));else if(t)f.appendChild(document.createTextNode(t))});par.replaceChild(f,n)}
+function fix(root){if(root.nodeType===3){one(root);return}if(root.nodeType!==1)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];while(n=w.nextNode())if(RE.test(n.nodeValue))L.push(n);L.forEach(one)}
+function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')one(m.target);else m.addedNodes.forEach(fix)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+<!-- Défilement lissé à la molette sur tout le site (Lenis, version figée et vérifiée par empreinte) : voir defilement.js -->
+<style>/* rien ne dépasse sur le côté : la page ne peut plus glisser à gauche ou à droite */html,body{overflow-x:hidden;overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}</style>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" integrity="sha384-kdY9hFBPoAPpxcrLihsO3APivFOxtQwSeYdzFD5CIIfLurwhdMrEHhkQxZJDkxgk" crossorigin="anonymous"></script>
+<script src="/defilement.js?v=1"></script>
+<script src="/nuit.js?v=1"></script>
+</body>
+</html>
