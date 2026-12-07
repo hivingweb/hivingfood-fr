@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : correction des images en double au tout début du scroll. Les aliments flottants s'effacent dès que la vidéo de la planche (qui montre les mêmes aliments) apparaît, et la transition se termine toute seule dès le premier cran de scroll.
+
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : si on lâche le scroll en pleine transition de l'accueil vers la planche, la page la termine toute seule (vers la planche en descendant, retour à l'accueil en remontant). Plus d'image coupée qui saute. Désactivé si l'ordinateur demande de réduire les animations, et stoppé dès qu'on reprend le scroll.
 
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : animations au défilement allégées pour supprimer les saccades. Les positions de la page sont gardées en mémoire au lieu d'être remesurées à chaque image, les animations hors de l'écran (téléphone, défilé des talents, carrousel des campagnes, compteurs, décor) se mettent en pause, et le bouton retour vérifie sa couleur au plus toutes les 200 ms. Rendu identique, vidéos en 2K inchangées. L'essai en HD a été annulé (perte de qualité, pas plus fluide).

@@ -971,7 +971,8 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     if (hW && hu < T.flo[1] + 0.02) {
       const tt = t / 1000, W = hW, H = hH;
       const f = hN ? W / FW * 1.45 : Math.max(W / FW, H / FH), ox0 = (W - FW * f) / 2, oy0 = (H - FH * f) / 2;
-      const c = 0, fo = 1 - sg(hu, ...T.flo), am = 1 - sg(hu, 0.02, T.flo[0]); // am : on fige le flottement avant le relais vidéo
+      // dès que la vidéo de la planche apparaît derrière (mêmes aliments), les aliments flottants s'effacent vite : sinon on voit tout en double
+      const c = 0, fo = Math.min(1 - sg(hu, ...T.flo), $('vh')._ok ? 1 - sg(hu, 0.004, 0.03) : 1), am = 1 - sg(hu, 0.02, T.flo[0]); // am : on fige le flottement avant le relais vidéo
       const tbF = $('homeTxt').getBoundingClientRect(); // mesuré une seule fois par image, avant toute écriture (évite 11 recalculs de mise en page)
       fItems.forEach((it) => {
         const kin = introK(tt, (it.fg ? 0.25 : 0) + it.i * 0.05);
@@ -1303,7 +1304,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   // (jusqu'à la planche si on descendait, retour à l'accueil si on remontait) : plus d'image coupée qui saute.
   (() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const A = T.home[0], B = T.toEcl[1]; // zone de la transition, en unités de scroll
+    const A = 0.004, B = T.toEcl[1]; // zone de la transition (dès que la vidéo apparaît), en unités de scroll
     let lastY = scrollY, dir = 0, idle = 0, touching = false, auto = 0;
     const uAt = () => { if (LC.dirty) measure(); return prog(LC.sc, LC.H, T.end); };
     const yFor = (u) => LC.sc.t + (u / T.end) * Math.max(1, LC.sc.h - LC.H);
