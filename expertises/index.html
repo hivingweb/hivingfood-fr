@@ -264,5 +264,9 @@ function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(fu
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
+<!-- Défilement lissé à la molette sur tout le site (Lenis, version figée et vérifiée par empreinte) : voir defilement.js -->
+<style>html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}</style>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" integrity="sha384-kdY9hFBPoAPpxcrLihsO3APivFOxtQwSeYdzFD5CIIfLurwhdMrEHhkQxZJDkxgk" crossorigin="anonymous"></script>
+<script src="/defilement.js?v=1"></script>
 </body>
 </html>

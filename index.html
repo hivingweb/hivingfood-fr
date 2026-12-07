@@ -1095,7 +1095,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     if (LC.dirty) measure();
     const W = LC.W, H = LC.H, narrow = W <= 720;
     const uRaw = uOfP(prog(LC.sc, H, 1)), u2 = prog(LC.sc2, H, T2.end);    // lissage du defilement sur l'ouverture : la video glisse au lieu de suivre chaque cran de molette
-    if (uS === null) uS = uRaw; uS += (uRaw - uS) * 0.09;
+    if (uS === null) uS = uRaw; uS += (uRaw - uS) * (window.hvLenis ? 0.3 : 0.09); // avec le défilement lissé (Lenis), un lissage léger suffit
     if (Math.abs(uRaw - uS) < 0.0006) uS = uRaw; else if (!uLoop) { uLoop = true; requestAnimationFrame(() => { uLoop = false; draw(); }); }
     const u = Math.min(uRaw, uS) < 1.3 ? uS : uRaw;
     const cov = (iw, ih) => Math.max(W / iw, H / ih);
@@ -1376,7 +1376,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     fetch(file).then((res) => res.blob()).then((bl) => { v.src = URL.createObjectURL(bl); }).catch(() => { v.src = file; });
   });
   // liens : la table, et le retour sur la planche de la recette
-  const go = (y) => scrollTo({ top: y, behavior: 'smooth' });
+  const go = (y) => window.hvLenis ? hvLenis.scrollTo(y) : scrollTo({ top: y, behavior: 'smooth' });
   document.addEventListener('click', (ev) => {
     const a = ev.target.closest('a'); if (!a) return; const h = a.getAttribute('href');
     if (h === '#table') { ev.preventDefault(); go(scroller2.offsetTop + scroller2.offsetHeight - innerHeight); }
@@ -1597,7 +1597,7 @@ left.innerHTML='<div class="fin-tags"><span class="tg lime">À VOUS DE JOUER</sp
  +'<div class="fin-cta"><a class="pill lime" href="#p-brief">LANCER UN BRIEF</a><a class="pill" href="#p-talents">VOIR LES TALENTS</a></div>';
 /* les liens vers la table menent maintenant au bas de page */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#table"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
- var y=left.getBoundingClientRect().top+scrollY-110;scrollTo({top:y,behavior:'smooth'})},true);
+ var y=left.getBoundingClientRect().top+scrollY-110;if(window.hvLenis)hvLenis.scrollTo(y);else scrollTo({top:y,behavior:'smooth'})},true);
 /* au-dessus du bas de page vert, la barre du haut garde son fond clair pour rester lisible */
 /* au-dessus du bas de page vert, la barre du haut garde un fond clair fixe (une classe sur body, sans se battre avec le script de la maquette) */
 function bar(){document.body.classList.toggle('at-foot',foot.getBoundingClientRect().top<80)}
@@ -1998,4 +1998,9 @@ if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.
 setInterval(function(){c.forEach(function(e){if(!e._off&&Math.random()<.55){e._v+=e._s*(.3+Math.random()*1.7);e.querySelector('strong').textContent=f(e._v)}})},140)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
+<!-- Défilement lissé à la molette sur tout le site (Lenis, version figée et vérifiée par empreinte).
+     Sur téléphone le défilement reste natif ; coupé si « réduire les animations » est activé. -->
+<style>html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}</style>
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" integrity="sha384-kdY9hFBPoAPpxcrLihsO3APivFOxtQwSeYdzFD5CIIfLurwhdMrEHhkQxZJDkxgk" crossorigin="anonymous"></script>
+<script src="/defilement.js?v=1"></script>
 </body></html>
