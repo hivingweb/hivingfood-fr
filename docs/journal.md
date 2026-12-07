@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Nouvelle image de couverture pour le partage du site (img/og-image.jpg, 1200 × 630) : fond blanc, logo hiving food, titre « Les créateurs qui donnent faim. » et la phrase de l’accueil. Choisie par Victor. Elle remplace le fond noir avec « hiving » seul.
 - 2026-12-07 · Logo du haut de page aligné sur celui du CRM Hiving, hiving et food côte à côte sans barre de séparation, sur toutes les pages (mêmes images, seule la mise en page change).
 - 2026-12-07 · Accueil : le réglage Jour / Nuit n'apparaît qu'à partir de « Notre recette ». Il est caché sur le haut de page et sur la scène finale, qui restent clairs dans les deux modes.
 - 2026-12-07 · Bulle « Retourner où vous en étiez » (accueil, roster, carnet, studios) : nom de page court et lisible, repli automatique en pastille après 6 secondes ou au défilement, couleurs du mode nuit.
