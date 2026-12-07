@@ -372,7 +372,7 @@ A.push(
 );
 ICO['spark-ads-food-2026']='ico/fusee.svg';ICO['ia-food-marketing-2026']='ico/ia.svg';ICO['agence-influence-food-10-questions']='ico/loupe.svg';
 var bySlug={};A.forEach(function(a){bySlug[a.slug]=a});
-function card(a){return '<a class="card" href="#'+a.slug+'" data-cat="'+a.cat+'"><div class="hd mono"><span>N°'+a.n+'</span><span>'+a.min+' MIN</span></div><div class="im"><img src="'+ico(a)+'" alt="" loading="lazy"><span class="tg navy">'+a.cat+'</span></div><h3>'+a.t+'</h3><p>'+a.x+'</p><div class="ft mono"><span>'+a.d+'</span><b>LIRE →</b></div></a>'}
+function card(a){return '<a class="card" href="#'+a.slug+'" data-cat="'+a.cat+'"><div class="hd mono"><span>N°'+a.n+'</span><span>'+a.min+' MIN</span></div><div class="im"><img src="'+ico(a)+'" alt="" loading="lazy" decoding="async"><span class="tg navy">'+a.cat+'</span></div><h3>'+a.t+'</h3><p>'+a.x+'</p><div class="ft mono"><span>'+a.d+'</span><b>LIRE →</b></div></a>'}
 var f=A.filter(function(a){return a.une})[0];
 var feat=document.getElementById('feat');feat.href='#'+f.slug;
 feat.innerHTML='<div><div class="k"><span class="tg lime">À LA UNE</span><span class="tg out">'+f.cat+'</span></div><h2>'+f.t+'</h2><p>'+f.x+'</p><div class="meta mono"><span>'+f.d+' · '+f.min+' MIN</span><span class="pill lime">LIRE L’ARTICLE →</span></div></div><div class="ing"><img src="'+ico(f)+'" alt=""></div>';
