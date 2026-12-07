@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Mode nuit de l'accueil : bande bleue retirée derrière les boutons de bas de page (Envoyer un brief, etc.).
 - 2026-12-07 · Téléphone : la bulle « Retourner où vous en étiez » ne s'affiche plus sur l'accueil (elle reste sur ordinateur).
 - 2026-12-07 · Téléphone : « Notre recette » refaite (burger en grand sous le texte, numéros posés dessus, liste des 7 étapes en dessous), petits objets retirés, espaces resserrés sur toute la page, arrêt plus court sur « Le brief ». Le halo du mode nuit suit maintenant la place du burger.
 - 2026-12-07 · Accueil : le bouton Contact est revenu à sa place, tout à droite. Le réglage Jour / Nuit est juste avant lui.
