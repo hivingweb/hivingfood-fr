@@ -29,6 +29,9 @@ html.nuit.hv-clair .hv-sw{background:rgba(0,54,62,.08)}
 html.nuit.hv-clair .hv-sw button{color:#00363E}
 /* sur l'accueil, .cta est juste la ligne qui porte le bouton, pas un bloc : pas de bande bleue derrière */
 html.nuit #pages .cta,html.nuit .pg .cta,html.nuit .final .cta{background:transparent}
+/* ligne du process (Le brief) : la partie parcourue en lime, les étapes atteintes en lime aussi, au lieu d'un gros trait blanc */
+html.nuit .road .l{stroke:var(--lime)}
+html.nuit .road .rs.on i{background-color:var(--lime);border-color:var(--lime);color:var(--n-ink)}
 /* partie automatique */
 html.nuit .home-t span{background-color:var(--lime);color:var(--n-ink)}
 html.nuit .ftal figcaption{background-color:var(--n-bloc)}
