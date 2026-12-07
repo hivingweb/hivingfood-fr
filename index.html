@@ -1274,11 +1274,9 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     v.addEventListener('loadedmetadata', () => { last[key] = -1; draw(); });
     const file = name + (v.canPlayType('video/mp4') ? '.mp4' : '.webm');
     const one = () => fetch(file).then((res) => res.blob()).then((bl) => { v.src = URL.createObjectURL(bl); }).catch(() => { v.src = file; });
-    // sur ordinateur, la transition de l'accueil est en 2K : le fichier est coupé en deux morceaux qu'on recolle ici
-    if (key === 'vh' && innerWidth > 820 && v.canPlayType('video/mp4')) {
-      Promise.all(['transition-planche-2k-a.mp4', 'transition-planche-2k-b.mp4'].map((f) => fetch(f).then((res) => { if (!res.ok) throw 0; return res.arrayBuffer(); })))
-        .then((parts) => { v.src = URL.createObjectURL(new Blob(parts, { type: 'video/mp4' })); }).catch(one);
-    } else one();
+    // Version HD partout (comme dans la maquette) : la version 2K (transition-planche-2k-a/b) saccadait
+    // au défilement sur les ordinateurs moins puissants, chaque image étant 1,8 fois plus lourde à afficher.
+    one();
   });
   // liens : la table, et le retour sur la planche de la recette
   const go = (y) => scrollTo({ top: y, behavior: 'smooth' });
