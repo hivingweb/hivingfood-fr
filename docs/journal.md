@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Bandeau cookies allégé : carte blanche plus petite (320 px), ombre douce, texte gris, boutons en contour fin au lieu de boutons pleins. Bleu nuit en mode nuit. Textes et fonctionnement inchangés. Demandé par Victor.
 - 2026-12-07 · Bandeau cookies réduit : petite carte en bas à gauche (350 px au lieu de 560), icône cookie du site dans un rond lime, titre « Un cookie avec ça ? » et texte raccourci, passé au vouvoiement. Mêmes informations (mesure d'audience Google Analytics, publicités Meta, rien sans accord, lien vers la politique de confidentialité), mêmes choix et même fonctionnement. Texte à faire valider par Maxime. Demandé par Victor.
 - 2026-12-07 · Mentions légales et politique de confidentialité passées au nouveau design (Poppins, couleurs, haut et bas de page, mode nuit). Le texte des deux pages est strictement identique, vérifié par comparaison. Bandeau cookies rhabillé aux couleurs du site (consent.js, feuille de style seulement), mêmes textes, mêmes choix, même fonctionnement. Liens « Mentions légales » et « Politique de confidentialité » du bas de page réparés sur 10 pages où ils ne menaient nulle part. Demandé par Victor, design seulement.
 - 2026-12-07 · Contrôle de toutes les bulles (pastilles, boutons) sur les 56 pages, ordinateur et téléphone : aucun débordement. Deux bulles passaient sur deux lignes sur téléphone et sont corrigées, la pastille de spécialité des cartes du roster et la pastille « Décret » de la page nutrition. Demandé par Victor.
