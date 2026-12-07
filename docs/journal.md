@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Contrôle de toutes les bulles (pastilles, boutons) sur les 56 pages, ordinateur et téléphone : aucun débordement. Deux bulles passaient sur deux lignes sur téléphone et sont corrigées, la pastille de spécialité des cartes du roster et la pastille « Décret » de la page nutrition. Demandé par Victor.
 - 2026-12-07 · Accueil en mode nuit : le bas de page à partir du bloc « Le groupe » passe en bleu nuit foncé (#0B1626), et le logo du haut y reste blanc (il devenait vert foncé, donc invisible). Sur les autres pages le logo du haut est toujours blanc en nuit. Demandé par Victor.
 - 2026-12-07 · Icône d'onglet : le v est décalé à droite dans sa case pour être plus près du titre de l'onglet. Demandé par Victor.
 - 2026-12-07 · Icône d'onglet (le v dans son rond) réduite pour être à la hauteur du texte de l'onglet, trait légèrement épaissi pour rester lisible. favicon.svg, favicon-32.png, favicon.png et favicon.ico refaits. Demandé par Victor.
