@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Icône du site : blanche sur les onglets sombres, vert foncé sur les onglets clairs (réglage automatique dans favicon.svg). Les navigateurs qui ne lisent pas ce fichier gardent l’icône blanche.
 - 2026-12-07 · Icône du site passée en blanc, sans fond, à la demande de Victor. Icône iPhone en blanc sur fond bleu pétrole. Attention, sur un onglet clair le blanc se voit très peu.
 - 2026-12-07 · Icône du site (onglet, téléphone) refaite : le rond au v du logo en vert foncé, sans fond. Elle passe en vert lime quand le navigateur est en thème sombre. Icône iPhone sur fond blanc, car iOS met du noir derrière une image sans fond. manifest.json : fond blanc et vert lime Hiving à la place du noir et du fluo.
 - 2026-12-07 · Nouvelle image de couverture pour le partage du site (img/og-image.jpg, 1200 × 630) : fond blanc, logo hiving food, titre « Les créateurs qui donnent faim. » et la phrase de l’accueil. Choisie par Victor. Elle remplace le fond noir avec « hiving » seul.
