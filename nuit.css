@@ -82,3 +82,6 @@ html.nuit .gl-sec{border-color:rgba(255,255,255,.2)}
 html.nuit .term p{color:#D5DEEC}
 html.nuit .term p a.in{color:#fff}
 html.nuit .fiche{background:rgba(5,10,20,.62)}
+
+/* sur téléphone, pas de grosse icône ronde qui prend une ligne entière (haut des pages studios, expertises, glossaire, carnet) */
+@media (max-width:720px){.plate,.an-ico,.feat .ing,.art-ing{display:none!important}}
