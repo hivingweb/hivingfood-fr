@@ -103,3 +103,63 @@ Originaux : sauvegarde OVH du 2026-11-09 sur le Mac de Maxime.
 | 0.0 Mo | `webgl/models/box.glb` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/webgl/models/box.glb |
 | 13.8 Mo | `webgl/models/zombieDance.glb` | non utilisé par le site — pas envoyé |
 | 13.8 Mo | `webgl/models/zombieRun.glb` | non utilisé par le site — pas envoyé |
+
+## Nouveau site (2026-12-07) : vidéos envoyées par Victor
+
+Les vidéos de l'ccueil (scene-*, transition-*) sont rangées dans le dossier Blob `hivingfood-fr/acceuil/` (orthographe du dossier tel qu'il a été créé) : une règle de vercel.json redirige `/scene-*` et `/transition-*` vers ce dossier. Les vidéos des campagnes suivent la règle générale (`hivingfood-fr/<même chemin>`).
+
+| Taille | Chemin dans le site | Adresse Blob |
+|---|---|---|
+| 0.1 Mo | `scene-1.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-1.mp4 |
+| 0.2 Mo | `scene-1.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-1.webm |
+| 0.2 Mo | `scene-2.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-2.mp4 |
+| 0.3 Mo | `scene-2.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-2.webm |
+| 0.1 Mo | `scene-3.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-3.mp4 |
+| 0.3 Mo | `scene-3.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-3.webm |
+| 0.1 Mo | `scene-4.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-4.mp4 |
+| 0.2 Mo | `scene-4.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-4.webm |
+| 0.3 Mo | `scene-5.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-5.mp4 |
+| 1.0 Mo | `scene-5.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-5.webm |
+| 0.2 Mo | `scene-6.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-6.mp4 |
+| 0.5 Mo | `scene-6.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-6.webm |
+| 0.1 Mo | `scene-7.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-7.mp4 |
+| 0.2 Mo | `scene-7.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/scene-7.webm |
+| 3.5 Mo | `transition-accueil.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-accueil.mp4 |
+| 2.8 Mo | `transition-cloche.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-cloche.mp4 |
+| 12.9 Mo | `transition-planche-2k-a.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-planche-2k-a.mp4 |
+| 12.9 Mo | `transition-planche-2k-b.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-planche-2k-b.mp4 |
+| 13.8 Mo | `transition-planche-hd.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-planche-hd.mp4 |
+| 6.8 Mo | `transition-t1.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-t1.mp4 |
+| 12.8 Mo | `transition-t1.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-t1.webm |
+| 3.0 Mo | `transition-t2.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-t2.mp4 |
+| 12.8 Mo | `transition-t2.webm` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/transition-t2.webm |
+| 4.7 Mo | `campagnes/v/andji-harrys.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/andji-harrys.mp4 |
+| 4.3 Mo | `campagnes/v/chefologue-amour-boeuf.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/chefologue-amour-boeuf.mp4 |
+| 2.9 Mo | `campagnes/v/chester-leclerc.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/chester-leclerc.mp4 |
+| 2.9 Mo | `campagnes/v/chester-ninja.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/chester-ninja.mp4 |
+| 4.6 Mo | `campagnes/v/dorian-capri-sun.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/dorian-capri-sun.mp4 |
+| 5.9 Mo | `campagnes/v/dorian-krups.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/dorian-krups.mp4 |
+| 5.7 Mo | `campagnes/v/dorian-ninja.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/dorian-ninja.mp4 |
+| 4.0 Mo | `campagnes/v/dorian-nivea.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/dorian-nivea.mp4 |
+| 6.1 Mo | `campagnes/v/dorian-pyrex.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/dorian-pyrex.mp4 |
+| 6.5 Mo | `campagnes/v/dorian-rowenta.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/dorian-rowenta.mp4 |
+| 5.1 Mo | `campagnes/v/drice-lidl.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/drice-lidl.mp4 |
+| 6.1 Mo | `campagnes/v/drice-staub.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/drice-staub.mp4 |
+| 6.6 Mo | `campagnes/v/drice-tui.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/drice-tui.mp4 |
+| 2.4 Mo | `campagnes/v/flo-doritos.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/flo-doritos.mp4 |
+| 3.4 Mo | `campagnes/v/flo-dr-oetker.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/flo-dr-oetker.mp4 |
+| 5.1 Mo | `campagnes/v/flo-dyson.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/flo-dyson.mp4 |
+| 2.8 Mo | `campagnes/v/flo-shayz.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/flo-shayz.mp4 |
+| 4.4 Mo | `campagnes/v/flo-victorinox.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/flo-victorinox.mp4 |
+| 5.5 Mo | `campagnes/v/flo-yepoda.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/flo-yepoda.mp4 |
+| 4.8 Mo | `campagnes/v/qistoh-fiers-de-nos-terres.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/qistoh-fiers-de-nos-terres.mp4 |
+| 7.0 Mo | `campagnes/v/qistoh-lidl.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/qistoh-lidl.mp4 |
+| 6.2 Mo | `campagnes/v/qistoh-metro.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/qistoh-metro.mp4 |
+| 7.4 Mo | `campagnes/v/qistoh-ninja.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/qistoh-ninja.mp4 |
+| 4.8 Mo | `campagnes/v/swiss-interfel-2.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-interfel-2.mp4 |
+| 4.1 Mo | `campagnes/v/swiss-interfel.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-interfel.mp4 |
+| 4.4 Mo | `campagnes/v/swiss-mms.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-mms.mp4 |
+| 8.6 Mo | `campagnes/v/swiss-more-nutrition.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-more-nutrition.mp4 |
+| 4.5 Mo | `campagnes/v/swiss-mortadella-salamini-2.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-mortadella-salamini-2.mp4 |
+| 4.3 Mo | `campagnes/v/swiss-mortadella-salamini.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-mortadella-salamini.mp4 |
+| 2.5 Mo | `campagnes/v/swiss-ninja.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-ninja.mp4 |

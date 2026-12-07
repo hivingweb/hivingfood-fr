@@ -274,6 +274,11 @@
       "permanent": true
     },
     {
+      "source": "/:file((?:scene|transition)-[^/]*\\.(?:mp4|webm))",
+      "destination": "https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/acceuil/:file",
+      "permanent": false
+    },
+    {
       "source": "/:file(.*\\.(?:mp4|webm|glb))",
       "destination": "https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/:file",
       "permanent": false
