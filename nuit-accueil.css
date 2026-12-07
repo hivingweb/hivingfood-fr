@@ -15,8 +15,10 @@ html.nuit .home,html.nuit #stage2{--petrol:#00363E;--petrol2:#0B4650;--mute:#5A6
 html.nuit .home .pill:not(.lime),html.nuit #stage2 .pill:not(.lime){border-color:rgba(0,54,62,.26)}
 html.nuit .pg:nth-child(even),html.nuit .mq-sec{background:var(--paper2)}
 html.nuit .top .logo img{filter:brightness(0) invert(1)!important}
-/* petits objets des pages (grille-pain, tomate...) : rond de lumière net, comme une lampe torche */
-html.nuit .corner.vid{mix-blend-mode:normal;-webkit-mask-image:radial-gradient(circle closest-side,#000 93%,transparent 100%);mask-image:radial-gradient(circle closest-side,#000 93%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add;margin-right:24px}
+/* petits objets des pages (grille-pain, tomate...) : retirés en mode nuit, à la demande de Victor */
+html.nuit .corner.vid{display:none!important}
+/* logos des marques en blanc */
+html.nuit .mq-sec .mq-lg{background-color:#fff}
 /* raccord entre « Notre recette » et « Le brief » : le halo du burger continue sous la coupure au lieu d'être tranché */
 html.nuit .pages::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:50vmin;pointer-events:none;background:radial-gradient(ellipse 50vmin 50vmin at 50% -38vh,#F6F3EC 0,#F6F3EC 52%,rgba(11,22,38,0) 100%)}
 html.nuit #p-brief .pg-in{clip-path:inset(-60px -100vmax -200px)}
