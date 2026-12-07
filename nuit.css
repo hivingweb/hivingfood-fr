@@ -19,8 +19,8 @@ html.nuit .hv-sw button[aria-pressed=true]{color:#00363E}
 /* éléments communs aux pages */
 html.nuit .logo img,html.nuit .tick .t1 img,html.nuit .fc .lg{filter:brightness(0) invert(1)}
 html.nuit .top,html.nuit .bar{background:rgba(11,22,38,.92)}
-html.nuit .pill.lime,html.nuit .tg.lime,html.nuit .add,html.nuit .stamp,html.nuit .ok .st,html.nuit .chip.sz.on{color:var(--n-ink)}
-html.nuit .stamp,html.nuit .ok .st{border-color:var(--n-ink)}
+html.nuit .pill.lime,html.nuit .tg.lime,html.nuit .add,html.nuit .tk .stamp,html.nuit .bon .stamp,html.nuit .ok .st,html.nuit .chip.sz.on{color:var(--n-ink)}
+html.nuit .tk .stamp,html.nuit .bon .stamp,html.nuit .ok .st{border-color:var(--n-ink)}
 html.nuit .pill.dark,html.nuit .tg.navy,html.nuit .chip.on,html.nuit .tk .ro,html.nuit .tk.in .add,html.nuit .fc .x,html.nuit .mob{background:var(--n-bloc);border-color:var(--n-bloc);color:#fff}
 html.nuit .chip.sz.on{background:var(--lime);border-color:var(--lime)}
 html.nuit .fc .x{color:var(--lime)}
@@ -40,3 +40,30 @@ html.nuit .fc .pt{color:#D5DEEC}
 html.nuit .fc .sts div{border-color:rgba(255,255,255,.18)}
 html.nuit .fc .idl .tg.out{border-color:rgba(255,255,255,.5);color:#fff}
 html.nuit #hv-ret{background:var(--n-bloc)}
+
+/* blocs pétrole, cartes blanches et pastilles lime, sur campagnes, carnet et expertises */
+html.nuit .cta,html.nuit .feat,html.nuit .end,html.nuit .rule,html.nuit .trio div,html.nuit .law .k,html.nuit .steps li i,html.nuit .mrow a.here,html.nuit .chk.no li::before,html.nuit .bon .ro,html.nuit .vsw button.on,html.nuit .flt button.on{background:var(--n-bloc);border-color:var(--n-bloc)}
+html.nuit .bon,html.nuit .nets>span,html.nuit .fmt,html.nuit .card,html.nuit .mrow a,html.nuit .cases a,html.nuit .tal a,html.nuit .hx{background:var(--n-card);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+html.nuit .see,html.nuit .fmt i,html.nuit .nl,html.nuit .retient,html.nuit .bul li::before,html.nuit .law li span,html.nuit .fi.open .pl,html.nuit .mrow a:hover,html.nuit .rule span,html.nuit .cases a:first-child,html.nuit .cases a:first-child span,html.nuit .duo small,html.nuit .chk.yes li::before,html.nuit .hx-t small,html.nuit .share a:hover,html.nuit .hl,html.nuit .cv .ty,html.nuit .snd{color:var(--n-ink)}
+html.nuit .retient p{color:var(--n-ink)!important}
+html.nuit .cases a:first-child{background:var(--lime)}
+html.nuit .mrow a:hover{background:var(--lime)}
+html.nuit .mrow a.here:hover{color:var(--n-ink)}
+html.nuit .fmt i svg,html.nuit .big-play svg{fill:var(--n-ink)}
+html.nuit .nl input[type=email]{background:#fff;color:var(--n-ink);border-color:var(--n-ink)}
+html.nuit .nl .pill.dark,html.nuit .nl button{background:var(--n-ink);border-color:var(--n-ink);color:#fff}
+html.nuit .body p,html.nuit .bul li,html.nuit .c p,html.nuit .cases span,html.nuit .tal span,html.nuit .chk li{color:#D5DEEC}
+html.nuit .c .rule p{color:#fff}
+html.nuit .bon-h,html.nuit .more-h,html.nuit .sec-h,html.nuit .card .hd,html.nuit .bul,html.nuit .bul li,html.nuit .sign,html.nuit .hero{border-color:rgba(255,255,255,.25)}
+html.nuit .vsw button,html.nuit .flt button,html.nuit .share a,html.nuit .soon,html.nuit .fq .pl{border-color:rgba(255,255,255,.3)}
+html.nuit .faq,html.nuit .fi,html.nuit .sts div,html.nuit .law,html.nuit .duo div{border-color:rgba(255,255,255,.16)}
+html.nuit .fi.open .pl{border-color:var(--lime)}
+html.nuit .scr{border-color:var(--n-bloc);background:var(--n-bg)}
+html.nuit .scr video{background:var(--n-bg)}
+html.nuit .cv .im{background:var(--n-card)}
+html.nuit .with img{border-color:var(--n-card)}
+html.nuit .plate{background:var(--n-card)}
+html.nuit .stamp{background:var(--n-card)}
+html.nuit .tk .stamp,html.nuit .bon .stamp{background:var(--lime)}
+html.nuit .plate{background:var(--lime)}
+html.nuit .pill.lime{background:var(--lime);border-color:var(--lime);color:var(--n-ink)}

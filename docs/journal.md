@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Victor (avec Claude) · Mode nuit (branche modif/nouveau-site) : après le test sur le roster, le mode nuit et le bouton Jour / Nuit sont ajoutés sur les campagnes (liste et 28 fiches), le carnet et les expertises (liste et 7 pages). Mêmes couleurs que le CRM Hiving. L'accueil reste en clair, ses images et vidéos ont un fond clair intégré. Les anciennes pages (blog, studio-food, etc.) ne sont pas concernées.
+
 - 2026-12-07 · Victor (avec Claude) · Roster (branche modif/nouveau-site) : test d'un mode nuit, repris du mode nuit du CRM Hiving (fond bleu nuit #0B1626, cartes #14243D, blocs #213E6B, lime, texte blanc). Un bouton Jour / Nuit est ajouté dans la barre du haut, le choix est gardé dans le navigateur du visiteur. Pour l'instant sur la page roster seulement, fichiers nuit.css et nuit.js. L'accueil n'est pas concerné : son burger et ses vidéos sont faits pour un fond clair.
 
 - 2026-12-07 · Victor (avec Claude) · Accueil (branche modif/nouveau-site) : page « Notre recette », les trois pastilles au-dessus du titre (FOOD, NOS CAMPAGNES, 7 ÉTAPES) sont retirées. Le burger prend la place gagnée.

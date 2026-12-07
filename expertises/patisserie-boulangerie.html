@@ -158,6 +158,8 @@ addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('h1,h2').forE
 if(h.tagName=='H1'&&h.textContent.trim().length>42&&!h.closest('.home-txt')){h.style.fontSize=(fs*.8)+'px'}
 if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/fs<1.02&&getComputedStyle(h).whiteSpace!='nowrap'){h.style.lineHeight='1.04'}})});
 </script>
+<link rel="stylesheet" href="/nuit.css?v=3">
+<script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
 </head>
 <body>
 <header class="top">
@@ -291,5 +293,6 @@ function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(fu
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
+<script src="/nuit.js?v=1"></script>
 </body>
 </html>
