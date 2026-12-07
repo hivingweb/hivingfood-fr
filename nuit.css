@@ -39,7 +39,12 @@ html.nuit .fc .nts>div{background:var(--n-bloc);box-shadow:none}
 html.nuit .fc .pt{color:#D5DEEC}
 html.nuit .fc .sts div{border-color:rgba(255,255,255,.18)}
 html.nuit .fc .idl .tg.out{border-color:rgba(255,255,255,.5);color:#fff}
-html.nuit #hv-ret{background:var(--n-bloc)}
+/* bulle « Retourner où vous en étiez » : bleu nuit avec un fin contour clair et la flèche lime, sur tous les fonds */
+html.nuit body #hv-ret,html.nuit body #hv-ret.lt{background:#213E6B;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.22)}
+html.nuit body #hv-ret .hvr-ar,html.nuit body #hv-ret.lt .hvr-ar{color:#C6EE8B}
+html.nuit body #hv-ret.lt .hvr-t b{color:#fff}
+html.nuit body #hv-ret.lt .hvr-t i{color:rgba(255,255,255,.7)}
+html.nuit body #hv-ret.lt .hvr-x{color:rgba(255,255,255,.55)}
 
 /* blocs pétrole, cartes blanches et pastilles lime, sur campagnes, carnet et expertises */
 html.nuit .cta,html.nuit .feat,html.nuit .end,html.nuit .rule,html.nuit .trio div,html.nuit .law .k,html.nuit .steps li i,html.nuit .mrow a.here,html.nuit .chk.no li::before,html.nuit .bon .ro,html.nuit .vsw button.on,html.nuit .flt button.on{background:var(--n-bloc);border-color:var(--n-bloc)}

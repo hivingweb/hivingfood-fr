@@ -66,7 +66,7 @@ if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/
 #hv-ret{display:none!important}
 }
 </style>
-<link rel="stylesheet" href="/nuit.css?v=4">
+<link rel="stylesheet" href="/nuit.css?v=5">
 <link rel="stylesheet" href="/nuit-accueil.css?v=15">
 <script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
 </head><body>
@@ -1925,8 +1925,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  s(K,JSON.stringify({u:here(),y:Math.round(scrollY),t:title()}))},true);
 function upd(){var f=g(K);if(f){try{f=JSON.parse(f)}catch(e){f=null}}
  if(!f||f.u===here()){b.classList.remove('in');return}
- b.querySelector('.hvr-t i').textContent=f.t||'Page précédente';b.classList.add('in');b._f=f}
-b.addEventListener('click',function(e){if(e.target.closest('.hvr-x')){b.classList.add('min');s('hv-min','1');return}if(b.classList.contains('min')){b.classList.remove('min');s('hv-min',null);return}
+ b.querySelector('.hvr-t i').textContent=nom(f);b.classList.add('in');b._f=f;auto()}
+/* un nom court et lisible pour la page d'où l'on vient, au lieu de son titre technique */
+function nom(f){var u=(f.u||'').split('#'),p=u[0],t=(f.t||'').replace(/^Hiving Food,\s*/i,'').trim();
+ if(/^\/(index\.html)?$/.test(p))return 'L’accueil';if(/\/roster\/?(index\.html)?$/.test(p))return 'Le roster';if(/\/campagnes\/?(index\.html)?$/.test(p))return 'Les campagnes';
+ if(/\/expertises\/?(index\.html)?$/.test(p))return 'Nos expertises';if(/\/studios(\.html)?$/.test(p))return 'Les studios';if(/\/carnet\/?(index\.html)?$/.test(p)&&!u[1])return 'Le carnet';
+ if(!t)return 'Page précédente';t=t.charAt(0).toUpperCase()+t.slice(1);if(t.length>30)t=t.slice(0,30).replace(/\s+\S*$/,'')+'…';return t}
+/* la bulle se replie toute seule en pastille après quelques secondes ou dès qu'on fait défiler ; un clic sur la pastille la rouvre */
+function auto(){if(b._auto||b.classList.contains('min'))return;b._auto=1;var y0=scrollY,fini=0;
+ function plier(){if(fini)return;if(b.matches(':hover')){setTimeout(plier,1500);return}fini=1;removeEventListener('scroll',surDefil);if(b.classList.contains('in')&&!b._keep)b.classList.add('min')}
+ function surDefil(){if(Math.abs(scrollY-y0)>160)plier()}
+ addEventListener('scroll',surDefil,{passive:true});setTimeout(plier,6000)}
+b.addEventListener('click',function(e){if(e.target.closest('.hvr-x')){b.classList.add('min');s('hv-min','1');return}if(b.classList.contains('min')){b.classList.remove('min');s('hv-min',null);b._keep=1;return}
  var f=b._f;if(!f)return;s(K,null);s(RK,String(f.y));b.classList.remove('in');
  var p=f.u.split('#');if(p[0]===location.pathname&&hashPages){if(location.hash!=='#'+(p[1]||''))location.hash=p[1]||'';else rest()}else location.href=f.u});
 /* retour pile a la bonne hauteur, meme si la page se met en place un peu apres */
