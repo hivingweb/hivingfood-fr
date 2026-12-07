@@ -165,3 +165,5 @@ Les vidéos de l'ccueil (scene-*, transition-*) sont rangées dans le dossier Bl
 | 2.5 Mo | `campagnes/v/swiss-ninja.mp4` | https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/campagnes/v/swiss-ninja.mp4 |
 
 > Depuis le 2026-12-07, la transition de l'accueil vers la planche n'utilise plus les vidéos `transition-planche-*.mp4` : elle est jouée à partir de 124 images WebP rangées dans le dépôt, `transition-planche/d/` (1920 px, ordinateur, 10 Mo) et `transition-planche/m/` (960 px, téléphone, 3,7 Mo). Elles ont été tirées de la vidéo 2K (une image sur deux). Les trois vidéos restent sur Blob en secours ; on peut les supprimer une fois le nouveau site validé.
+
+> Depuis le 2026-12-07, le carrousel « Déjà servis » de l'accueil joue des boucles de 10 s : `campagnes/b/<nom>.mp4` (30 fichiers, 21 Mo au total, coupés sans réencodage dans les vidéos de `campagnes/v/`, son retiré). **À envoyer sur Blob sous `hivingfood-fr/campagnes/b/`** (fichiers prêts dans `Downloadsvideos-a-envoyermpagnes`). Tant qu'ils n'y sont pas, le carrousel retombe tout seul sur les vidéos entières de `campagnes/v/`, qui restent nécessaires pour les pages de campagne.
