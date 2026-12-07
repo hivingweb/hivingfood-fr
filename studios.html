@@ -217,9 +217,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-off
 .resa .ok{display:none;grid-column:1/-1;background:var(--lime);color:var(--petrol);border-radius:16px;padding:20px;font-weight:700}
 .resa.sent form>*:not(.ok){display:none}.resa.sent .ok{display:block}
 .resa button{border:0;cursor:pointer}
-.resa-go{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
-.resa-go .pill{font-size:13px;padding:14px 24px;color:#00363E}
-.resa-go span{font-size:13px;color:rgba(255,255,255,.7)}
+.resa-go{align-self:center;display:flex;flex-direction:column;gap:18px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:22px;padding:clamp(20px,2.6vw,30px)}
+.rg-tags{display:flex;flex-wrap:wrap;gap:8px}
+.rg-tags span{font-size:10px;font-weight:800;letter-spacing:.18em;color:#fff;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 12px;line-height:1}
+.rg-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#C6EE8B;color:#00363E;border-radius:999px;padding:10px 10px 10px 28px;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.rg-btn b{font-size:clamp(15px,1.5vw,19px);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.rg-btn i{flex:none;width:52px;height:52px;border-radius:50%;background:#00363E;color:#C6EE8B;display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.rg-btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.rg-btn:hover i{transform:translateX(4px)}
+.rg-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rg-n{margin:0;font-size:13px;color:rgba(255,255,255,.7)}
+@media (max-width:720px){.rg-btn{padding-left:20px}.rg-btn b{font-size:13px;letter-spacing:.08em;white-space:nowrap}.rg-btn i{width:44px;height:44px}}
+html.nuit .rg-btn{color:#0B1626}html.nuit .rg-btn i{background:#0B1626}
 .hp{position:absolute;left:-9999px}
 /* bas de page commun */
 .foot{flex-direction:column;gap:14px}
@@ -267,7 +276,7 @@ if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/
 <h2 class="sec-h">Comment ça se passe</h2>
 <div class="st-how"><div><small>01</small><b>Vous choisissez</b><span>Le plateau, la date et la durée de votre tournage.</span></div><div><small>02</small><b>On confirme</b><span>On vérifie la disponibilité et on revient vers vous avec tous les détails.</span></div><div><small>03</small><b>Vous tournez</b><span>Le plateau est prêt à votre arrivée, il ne reste qu’à allumer les feux.</span></div></div>
 <p style="margin:18px 0 0;font-size:15px;color:#173f45">Besoin de conseils avant de réserver ? Lisez notre guide <a class="in" href="carnet/index.html#location-studio-cuisine-paris">location studio cuisine Paris</a>.</p>
-<section class="resa" id="resa"><div><span class="tg out">RÉSERVATION</span><h3>Réserver<br>un plateau.</h3><p class="lead2">La réservation se fait sur le site de Hiving Studio. Vous y indiquez le plateau, la date et votre projet, et vous recevez un devis.</p></div><div class="resa-go"><a class="pill lime" href="https://hivingstudio.fr/pages/devis.html" target="_blank" rel="noopener">DEMANDER UN DEVIS →</a><span>Ouvre hivingstudio.fr dans un nouvel onglet.</span></div></section>
+<section class="resa" id="resa"><div><span class="tg out">RÉSERVATION</span><h3>Réserver<br>un plateau.</h3><p class="lead2">La réservation se fait sur le site de Hiving Studio. Vous y indiquez le plateau, la date et votre projet, et vous recevez un devis.</p></div><div class="resa-go"><div class="rg-tags"><span>STUDIO PRO · 80 M²</span><span>STUDIO FAMILLE · 65 M²</span></div><a class="rg-btn" href="https://hivingstudio.fr/pages/devis.html" target="_blank" rel="noopener"><b>Demander un devis</b><i aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></i></a><p class="rg-n">Sur hivingstudio.fr, dans un nouvel onglet.</p></div></section>
 
 <footer class="foot"><span>© 2026 Hiving. Tous droits réservés.</span><nav class="fl" aria-label="Informations légales"><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Politique de confidentialité</a><button type="button" data-hf-consent-open>Gérer mes cookies</button><a href="studios.html">Nos studios</a></nav></footer>
 </div>

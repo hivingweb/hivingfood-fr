@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Page studios : bloc « Demander un devis » redessiné (cadre, pastilles des deux plateaux, grand bouton lime avec chevron).
 - 2026-12-07 · Page studios : le formulaire de réservation est retiré. Le bloc « Réserver un plateau » renvoie vers la demande de devis de hivingstudio.fr (https://hivingstudio.fr/pages/devis.html), comme sur le site actuel (décision de Maxime du 2026-11-09). Demandé par Victor.
 - 2026-12-07 · Mode nuit : plus aucun vert foncé. Le texte posé sur du vert lime passe en bleu nuit (variable --n-ink de nuit.css), le reste en blanc. Glossaire corrigé en nuit (barre des lettres, recherche et cartes de définitions étaient blanches avec du texte illisible).
 - 2026-12-07 · Mode nuit branché sur la page studios et les 15 fiches talents (nuit.css, nuit.js, petit script de démarrage). La page studios a sa feuille à elle, nuit-studios.css, fabriquée avec docs/outils/nuit-accueil.pl.
