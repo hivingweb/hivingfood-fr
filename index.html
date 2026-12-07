@@ -51,8 +51,22 @@ addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('h1,h2').forE
 if(h.tagName=='H1'&&h.textContent.trim().length>42&&!h.closest('.home-txt')){h.style.fontSize=(fs*.8)+'px'}
 if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/fs<1.02&&getComputedStyle(h).whiteSpace!='nowrap'){h.style.lineHeight='1.04'}})});
 </script>
+<style>
+/* téléphone : espaces resserrés sur toute la page (moins de vide entre les blocs) */
+@media (max-width:720px){
+#pages .pg{padding-top:92px;padding-bottom:40px}
+#pages .pg .pg-h{margin-top:16px}
+#pages .pg .pg-s{margin-top:18px}
+#pages .pg .pg-b{margin-top:34px}
+#pages .pg .pg-b .pg-lab{margin-bottom:16px}
+#pages .pg .pg-b .cta{margin-top:24px}
+.mq-sec{padding-top:60px;padding-bottom:54px}
+.fq{padding-top:60px;padding-bottom:56px}
+.diag .dhint{display:none!important}
+}
+</style>
 <link rel="stylesheet" href="/nuit.css?v=3">
-<link rel="stylesheet" href="/nuit-accueil.css?v=8">
+<link rel="stylesheet" href="/nuit-accueil.css?v=9">
 <script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -620,7 +634,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 .diag[data-m] .dlab.c .go{flex:none;width:26px;height:26px;margin-left:4px;border-radius:50%;border:1.5px solid rgba(0,54,62,.22);display:grid;place-items:center;}
 .diag[data-m] .dlab.c .go svg{position:static;inset:auto;width:10px;height:10px;fill:none;stroke:var(--petrol);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
 @media (max-width:1000px){.diag[data-m] .dlab.c{gap:8px;padding:6px 14px 6px 6px;border-radius:999px;}.diag[data-m] .dlab.c .no{width:28px;height:28px;font-size:11px;}.diag[data-m] .dlab.c small,.diag[data-m] .dlab.c .go{display:none;}}
-@media (max-width:720px){.diag[data-m] .dlab.c{gap:5px;padding:4px 8px 4px 4px;border-radius:999px;box-shadow:0 6px 16px rgba(0,54,62,.12),0 0 0 1px rgba(0,54,62,.06);}.diag[data-m] .dlab.c .no{width:20px;height:20px;font-size:8px;}.diag[data-m] .dlab.c b{font-size:9px!important;}.diag[data-m] .dlab.c small,.diag[data-m] .dlab.c .go{display:none;}.dhead[data-h="2"] h2{font-size:10vw;}}
+@media (max-width:720px){.diag[data-m] .dlab.c{box-sizing:border-box;height:40px;gap:8px;padding:5px 10px 5px 5px;border-radius:14px;box-shadow:0 6px 16px rgba(0,54,62,.10),0 0 0 1px rgba(0,54,62,.06);}.diag[data-m] .dlab.c .no{width:28px;height:28px;font-size:11px;}.diag[data-m] .dlab.c b{font-size:11.5px!important;}.diag[data-m] .dlab.c small{display:block;margin-top:2px;font-size:9.5px;white-space:nowrap;}.diag[data-m] .dlab.c .go{display:none;}.corner.vid{display:none!important;}.dhead[data-h="2"] h2{font-size:10vw;}}
 
 /* Accueil blanc : ingrédients et talents en apesanteur */
 .home{position:absolute;inset:0;background:#fff;z-index:3;}
@@ -1141,8 +1155,8 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     const HV = $('diag').dataset.h; if (!narrow && (HV === '1' || HV === '3')) { D.tx = W * 0.62; D.ty = H * 0.54; }
     if (HV === '2') { if (narrow) { D.s *= 1.05; D.ty = H * 0.58; } else { D.s *= 0.92; D.ty = H * 0.64; } }
     if (HV === '2') { // le burger reste toujours sous le texte, avec de l'air, quelle que soit la taille d'écran
-      const hb = LC.dh.t + LC.dh.h + (narrow ? 26 : 40), lb = H - (narrow ? 58 : 64);
-      const sMax = Math.max(0.05, (lb - hb) / 914); if (narrow) { D.s = Math.min(W * 0.29 / 650, sMax * 0.86); D.ty = (hb + lb) / 2 + 5 * D.s; } if (!narrow) { const sW = (W / 2 - (W <= 1000 ? 246 : 344)) / 385; D.s = Math.max(D.s, Math.min(sMax, sW)); D.ty = (hb + lb) / 2 + 5 * D.s; } // fenêtre réduite sur ordinateur : le burger grossit tant que les bulles tiennent sur les côtés
+      const hb = LC.dh.t + LC.dh.h + (narrow ? 14 : 40), lb = H - (narrow ? 236 : 64);
+      const sMax = Math.max(0.05, (lb - hb) / 914); if (narrow) { D.s = Math.min(W * 0.8 / 660, sMax); D.ty = (hb + lb) / 2 + 5 * D.s; } if (!narrow) { const sW = (W / 2 - (W <= 1000 ? 246 : 344)) / 385; D.s = Math.max(D.s, Math.min(sMax, sW)); D.ty = (hb + lb) / 2 + 5 * D.s; } // fenêtre réduite sur ordinateur : le burger grossit tant que les bulles tiennent sur les côtés
       if (D.s > sMax) D.s = sMax;
       const top = D.ty - 462 * D.s, bot = D.ty + 452 * D.s;
       if (top < hb) D.ty = hb + 462 * D.s; else if (bot > lb) D.ty = lb - 452 * D.s;
@@ -1158,6 +1172,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 
     // 2. Le burger éclaté se pose au centre, puis la planche avec les traits vers chaque catégorie
     const s = D.s, cx = BX, cy = BY, tx = D.tx, ty = D.ty;
+    { const hk = Math.round(ty) + '|' + Math.round(s * 1000) + '|' + W + '|' + H; if (LC._hk !== hk) { LC._hk = hk; const rs = document.documentElement.style; rs.setProperty('--hv-by', Math.round(ty) + 'px'); rs.setProperty('--hv-br', Math.round(Math.max(0.5 * Math.min(W, H), 560 * s)) + 'px'); } }
     homeDraw(u, W, H, narrow);
 
     place(ecl, EW, EH, s, cx, cy, tx, ty, false, W, H);
@@ -1237,6 +1252,15 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
           const el = dlabs[i]; el.style.opacity = sg(pr, 0.45, 0.9); el.style.pointerEvents = pr > 0.8 ? 'auto' : 'none';
           el.style.transform = 'translate(' + (left ? (LS === 3 ? 'calc(' + lx + 'px - 100%)' : lx + 'px') : (LS === 3 ? lx + 'px' : 'calc(' + lx + 'px - 100%)')) + ',calc(' + ly + 'px - 50%))';
           el.classList.toggle('near', LS === 3);
+          return;
+        }
+        if (narrow && HV === '2') {
+          const AY = i === 6 ? 528 : i === 1 ? 692 : i === 3 ? 388 : d.ay, [ax3, ay3] = spD(i === 6 ? 1010 : d.ax, AY), pr = prT(i);
+          hs[i].style.opacity = sg(pr, 0.2, 0.7); hs[i].style.pointerEvents = pr > 0.8 ? 'auto' : 'none';
+          hs[i].style.transform = 'translate(' + (ax3 + dir * 4 - 13) + 'px,' + (ay3 - 13) + 'px)';
+          const cw = (W - 40) / 2, el = dlabs[i], q = eo(sg(pr, 0.3, 0.9));
+          el.style.width = cw + 'px'; el.style.opacity = sg(pr, 0.3, 0.8); el.style.pointerEvents = pr > 0.8 ? 'auto' : 'none';
+          el.style.transform = 'translate(' + (16 + (i % 2) * (cw + 8)) + 'px,' + (H - 214 + Math.floor(i / 2) * 48 + (1 - q) * 14) + 'px)';
           return;
         }
         const edge = W / 2 + dir * half, lx = edge + dir * gap, ly = ylab[i];
@@ -1335,7 +1359,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     roads.forEach((rd) => {
       const pg = rd.closest('.pg'), inner = pg && pg.querySelector('.pg-in'); if (!pg || !inner) return;
       pg.classList.add('pin'); pg.style.height = '';
-      const cs = getComputedStyle(pg), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom), nat = inner.offsetHeight, ex = Math.round(H * 1.1);
+      const cs = getComputedStyle(pg), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom), nat = inner.offsetHeight, ex = Math.round(H * 0.55); // téléphone : arrêt plus court sur la page, moins de défilement à vide
       const st = Math.min(pt, H - nat - 24);
       inner.style.top = st + 'px'; pg.style.height = (pt + nat + pb + ex) + 'px';
       pg.dataset.p0 = pt - st; pg.dataset.ex = ex;

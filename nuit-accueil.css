@@ -4,7 +4,7 @@
 html.nuit{--deep:#070F1B}
 /* le burger, les images de la transition et les vidéos d'ingrédients ont un fond clair intégré :
    on garde un halo clair derrière eux, comme un projecteur, et tout le reste passe en bleu nuit */
-html.nuit .stage{background:radial-gradient(ellipse 50vmin 50vmin at 50% 62%,#F6F3EC 0,#F6F3EC 52%,#0B1626 100%)}
+html.nuit .stage{background:radial-gradient(ellipse var(--hv-br,50vmin) var(--hv-br,50vmin) at 50% var(--hv-by,62vh),#F6F3EC 0,#F6F3EC 52%,#0B1626 100%)}
 html.nuit .diag[data-m="3"]::before{background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/48px 100%}
 html.nuit .diag svg line,html.nuit .diag svg polyline,html.nuit .diag svg path.cv{stroke:#7FA3C7}
 html.nuit .diag svg circle{fill:#7FA3C7}
@@ -20,7 +20,7 @@ html.nuit .corner.vid{display:none!important}
 /* logos des marques en blanc */
 html.nuit .mq-sec .mq-lg{background-color:#fff}
 /* raccord entre « Notre recette » et « Le brief » : le halo du burger continue sous la coupure au lieu d'être tranché */
-html.nuit .pages::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:50vmin;pointer-events:none;background:radial-gradient(ellipse 50vmin 50vmin at 50% -38vh,#F6F3EC 0,#F6F3EC 52%,rgba(11,22,38,0) 100%)}
+html.nuit .pages::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:var(--hv-br,50vmin);pointer-events:none;background:radial-gradient(ellipse var(--hv-br,50vmin) var(--hv-br,50vmin) at 50% calc(var(--hv-by,62vh) - 100vh),#F6F3EC 0,#F6F3EC 52%,rgba(11,22,38,0) 100%)}
 html.nuit #p-brief .pg-in{clip-path:inset(-60px -100vmax -200px)}
 /* barre du haut : claire tant que la scène derrière est claire (haut de page, scène finale), nuit dès que le bleu arrive */
 html.nuit.hv-clair .top{background:transparent!important;--petrol:#00363E;--mute:#5A6383;color:#00363E}

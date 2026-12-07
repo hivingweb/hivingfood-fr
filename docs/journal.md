@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Téléphone : « Notre recette » refaite (burger en grand sous le texte, numéros posés dessus, liste des 7 étapes en dessous), petits objets retirés, espaces resserrés sur toute la page, arrêt plus court sur « Le brief ». Le halo du mode nuit suit maintenant la place du burger.
 - 2026-12-07 · Accueil : le bouton Contact est revenu à sa place, tout à droite. Le réglage Jour / Nuit est juste avant lui.
 - 2026-12-07 · Mode nuit de l'accueil : logos des marques en blanc, petits objets des pages (grille-pain, tomate...) retirés en nuit seulement.
 - 2026-12-07 · Mode nuit de l'accueil, retouches : barre du haut claire tant que la scène derrière est claire, halo du burger qui continue jusqu'au brief, rond de lumière net (lampe torche) autour des petits objets.
