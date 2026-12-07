@@ -7,8 +7,8 @@
     "description": "La premiere agence talent food de France",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#000000",
-    "theme_color": "#c8ff00",
+    "background_color": "#ffffff",
+    "theme_color": "#C6EE8B",
     "icons": [
         {
             "src": "/icon-192.png",
