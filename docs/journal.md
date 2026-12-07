@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Accueil sur téléphone, page « Le studio » : le texte des cuisines recouvrait toute la photo. La photo est maintenant en haut de la carte et le texte dessous. Étiquette et prix remis à leur taille prévue (prix sur une ligne). Demandé par Victor.
+- 2026-12-07 · Barre du navigateur sur téléphone à la couleur du fond : mise en ligne (PR 17).
 - 2026-12-07 · Téléphone : la barre du navigateur tout en haut prenait le vert lime (couleur de thème du fichier manifest.json). Elle prend maintenant la couleur du fond de la page, blanc sur l'accueil, crème ailleurs, bleu nuit en mode nuit (réglage ajouté dans nuit.js, manifest.json corrigé). Demandé par Victor.
 - 2026-12-07 · Accueil en mode nuit, page « Les résultats » : le logo hiving du ticket de caisse passe en blanc. Demandé par Victor, mis en ligne directement à sa demande.
 - 2026-12-07 · Mise en ligne du nouveau site : branche modif/nouveau-site fusionnée dans main (PR 15) sur le « allez on publie » de Victor. Site vérifié en production (pages, redirections, fonction du brief).

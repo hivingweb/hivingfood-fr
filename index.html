@@ -1876,6 +1876,26 @@ html:not(.nuit) .foot .foot-mid nav a:hover,html:not(.nuit) .foot .rsx a:hover{c
 html:not(.nuit) .foot .foot-soc a:hover{background:#C6EE8B;border-color:#C6EE8B}
 </style>
 <style>
+/* Cuisines du studio : étiquette et prix à leur taille prévue, et sur téléphone la photo en haut, le texte dessous (il ne la recouvre plus) */
+.pick-s figcaption .kp span{display:inline;margin-top:0}
+.pick-s figcaption .kp .kp-t{display:block;font-size:10px;line-height:1.4;color:var(--mute)}
+.pick-s figcaption .kp .kp-p{font-size:14px}
+.pick-s figcaption .kp b{display:inline}
+.pick-s figure:not(.on){pointer-events:none}
+@media (max-width:720px){
+#p-studio .pick-s{display:grid;aspect-ratio:auto!important;height:auto!important;overflow:hidden;border-radius:20px;background:var(--paper)}
+#p-studio .pick-s figure{position:static;grid-area:1/1;display:flex;flex-direction:column}
+#p-studio .pick-s img{height:auto;aspect-ratio:16/10;flex:none}
+#p-studio .pick-s figcaption{position:static;max-width:none;padding:16px 16px 18px;border-radius:0;background:transparent}
+#p-studio .pick-s figcaption b{font-size:24px}
+#p-studio .pick-s figcaption i{font-size:14px}
+#p-studio .pick-s figcaption>span{margin-top:8px;font-size:13.5px}
+#p-studio .pick-s .kp{margin-top:12px;padding-top:12px}
+#p-studio .pick-s .kp-p b{font-size:22px;display:inline}
+}
+html.nuit #p-studio .pick-s{background:var(--n-card)}
+</style>
+<style>
 .top nav a.ext{opacity:.8!important;pointer-events:auto!important}
 .top nav a.ext:hover{opacity:1!important}
 .ckb{position:fixed;left:20px;bottom:20px;z-index:200;width:min(420px,calc(100vw - 40px));background:#00363E;color:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(0,30,35,.3);display:none;grid-template-columns:52px 1fr;gap:14px;transform:translateY(20px);opacity:0;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s;font-family:Poppins,sans-serif}
