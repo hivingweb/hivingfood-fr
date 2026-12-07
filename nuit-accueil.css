@@ -24,8 +24,8 @@ html.nuit .pages::before{content:"";position:absolute;z-index:1;left:0;right:0;t
 html.nuit #p-brief .pg-in{clip-path:inset(-60px -100vmax -200px)}
 /* barre du haut : claire tant que la scène derrière est claire (haut de page, scène finale), nuit dès que le bleu arrive */
 html.nuit.hv-clair .top{background:transparent!important;--petrol:#0B1626;--mute:#4A5A78;--n-ink:#0B1626;color:#0B1626}
-html.nuit.hv-clair .top .logo img{filter:none!important}
-html.nuit.hv-clair .hv-sw{background:rgba(0,54,62,.08)}
+html.nuit.hv-clair .top .logo img{filter:hue-rotate(28deg) brightness(.5)!important}
+html.nuit.hv-clair .hv-sw{background:#fff;box-shadow:0 2px 10px rgba(11,22,38,.2),0 0 0 1px rgba(11,22,38,.12)}
 html.nuit.hv-clair .hv-sw button{color:#0B1626}
 /* sur l'accueil, .cta est juste la ligne qui porte le bouton, pas un bloc : pas de bande bleue derrière */
 html.nuit #pages .cta,html.nuit .pg .cta,html.nuit .final .cta{background:transparent}

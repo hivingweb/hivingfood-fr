@@ -12,7 +12,7 @@
 
 html.nuit{color-scheme:dark;--paper:#0B1626;--paper2:#14243D;--petrol:#FFFFFF;--petrol2:#D5DEEC;--mute:#A9B8D0;--line:rgba(255,255,255,.14);
   --n-bg:#0B1626;--n-card:#14243D;--n-bloc:#213E6B;--n-ink:#00363E}
-html.nuit .hv-sw{background:rgba(255,255,255,.08)}
+html.nuit .hv-sw{background:#213E6B;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 html.nuit .hv-sw button{color:#fff}
 html.nuit .hv-sw button[aria-pressed=true]{color:#00363E}
 

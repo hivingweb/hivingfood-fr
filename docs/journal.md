@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Mode nuit : le réglage Jour / Nuit a un fond plein pour que « Jour » se lise bien (toutes les pages), et le logo du haut de l'accueil passe en bleu nuit sur le fond clair.
 - 2026-12-07 · Mode nuit de l'accueil : sur le haut de page et la scène finale (fonds clairs), les textes et les blocs passent du vert foncé au bleu nuit.
 - 2026-12-07 · Mode nuit de l'accueil : la ligne du process (Le brief) passe en lime avec ses étapes, au lieu d'un gros trait blanc.
 - 2026-12-07 · Mode nuit de l'accueil : bande bleue retirée derrière les boutons de bas de page (Envoyer un brief, etc.).
