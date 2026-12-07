@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-07 · Mode nuit : plus aucun vert foncé. Le texte posé sur du vert lime passe en bleu nuit (variable --n-ink de nuit.css), le reste en blanc. Glossaire corrigé en nuit (barre des lettres, recherche et cartes de définitions étaient blanches avec du texte illisible).
 - 2026-12-07 · Mode nuit branché sur la page studios et les 15 fiches talents (nuit.css, nuit.js, petit script de démarrage). La page studios a sa feuille à elle, nuit-studios.css, fabriquée avec docs/outils/nuit-accueil.pl.
 - 2026-12-07 · Formulaires du nouveau site vérifiés : brief (accueil), réservation studio et newsletter (carnet) passent par les mêmes fonctions /api/brief et /api/newsletter que le site actuel, api/ inchangé. Retouches : la newsletter du carnet envoie sa provenance (source « carnet »), la réservation studio ne peut plus être refusée quand l’entreprise est vide, textes du brief au vouvoiement. Testé sur l’aperçu et sur le site actuel sans envoyer de vrai message (champ piège et validations).
 - 2026-12-07 · Icône du site : blanche sur les onglets sombres, vert foncé sur les onglets clairs (réglage automatique dans favicon.svg). Les navigateurs qui ne lisent pas ce fichier gardent l’icône blanche.

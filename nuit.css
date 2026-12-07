@@ -11,10 +11,10 @@
 @media (max-width:720px){.hv-sw{padding:2px}.hv-sw button{padding:5px 7px;font-size:8px;letter-spacing:.08em}.hv-r{gap:6px}.hv-r .pill{padding:8px 11px;font-size:10px;letter-spacing:.12em}.top{gap:8px}}
 
 html.nuit{color-scheme:dark;--paper:#0B1626;--paper2:#14243D;--petrol:#FFFFFF;--petrol2:#D5DEEC;--mute:#A9B8D0;--line:rgba(255,255,255,.14);
-  --n-bg:#0B1626;--n-card:#14243D;--n-bloc:#213E6B;--n-ink:#00363E}
+  --n-bg:#0B1626;--n-card:#14243D;--n-bloc:#213E6B;--n-ink:#0B1626}
 html.nuit .hv-sw{background:#213E6B;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
 html.nuit .hv-sw button{color:#fff}
-html.nuit .hv-sw button[aria-pressed=true]{color:#00363E}
+html.nuit .hv-sw button[aria-pressed=true]{color:#0B1626}
 
 /* éléments communs aux pages */
 html.nuit .logo img,html.nuit .tick .t1 img,html.nuit .fc .lg{filter:brightness(0) invert(1)}
@@ -72,3 +72,13 @@ html.nuit .stamp{background:var(--n-card)}
 html.nuit .tk .stamp,html.nuit .bon .stamp{background:var(--lime)}
 html.nuit .plate{background:var(--lime)}
 html.nuit .pill.lime{background:var(--lime);border-color:var(--lime);color:var(--n-ink)}
+
+/* plus aucun vert foncé en mode nuit : blanc sur les fonds sombres, bleu nuit sur le vert lime */
+html.nuit .gl-bar{background:rgba(11,22,38,.94);border-color:rgba(255,255,255,.2)}
+html.nuit .gl-let a,html.nuit .gl-search,html.nuit .term{background:#14243D;color:#fff;box-shadow:none}
+html.nuit .gl-let a:hover,html.nuit .gl-let a.on{background:var(--lime);color:#0B1626}
+html.nuit .gl-search input{color:#fff}
+html.nuit .gl-sec{border-color:rgba(255,255,255,.2)}
+html.nuit .term p{color:#D5DEEC}
+html.nuit .term p a.in{color:#fff}
+html.nuit .fiche{background:rgba(5,10,20,.62)}
