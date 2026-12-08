@@ -2,6 +2,8 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2026-12-08 · Maxime (avec Claude) · Référencement de l'accueil après le nouveau site : données structurées remises (Organization, LocalBusiness des studios, FAQPage reprenant les 8 questions visibles de « Vos questions ») et mots « Hiving Food, agence d'influence food » ajoutés dans le titre principal (H1) en texte invisible pour les lecteurs d'écran. Aucun changement visible.
+
 - 2026-12-07 · Accueil sur téléphone, page « Le studio » : le texte des cuisines recouvrait toute la photo. La photo est maintenant en haut de la carte et le texte dessous. Étiquette et prix remis à leur taille prévue (prix sur une ligne). Demandé par Victor.
 - 2026-12-07 · Barre du navigateur sur téléphone à la couleur du fond : mise en ligne (PR 17).
 - 2026-12-07 · Téléphone : la barre du navigateur tout en haut prenait le vert lime (couleur de thème du fichier manifest.json). Elle prend maintenant la couleur du fond de la page, blanc sur l'accueil, crème ailleurs, bleu nuit en mode nuit (réglage ajouté dans nuit.js, manifest.json corrigé). Demandé par Victor.
