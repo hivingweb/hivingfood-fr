@@ -669,7 +669,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 
 /* le défilement s'arrête sur chaque page (ordi) */
 @media (min-width:721px){
-  html{scroll-snap-type:y mandatory;}
+  
   #recette,.pg,#servi{scroll-snap-align:start;}
   .foot{scroll-snap-align:end;}
 }
@@ -827,10 +827,10 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     <a class="mz-k" data-c="g" href="studios.html"><img src="assets/mosaique/cuisines.webp" alt="La Cuisine Famille, un de nos plateaux à Clichy" width="1000" height="800" decoding="async"><span class="mz-n">Les cuisines <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
     <a class="mz-k cl" data-c="b" href="#p-brief"><img src="assets/mosaique/recette.webp" alt="Un sandwich garni de légumes" width="1000" height="800" decoding="async"><span class="mz-n">La recette <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
     <a class="mz-k fo" data-c="r" href="#p-resultats"><span class="mz-g">14 M<small>d’abonnés cumulés</small></span><span class="mz-n nu">L’addition <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
-    <a class="mz-k li" data-c="v" href="#table" aria-label="Votre marque, lancer un brief"><span class="mz-vm">Votre marque <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span><svg class="mz-vp" viewBox="1045 165 255 225" aria-hidden="true"><path d="M1068 362Q1060 374 1074 374L1258 360Q1286 356 1282 326Q1268 232 1176 190Q1146 178 1134 206Z" fill="none" stroke="#00363E" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/></svg><span class="mz-n nu">Votre marque <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
+    <a class="mz-k li" data-c="v" href="#table" aria-label="Votre marque, lancer un brief"><span class="mz-vm">Votre marque <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span><svg class="mz-vp" viewBox="-165 -180 330 360" aria-hidden="true"><path d="M-147 -88L-15 156Q0 180 15 156L147 -88Q158 -110 139 -125Q78 -169 0 -169Q-78 -169 -139 -125Q-158 -110 -147 -88Z" fill="none" stroke="#00363E" stroke-width="5" stroke-dasharray="15 11" stroke-linecap="round"/></svg><span class="mz-n nu">Votre marque <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
     <div class="mz-p" aria-hidden="true">
-      <svg class="mz-v" viewBox="0 0 1400 788"><path d="M1068 362Q1060 374 1074 374L1258 360Q1286 356 1282 326Q1268 232 1176 190Q1146 178 1134 206Z" fill="#C6EE8B" stroke="#00363E" stroke-width="4.5" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><text x="1186" y="292" text-anchor="middle">Votre</text><text x="1190" y="324" text-anchor="middle">part</text></svg>
-      <img data-p="h" src="assets/mosaique/part-h.webp" alt="" decoding="async" fetchpriority="high"><img data-p="t" src="assets/mosaique/part-t.webp" alt="" decoding="async" fetchpriority="high"><img data-p="g" src="assets/mosaique/part-g.webp" alt="" decoding="async" fetchpriority="high"><img data-p="b" src="assets/mosaique/part-b.webp" alt="" decoding="async" fetchpriority="high"><img data-p="r" src="assets/mosaique/part-r.webp" alt="" decoding="async" fetchpriority="high">
+      <svg class="mz-v" viewBox="-165 -180 330 360"><path d="M-147 -88L-15 156Q0 180 15 156L147 -88Q158 -110 139 -125Q78 -169 0 -169Q-78 -169 -139 -125Q-158 -110 -147 -88Z" fill="none" stroke="#00363E" stroke-width="5.5" stroke-dasharray="15 11" stroke-linecap="round" stroke-linejoin="round"/><text x="0" y="-54" text-anchor="middle">Votre</text><text x="0" y="-10" text-anchor="middle">part</text></svg>
+      <img data-p="h" src="assets/mosaique/part-h.webp?v=2" alt="" decoding="async" fetchpriority="high"><img data-p="t" src="assets/mosaique/part-t.webp?v=2" alt="" decoding="async" fetchpriority="high"><img data-p="g" src="assets/mosaique/part-g.webp?v=2" alt="" decoding="async" fetchpriority="high"><img data-p="b" src="assets/mosaique/part-b.webp?v=2" alt="" decoding="async" fetchpriority="high"><img data-p="r" src="assets/mosaique/part-r.webp?v=2" alt="" decoding="async" fetchpriority="high">
     </div>
     <div class="mz-f"><img src="assets/mosaique/part-tendue.webp" alt="Une main vous tend une part de pizza" decoding="async"><div><h2>Celle-ci est<br>pour vous.</h2><p>Laissez-nous un brief,<br>on vous prépare la boîte.</p><a class="mz-b" href="#table">Lancer un brief <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div></div>
   </div>
@@ -2171,7 +2171,7 @@ function plus(){maj();requestAnimationFrame(function(){requestAnimationFrame(maj
 addEventListener('scroll',plus,{passive:true});addEventListener('resize',plus);addEventListener('load',plus);plus();})();
 </script>
 <link rel="stylesheet" href="/da-2027.css?v=1">
-<link rel="stylesheet" href="/mosaique-2027.css?v=1">
-<script src="/mosaique-2027.js?v=1"></script>
+<link rel="stylesheet" href="/mosaique-2027.css?v=2">
+<script src="/mosaique-2027.js?v=2"></script>
 <script src="/nuit.js?v=3"></script>
 </body></html>

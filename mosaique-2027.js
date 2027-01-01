@@ -1,11 +1,11 @@
 /* Accueil 2027 : la pizza en mosaïque (essai). Voir mosaique-2027.css.
-   Toutes les positions des parts sont données dans un repère de 1400 x 788, le centre de la pizza est en (1010, 387). */
+   Chaque image de part fait 330 x 590, la part y est centrée en largeur ; on la cale au centre exact de son carré. */
 (function () {
   var mz = document.getElementById('mosaique'); if (!mz) return;
   var q = function (s) { return mz.querySelector(s); }, scene = q('.mz-s'), txt = q('.mz-t'), pz = q('.mz-p'), vide = q('.mz-v'), fin = q('.mz-f'), tendue = q('.mz-f>img'), finT = q('.mz-f>div'), fond = q('.mz-d'), barre = document.getElementById('top');
-  var CX = 1010, CY = 387, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // chaque part : [x, y, largeur, hauteur], direction de sortie, retard d'arrivée
-  var PARTS = { h: [704.2, 0, 257.9, 388.5, -.05, -1, 0], t: [908.5, 0, 217.7, 354.2, 0, -.9, .12], b: [894.3, 426.2, 222.7, 361.7, 0, .9, .24], r: [1067.6, 387.7, 332.4, 298.1, .75, .4, .36], g: [673.2, 390.2, 288.9, 397.7, -.05, 1, .48] };
+  var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // chaque part : hauteur du centre de la part dans son image, sens du bras (-1 par le haut, 1 par le bas), retard d'arrivée
+  var PARTS = { h: [406, -1, 0], t: [406, -1, .12], b: [174, 1, .24], r: [174, 1, .36], g: [174, 1, .48] };
   // place de chaque carré : [colonne, ligne] sur ordinateur puis [colonne, ligne] du menu sur téléphone
   var CARRES = { h: [0, 0, 0, 0], t: [1, 0, 1, 0], v: [2, 0, 1, 2], g: [0, 1, 0, 1], b: [1, 1, 1, 1], r: [2, 1, 0, 2] };
   var el = {}, k; for (k in CARRES) { var e = q('[data-c="' + k + '"]'); el[k] = { b: e, img: e.querySelector('img'), n: e.querySelector('.mz-n') }; }
@@ -16,17 +16,19 @@
     io = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }, out = function (x) { return 1 - Math.pow(1 - x, 3); },
     rebond = function (x) { return 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2); };
 
-  var W, H, T, tel, s, cx, cy, X, Y, haut = 0, long = 1;
+  var W, H, T, tel, s, X, Y, haut = 0, long = 1;
   function mesure() {
     W = scene.clientWidth; H = scene.clientHeight; tel = W <= 800; T = barre ? barre.offsetHeight : 84; mz.style.setProperty('--mh', T + 'px');
     var g, Ha, L;
-    if (tel) { txt.style.top = 'auto'; txt.style.bottom = 'auto'; txt.style.height = 'auto'; var ht = txt.offsetHeight; L = W; g = 0; s = W / 696; Ha = Math.min(H - T - ht - 44, 770 * s); if (Ha < 600 * s) s = Math.max(Ha / 600, W / 790); txt.style.top = T + Ha + 'px'; txt.style.height = H - T - Ha + 'px'; }
-    else { txt.style.top = txt.style.bottom = txt.style.height = ''; L = Math.round(W * .611); g = W - L; Ha = H - T; s = Math.max(Math.min(L / 740, Ha / 600), Ha / 770); }
-    cx = tel ? Math.max(W / 2, W - 388 * s) : W - 388 * s; cy = T + Ha / 2;
-    X = [g, Math.round(cx - 106 * s), Math.round(cx + 106 * s), W]; Y = [T, Math.round(cy), T + Ha];
+    if (tel) { txt.style.top = 'auto'; txt.style.bottom = 'auto'; txt.style.height = 'auto'; var ht = txt.offsetHeight; L = W; g = 0; Ha = Math.min(H - T - ht - 44, W * 1.2); txt.style.top = T + Ha + 'px'; txt.style.height = H - T - Ha + 'px'; }
+    else { txt.style.top = txt.style.bottom = txt.style.height = ''; L = Math.round(W * .611); g = W - L; Ha = H - T; }
+    X = [g, Math.round(g + L / 3), Math.round(g + L * 2 / 3), W]; Y = [T, Math.round(T + Ha / 2), T + Ha];
+    // la part occupe un peu plus de la moitié du carré, et le bras rejoint toujours le bord
+    var cw = L / 3, chh = Ha / 2; s = Math.max(Math.min(cw * .78 / 306, chh * .55 / 340), chh / 800);
+    var milieu = function (C) { return [(X[C[0]] + X[C[0] + 1]) / 2, (Y[C[1]] + Y[C[1] + 1]) / 2 - T]; };
     pz.style.height = Ha + 'px';
-    for (var k in PARTS) { var p = PARTS[k], i = p.el.style; i.left = cx + (p[0] - CX) * s + 'px'; i.top = cy - T + (p[1] - CY) * s + 'px'; i.width = p[2] * s + 'px'; i.height = p[3] * s + 'px'; }
-    vide.style.left = cx - CX * s + 'px'; vide.style.top = cy - T - CY * s + 'px'; vide.style.width = 1400 * s + 'px'; vide.style.height = 788 * s + 'px';
+    for (var k in PARTS) { var p = PARTS[k], i = p.el.style, o = milieu(CARRES[k]); i.left = o[0] - 165 * s + 'px'; i.top = o[1] - p[0] * s + 'px'; i.width = 330 * s + 'px'; i.height = 590 * s + 'px'; }
+    var v = milieu(CARRES.v); vide.style.left = v[0] - 165 * s + 'px'; vide.style.top = v[1] - 180 * s + 'px'; vide.style.width = 330 * s + 'px'; vide.style.height = 360 * s + 'px';
     tendue.style.height = (tel ? Math.min(W * .808, (H - T) * .56) : Math.min(H - T, W * .531)) + 'px';
     if (tel) finT.style.bottom = tendue.offsetHeight * .9 + 'px'; else finT.style.bottom = '';
     haut = mz.getBoundingClientRect().top + scrollY; long = Math.max(1, mz.offsetHeight - H);
@@ -51,8 +53,8 @@
       if (k !== 'v') el[k].n.style.transform = 'translateY(' + (101 - 101 * out(c(4.5, 5, t))) + '%)';
     }
     for (k in PARTS) {
-      var P = PARTS[k], d = P[6], z = 1 - (k === 'r' ? out : rebond)(c(.1 + d, .95 + d, arrive)) + Math.pow(c(3.3 + d * .5, 4.3 + d * .5, t), 2.2);
-      P.el.style.transform = 'translate3d(' + P[4] * z * W + 'px,' + P[5] * z * H + 'px,0)';
+      var P = PARTS[k], d = P[2], z = 1 - rebond(c(.1 + d, .95 + d, arrive)) + Math.pow(c(3.3 + d * .5, 4.3 + d * .5, t), 2.2);
+      P.el.style.transform = 'translate3d(0,' + P[1] * z * (Y[2] - Y[0]) * .95 + 'px,0)';
     }
     vide.style.opacity = c(1.3, 1.65, arrive) * (1 - c(3.3, 3.5, t));
     vm.style.opacity = 1 - c(3.3, 3.6, t);
