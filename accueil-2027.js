@@ -32,11 +32,12 @@
       L.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); });
       if (barre.scrollWidth > barre.clientWidth + 2) { var b = L[cur]; barre.scrollTo({ left: b.offsetLeft - barre.offsetLeft + b.offsetWidth / 2 - barre.clientWidth / 2, behavior: calme ? 'auto' : 'smooth' }); }
     }
+    // la photo reste affichée le temps que l'image arrive, certaines vidéos commencent par du noir
     function lecture() {
       clearTimeout(minuteur);
       K.forEach(function (k, i) {
         var f = k.querySelector('video'); if (i !== cur || !vu) { if (!f.paused) f.pause(); if (i !== cur) k.classList.remove('joue'); return; }
-        if (calme) return; if (!f.src) { f.src = f.dataset.src; f.muted = true; f.addEventListener('playing', function () { if (K[cur] === k) k.classList.add('joue'); }); }
+        if (calme) return; if (!f.src) { f.src = f.dataset.src; f.muted = true; f.addEventListener('timeupdate', function () { if (K[cur] === k && f.currentTime > .7) k.classList.add('joue'); }); }
         var j = f.play(); if (j && j.catch) j.catch(function () {});
       });
       if (vu && libre && !calme) minuteur = setTimeout(function () { va(cur + 1); }, 7000); // la ronde s'arrête dès qu'on choisit soi-même
@@ -54,6 +55,8 @@
     v.addEventListener('touchcancel', function () { x0 = null; });
     v.addEventListener('dragstart', function (e) { e.preventDefault(); });
     new IntersectionObserver(function (E) { vu = E[E.length - 1].isIntersecting; lecture(); }, { threshold: .35 }).observe(v);
+    // toutes les photos se chargent à l'approche du bloc, sinon celles qui attendent hors de l'écran arrivent vides
+    var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); K.forEach(function (k) { k.querySelector('img').loading = 'eager'; }); }, { rootMargin: '120% 0px' }); pres.observe(s);
     document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(minuteur); K[cur].querySelector('video').pause(); } else lecture(); });
     addEventListener('resize', pose); addEventListener('load', pose); pose(); requestAnimationFrame(function () { K.forEach(function (k) { k.classList.remove('saute'); }); });
   })();
