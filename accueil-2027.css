@@ -67,7 +67,7 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#fff;--
 .ac h2{font-size:clamp(22px,7.05vw,56px)}
 .ac-h p{font-size:clamp(14px,3.8vw,20px)}.ac-h p b{display:block}
 .ac-d{margin-top:16px}.ac-b{order:-1;margin:0 auto 0 0;padding:13px 20px;font-size:15px}.ac-f{width:46px;height:46px}
-.ac-al img:nth-child(1){left:52%;top:128px;width:36px}.ac-al img:nth-child(n+2){display:none}
+.ac-al img:nth-child(1){left:36%;top:auto;bottom:26px;width:44px}.ac-al img:nth-child(n+2){display:none}
 .ac-r a{width:min(54vw,330px)}
 .ac-v{--h:clamp(380px,min(124vw,100vh - 330px),760px)}
 .ac-k>.ac-m{display:none}
