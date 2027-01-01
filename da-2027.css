@@ -1,0 +1,123 @@
+/* DA 2027 : l'accueil food dans la continuité de hiving.me.
+   Chargé en dernier par index.html. Les formes valent pour les deux modes, les couleurs seulement pour le mode jour. */
+html:not(.nuit){--paper:#fff;--paper2:#F1F5F2;--vg:#DCE7E0}
+html:not(.nuit) .stage,html:not(.nuit) .pages{background:#fff}
+
+/* titres : bas de casse, droits, serrés */
+h1,h2,.pg-h,.dhead h2,.home-txt h1,.foot-hero h2.fin-h{text-transform:none!important;letter-spacing:-.045em!important}
+h1 em,h2 em,.dhead h2 .hl,.home-t span:first-of-type{transform:none!important;border-radius:0!important;font-style:normal}
+.dlab b,.dleg b,.tk b,.ftal figcaption,.crew figcaption{text-transform:none!important}
+.home-txt h1{font-size:clamp(46px,5.6vw,92px)!important;line-height:1!important}
+.home-txt h1 span:first-of-type{padding:0 .1em}
+.dhead[data-h="2"] h2{font-size:clamp(36px,4.6vw,72px)!important}
+.dlab b,.diag[data-m] .dlab.c b{letter-spacing:-.03em}
+
+/* étiquettes : du texte simple, une seule pastille lime pour le numéro */
+.pg-tags{display:flex;align-items:center;gap:12px}
+.pg-tags .tg.out,.fin-tags .tg.out,.home-tags{display:none!important}
+.pg-tags .tg.navy,.pg-lab.tg.out,.mq-hd .tg.out,.fq-hd .tg.out,.mm-hd .tg.out,.fin-tags .tg.lime{background:none!important;border:0!important;padding:0!important;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
+.pg-tags .tg.lime{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;letter-spacing:0;font-size:12px}
+.fin-tags .tg.lime{color:#C6EE8B!important}
+html:not(.nuit) .pg-tags .tg.navy,html:not(.nuit) .pg-lab.tg.out{color:#5A6383}
+
+/* ni ombre ni halo, des bords droits */
+.hb,.home .fd:not(.ftal){display:none!important}
+.home-kit,.hub-c,.hub-p,.hub .dfl .ri,.hub .dfl .cnt,.card,.bill,.tk,.pick-b,.tixa,.bf,.diag[data-m] .dlab.c,.hs,#p-idee .pj,.tag{box-shadow:none!important}
+.diag[data-m="3"]::before{display:none}
+.pick-s,.pick-s figcaption,.hub-c,.hub-p,.bf,#p-idee .pj,.hub-c img{border-radius:0!important}
+.corner:not(.vid){filter:none}
+
+/* haut de page */
+.ftal figcaption{transform:none!important;letter-spacing:0!important;font-size:12px!important;font-weight:600!important}
+.home-hint{font-size:0!important;gap:0}
+
+/* recette */
+html:not(.nuit) .diag[data-m] .dlab.c{background:#F1F5F2}
+html:not(.nuit) .diag[data-m] .dlab.c:hover{background:#C6EE8B}
+html:not(.nuit) .diag[data-m] .dlab.c:hover .no{background:#fff}
+
+/* étapes : les fonds alternent comme sur hiving.me */
+html:not(.nuit) .pg,html:not(.nuit) .pg.pin .pg-in{background-color:#fff}
+html:not(.nuit) #p-talents,html:not(.nuit) #p-resultats{background:#DCE7E0}
+html:not(.nuit) #p-studio,html:not(.nuit) #p-diffusion{background:#F1F5F2}
+html:not(.nuit) .mq-sec{background:#fff}
+html:not(.nuit) .fq{background:#F1F5F2}
+html:not(.nuit) .top.solid,html:not(.nuit) body.at-foot .top{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pg-s{letter-spacing:-.03em}
+html:not(.nuit) .pg-p,html:not(.nuit) .fq-hd p{color:#5A6383}
+
+/* les bons de commande : droits, alignés */
+.tk,.tk.rv.in{--r:0deg!important;transform:none}
+.tixm a.tk:hover,.tk.rv.in:hover{transform:translateY(-6px)}
+.tixm .see{letter-spacing:.04em;text-indent:0}
+
+/* campagnes : photos droites, le nom sur une bande blanche dessous */
+#p-idee .pj,#p-idee .pj:nth-child(n){--r:0deg;margin-top:0;transform:none}
+#p-idee .pj:hover{transform:translateY(-6px)}
+#p-idee .pj::after{background:rgba(0,40,46,.16)}
+#p-idee .pj .tx{left:0;right:0;bottom:0;padding:14px 16px 16px;gap:3px;background:#fff;color:#00363E}
+#p-idee .pj .ty{color:#5A6383;letter-spacing:0;font-size:12px;font-weight:600;text-transform:none}
+#p-idee .pj .br{font-size:clamp(18px,1.6vw,24px);line-height:1.05}
+#p-idee .pj .ta{font-style:normal;font-weight:500;color:#5A6383;opacity:1}
+
+/* cuisines */
+.pick-s figcaption{left:0;bottom:0}
+.pick-s figcaption i{font-style:normal;font-weight:500}
+
+/* étiquettes d'arrivage : la forme reste, aux couleurs Hiving, sur toute la largeur */
+.tags-w,.tag{animation:none!important}
+.tag{transform:none!important;background:#DCE7E0!important;color:#00363E!important;border-radius:0!important}
+.tag:nth-child(2){background:#C6EE8B!important}
+.tag em{transform:none!important}
+html:not(.nuit) .tag-h{background:#fff;box-shadow:none}
+.tag i{opacity:1;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+
+/* réseaux */
+.hub .dfl .ri,.hub .dfl .cnt{--r:0deg}
+
+/* ticket de caisse : droit et net */
+.bill{transform:none!important}
+
+/* marques, questions, brief */
+.mq-n span{letter-spacing:0;font-size:14px;font-weight:600;text-transform:none}
+.mq-hd h2,.fq-hd h2{font-size:clamp(36px,4.4vw,68px)!important;line-height:1.04!important}
+.mq-n b{font-size:clamp(48px,6vw,92px)}
+.foot-hero h2.fin-h{font-size:clamp(42px,5.2vw,80px)!important;line-height:1!important}
+.bf input[type=text],.bf input[type=email],.bf select,.bf textarea,.bf-cmd{border-radius:0!important}
+.bf-k,.bf-l{letter-spacing:0!important;font-size:12px!important;font-weight:600!important;text-transform:none!important}
+.bf-ok .st{transform:none;border-radius:0}
+
+/* titre du haut : ne touche ni les planches ni les bords */
+.home-txt h1{font-size:clamp(44px,4.7vw,84px)!important}
+@media (max-width:720px){.home-txt h1{font-size:11.4vw!important}}
+
+/* plus de textes tout en majuscules : première lettre seulement */
+.pill,.pg-tags .tg.navy,.pg-lab.tg.out,.mq-hd .tg.out,.mm-hd .tg.out,.fin-tags .tg.lime,.tag i,.tag em,.mq-n span,.bf-k,.bf-l,.top nav a,.diag .dhint,.tixm .see,.rsx a,.rsx .rsx-k,#p-idee .pj .ty,.hv-sw button{text-transform:lowercase!important}
+.pill::first-letter,.pg-tags .tg.navy::first-letter,.pg-lab.tg.out::first-letter,.mq-hd .tg.out::first-letter,.mm-hd .tg.out::first-letter,.fin-tags .tg.lime::first-letter,.tag i::first-letter,.tag em::first-letter,.mq-n span::first-letter,.bf-k::first-letter,.bf-l::first-letter,.top nav a::first-letter,.diag .dhint::first-letter,.tixm .see::first-letter,.rsx a::first-letter,.rsx .rsx-k::first-letter,#p-idee .pj .ty::first-letter,.hv-sw button::first-letter{text-transform:uppercase}
+.fq-hd .tg.out{display:none!important}
+.fq-hd h2{margin-top:0!important}
+.pill{letter-spacing:-.01em!important;font-size:14px!important;font-weight:700!important;padding:10px 20px!important}
+.home-cta .pill{font-size:15px!important;padding:13px 24px!important}
+.top nav a,.rsx a,.foot-mid nav a{letter-spacing:-.01em!important;font-size:14px!important;font-weight:600!important}
+.foot-mid nav a{text-transform:none!important}
+.hv-sw button,.tixm .see,.tag em,.rsx .rsx-k{letter-spacing:0!important;font-size:12px!important;font-weight:700!important}
+.diag .dhint{letter-spacing:0!important;font-size:13px!important;font-weight:500!important}
+.tixm .see{padding:5px 10px}
+@media (max-width:720px){.hv-sw button{font-size:11px!important}.top .pill{font-size:12.5px!important;padding:8px 13px!important}.home-cta .pill{font-size:14px!important;padding:12px 18px!important}.bf-act .pill{padding:10px 15px!important}}
+
+/* arrivages : trois colonnes égales sur toute la largeur */
+@media (min-width:721px){.tags:has(>.tag){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:24px!important;max-width:none!important}.tags>.tag{width:auto!important;margin:0!important}}
+
+/* une seule marge de page pour tous les blocs */
+@media (min-width:821px){.mq-hd,.fq-in,.foot-in{max-width:1440px!important}.mq-hd{padding-left:0;padding-right:0;margin-left:max(3vw,calc((100vw - 1440px)/2));margin-right:max(3vw,calc((100vw - 1440px)/2))}.fq{padding-left:3vw;padding-right:3vw}.foot{padding-left:3vw;padding-right:3vw}}
+@media (min-width:821px){
+html{--m:max(32px,calc((100vw - 1344px)/2))}
+#pages .pg,.fq,.foot{padding-left:var(--m)!important;padding-right:var(--m)!important}
+#pages .pg .pg-in,.fq-in,.foot-in{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+.mq-hd{max-width:none!important;margin-left:var(--m);margin-right:var(--m)}
+}
+@media (max-width:820px){.mq-hd,.fq,.foot{padding-left:20px!important;padding-right:20px!important}}
+@media (max-width:720px){.home-txt h1{font-size:10.6vw!important}}
+/* vignettes des talents du haut : sans ombre */
+.ftal img{box-shadow:none}
+.kp .kp-b,.kp-b.pill{display:inline-block!important}
