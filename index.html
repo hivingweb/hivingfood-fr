@@ -813,18 +813,41 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   <div style="display:flex;gap:8px;"><a class="pill lime" href="#table">CONTACT</a></div>
 </header>
 
-<div class="scroll" id="recette" style="height:268vh">
+<!-- Accueil 2027 (essai) : la pizza en mosaïque. Mise en forme dans mosaique-2027.css, mouvement dans mosaique-2027.js -->
+<section class="mz" id="mosaique" aria-label="Accueil">
+  <div class="mz-s">
+    <div class="mz-t">
+      <h1>Il ne manque<br>plus que<br>votre part.<span style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"> Hiving Food, agence d’influence food</span></h1>
+      <p><b>15 talents food en exclusivité,</b> et nos propres cuisines de tournage.</p>
+      <div class="mz-c"><a class="mz-b" href="#table">Lancer un brief <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a><a class="mz-b n" href="roster/index.html">Voir les talents <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div>
+    </div>
+    <div class="mz-d"></div>
+    <a class="mz-k cl" data-c="h" href="roster/index.html"><img src="assets/mosaique/talents.webp" alt="Qistoh, créateur food, entouré de casseroles" width="1000" height="800" decoding="async"><span class="mz-n">Les talents <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
+    <a class="mz-k" data-c="t" href="campagnes/index.html"><img src="assets/mosaique/campagnes.webp" alt="By Flo pendant la campagne Doritos" width="1000" height="800" decoding="async"><span class="mz-n">Les campagnes <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
+    <a class="mz-k" data-c="g" href="studios.html"><img src="assets/mosaique/cuisines.webp" alt="La Cuisine Famille, un de nos plateaux à Clichy" width="1000" height="800" decoding="async"><span class="mz-n">Les cuisines <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
+    <a class="mz-k cl" data-c="b" href="#p-brief"><img src="assets/mosaique/recette.webp" alt="Un sandwich garni de légumes" width="1000" height="800" decoding="async"><span class="mz-n">La recette <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
+    <a class="mz-k fo" data-c="r" href="#p-resultats"><span class="mz-g">14 M<small>d’abonnés cumulés</small></span><span class="mz-n nu">L’addition <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
+    <a class="mz-k li" data-c="v" href="#table" aria-label="Votre marque, lancer un brief"><span class="mz-vm">Votre marque <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span><svg class="mz-vp" viewBox="1045 165 255 225" aria-hidden="true"><path d="M1068 362Q1060 374 1074 374L1258 360Q1286 356 1282 326Q1268 232 1176 190Q1146 178 1134 206Z" fill="none" stroke="#00363E" stroke-width="4" stroke-dasharray="12 9" stroke-linecap="round"/></svg><span class="mz-n nu">Votre marque <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></span></a>
+    <div class="mz-p" aria-hidden="true">
+      <svg class="mz-v" viewBox="0 0 1400 788"><path d="M1068 362Q1060 374 1074 374L1258 360Q1286 356 1282 326Q1268 232 1176 190Q1146 178 1134 206Z" fill="#C6EE8B" stroke="#00363E" stroke-width="4.5" stroke-dasharray="13 9" stroke-linecap="round" stroke-linejoin="round"/><text x="1186" y="292" text-anchor="middle">Votre</text><text x="1190" y="324" text-anchor="middle">part</text></svg>
+      <img data-p="h" src="assets/mosaique/part-h.webp" alt="" decoding="async" fetchpriority="high"><img data-p="t" src="assets/mosaique/part-t.webp" alt="" decoding="async" fetchpriority="high"><img data-p="g" src="assets/mosaique/part-g.webp" alt="" decoding="async" fetchpriority="high"><img data-p="b" src="assets/mosaique/part-b.webp" alt="" decoding="async" fetchpriority="high"><img data-p="r" src="assets/mosaique/part-r.webp" alt="" decoding="async" fetchpriority="high">
+    </div>
+    <div class="mz-f"><img src="assets/mosaique/part-tendue.webp" alt="Une main vous tend une part de pizza" decoding="async"><div><h2>Celle-ci est<br>pour vous.</h2><p>Laissez-nous un brief,<br>on vous prépare la boîte.</p><a class="mz-b" href="#table">Lancer un brief <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div></div>
+  </div>
+</section>
+
+<div class="scroll" id="recette" hidden style="height:268vh">
   <div class="stage" id="stage">
-    <img class="pic ecl" id="eclImg" src="burger-eclate.webp" alt="Le burger Hiving éclaté, ingrédient par ingrédient">
+    <img class="pic ecl" id="eclImg" data-src="burger-eclate.webp" alt="Le burger Hiving éclaté, ingrédient par ingrédient">
     <div class="diag" id="diag" data-m="3" data-h="2"><svg id="dsvg" aria-hidden="true"></svg><div class="dhead" id="dhead" data-h="2"><div class="dh-tags"><span class="tg lime">FOOD</span><span class="tg navy">NOS CAMPAGNES</span><span class="tg out">7 ÉTAPES</span></div><span class="tg out dh-old">LA RECETTE</span><span class="dh-no">RECETTE N°01</span><h2>Notre <span class="hl">recette</span></h2><div class="dh-txt"><p class="dh-s">Chaque campagne se monte comme un burger, couche par couche.</p><p class="dh-p">Du brief jusqu’aux résultats, voici les 7 étapes qu’on suit pour réaliser la vôtre.</p></div><div class="dh-meta"><span>7 ingrédients</span><span>Pour 1 marque</span><span>Servi par 1 talent</span></div><small>Cliquez sur une étape ou continuez à défiler</small></div><div class="dhint">Cliquez sur une étape ou continuez à défiler</div><div class="dleg" id="dleg"></div></div>
     <div class="home" id="home">
       <canvas id="vh" width="1920" height="1080" aria-hidden="true"></canvas>
       <div class="plk" id="plk" aria-hidden="true"><i class="pa"></i><i class="pb"></i></div>
-      <div class="hdeco" id="hdeco" aria-hidden="true"><div class="hb hb-a"></div><div class="hb hb-b"></div><img class="fd" src="deco/sesame-1.png" alt="" data-x="0.24" data-y="0.15" data-r="-10" style="width:55px;opacity:0.75"><img class="fd" src="deco/sesame-5.png" alt="" data-x="0.5" data-y="0.13" data-r="8" style="width:62px;opacity:0.6"><img class="fd" src="deco/sesame-7.png" alt="" data-x="0.62" data-y="0.87" data-r="-6" style="width:64px;opacity:0.6"><img class="fd" src="deco/sesame-4.png" alt="" data-x="0.84" data-y="0.93" data-r="12" style="width:58px;opacity:0.75"><img class="fd" src="deco/picto-toque.png" alt="" data-x="0.25" data-y="0.43" data-r="-8" style="width:34px;opacity:0.55"><img class="fd" src="deco/picto-basilic.png" alt="" data-x="0.69" data-y="0.71" data-r="10" style="width:36px;opacity:0.55"><figure class="fd ftal" data-x="0.13" data-y="0.31" data-r="0" style="width:92px;opacity:1"><img decoding="async" src="m/s/qistoh.webp" alt="Qistoh"><figcaption>Qistoh</figcaption></figure><figure class="fd ftal" data-x="0.37" data-y="0.15" data-r="0" style="width:84px;opacity:1"><img decoding="async" src="m/s/swiss.webp" alt="Swiss Fit Cook"><figcaption>Swiss Fit Cook</figcaption></figure><figure class="fd ftal" data-x="0.79" data-y="0.8" data-r="0" style="width:92px;opacity:1"><img decoding="async" src="m/s/drice.webp" alt="Dricecook"><figcaption>Dricecook</figcaption></figure><figure class="fd ftal" data-x="0.93" data-y="0.71" data-r="0" style="width:84px;opacity:1"><img decoding="async" src="m/s/flo.webp" alt="By Flo"><figcaption>By Flo</figcaption></figure></div>
+      <div class="hdeco" id="hdeco" aria-hidden="true"><div class="hb hb-a"></div><div class="hb hb-b"></div><img class="fd" data-src="deco/sesame-1.png" alt="" data-x="0.24" data-y="0.15" data-r="-10" style="width:55px;opacity:0.75"><img class="fd" data-src="deco/sesame-5.png" alt="" data-x="0.5" data-y="0.13" data-r="8" style="width:62px;opacity:0.6"><img class="fd" data-src="deco/sesame-7.png" alt="" data-x="0.62" data-y="0.87" data-r="-6" style="width:64px;opacity:0.6"><img class="fd" data-src="deco/sesame-4.png" alt="" data-x="0.84" data-y="0.93" data-r="12" style="width:58px;opacity:0.75"><img class="fd" data-src="deco/picto-toque.png" alt="" data-x="0.25" data-y="0.43" data-r="-8" style="width:34px;opacity:0.55"><img class="fd" data-src="deco/picto-basilic.png" alt="" data-x="0.69" data-y="0.71" data-r="10" style="width:36px;opacity:0.55"><figure class="fd ftal" data-x="0.13" data-y="0.31" data-r="0" style="width:92px;opacity:1"><img decoding="async" data-src="m/s/qistoh.webp" alt="Qistoh"><figcaption>Qistoh</figcaption></figure><figure class="fd ftal" data-x="0.37" data-y="0.15" data-r="0" style="width:84px;opacity:1"><img decoding="async" data-src="m/s/swiss.webp" alt="Swiss Fit Cook"><figcaption>Swiss Fit Cook</figcaption></figure><figure class="fd ftal" data-x="0.79" data-y="0.8" data-r="0" style="width:92px;opacity:1"><img decoding="async" data-src="m/s/drice.webp" alt="Dricecook"><figcaption>Dricecook</figcaption></figure><figure class="fd ftal" data-x="0.93" data-y="0.71" data-r="0" style="width:84px;opacity:1"><img decoding="async" data-src="m/s/flo.webp" alt="By Flo"><figcaption>By Flo</figcaption></figure></div>
       <div class="flo" id="flo"></div>
       <div class="home-txt" id="homeTxt">
         
-        <h1 class="home-t">Les créateurs<br>qui <span>donnent faim.</span><span style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"> Hiving Food, agence d’influence food</span></h1>
+        <p class="home-t">Les créateurs<br>qui <span>donnent faim.</span></p>
         <p class="home-s">L’agence qui met les créateurs food au menu des marques.</p>
         <p class="home-p">15 talents food en exclusivité, plus de 14 M d’abonnés cumulés et nos propres cuisines de tournage.</p>
         <div class="home-cta"><a class="pill lime" href="#table">LANCER UN BRIEF</a><a class="pill" href="#p-talents">VOIR LES TALENTS</a></div>
@@ -835,7 +858,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
     </div>
     <div class="layer" id="inox" style="display:none">
       <video class="full" id="v1" muted playsinline preload="auto" aria-label="La caméra plonge vers le burger et la cuisine inox disparaît dans le blanc"></video>
-      <img class="pic" id="inoxImg" src="burger-inox-depart.webp" alt="Un burger qui explose au-dessus de l'îlot en inox de la cuisine Hiving">
+      <img class="pic" id="inoxImg" data-src="burger-inox-depart.webp" alt="Un burger qui explose au-dessus de l'îlot en inox de la cuisine Hiving">
       <div class="veil low" id="vlow"></div>
       <div class="hero" id="hero">
         <div class="tags"><span class="tg lime">FOOD</span><span class="tg out wh">LA RECETTE HIVING</span></div>
@@ -849,12 +872,12 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 
 <main class="pages" id="pages"></main>
 
-<div class="scroll" id="servi" style="height:280vh">
+<div class="scroll" id="servi" hidden style="height:280vh">
   <div class="stage" id="stage2">
-    <img class="pic ecl" id="eclImg2" src="burger-eclate.webp" alt="" aria-hidden="true">
+    <img class="pic ecl" id="eclImg2" data-src="burger-eclate.webp" alt="" aria-hidden="true">
     <div class="layer" id="plate" style="opacity:0">
       <video class="full" id="v2" muted playsinline preload="auto" aria-label="La cloche se soulève et laisse l'assiette vide, prête pour votre produit"></video>
-      <img class="pic" id="plateImg" src="burger-assiette.webp" alt="Le burger Hiving servi sur une assiette dans la cuisine studio">
+      <img class="pic" id="plateImg" data-src="burger-assiette.webp" alt="Le burger Hiving servi sur une assiette dans la cuisine studio">
       <div class="veil dark" id="vdark"></div>
       <div class="spot" id="spot"><i></i><b class="spk"></b><b class="spk"></b><b class="spk"></b><b class="spk"></b><b class="spk"></b><b class="spk"></b><b class="spk"></b><b class="spk"></b><b class="spk"></b><b class="spk"></b><span>VOTRE PRODUIT ICI</span></div>
       <div class="final cl" id="table">
@@ -1130,7 +1153,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
         .then((good) => { if (good) { m.ok = true; if (i === 0) cv._ok = true; if (Math.abs(i - want) < Math.abs(shown - want) || shown < 0) paint(); } done(); });
       m.src = dir + String(i).padStart(3, '0') + '.webp'; });
     let qi = 0, cap = Math.min(10, order.length), full = false;
-    const pump = () => { if (qi < cap) load(order[qi++]).then(pump); };
+    const pump = () => { if (!scroller.hidden && qi < cap) load(order[qi++]).then(pump); };
     const all = () => { if (full) return; full = true; cap = order.length; for (let k = 0; k < 4; k++) pump(); };
     for (let k = 0; k < 3; k++) pump();
     if (document.readyState === 'complete') all(); else addEventListener('load', all, { once: true });
@@ -1433,7 +1456,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
   [inoxImg, plateImg, ecl, ecl2].forEach((im) => im.addEventListener('load', draw));
   // La vidéo de la cloche est chargée en entier en mémoire pour avancer image par image avec le scroll
   // (la transition de l'accueil, elle, est maintenant une suite d'images : voir SEQ)
-  [[v2, 'transition-cloche', 'v2']].forEach(([v, name, key]) => {
+  (scroller2.hidden ? [] : [[v2, 'transition-cloche', 'v2']]).forEach(([v, name, key]) => {
     v.addEventListener('loadedmetadata', () => { last[key] = -1; draw(); });
     const file = name + (v.canPlayType('video/mp4') ? '.mp4' : '.webm');
     fetch(file).then((res) => res.blob()).then((bl) => { v.src = URL.createObjectURL(bl); }).catch(() => { v.src = file; });
@@ -2148,5 +2171,7 @@ function plus(){maj();requestAnimationFrame(function(){requestAnimationFrame(maj
 addEventListener('scroll',plus,{passive:true});addEventListener('resize',plus);addEventListener('load',plus);plus();})();
 </script>
 <link rel="stylesheet" href="/da-2027.css?v=1">
+<link rel="stylesheet" href="/mosaique-2027.css?v=1">
+<script src="/mosaique-2027.js?v=1"></script>
 <script src="/nuit.js?v=3"></script>
 </body></html>

@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : nouveau haut d’accueil, la pizza en mosaïque (mosaique-2027.css, mosaique-2027.js, assets/mosaique/). Cinq parts posées, celle de la marque manque, les carrés deviennent le menu, puis la part est tendue. L’ancienne scène du burger est masquée et ne charge plus rien, aucun fichier supprimé.
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : accueil dans la continuité du nouveau hiving.me (branche modif/food-2027). Le burger, les bons du roster, les étiquettes et le ticket de caisse restent, la mise en forme change (feuille da-2027.css, chargée en dernier).
 - 2027-01-01 · Victor (avec Claude) · Roster, le bouton « Envoyer le brief » affichait « Envoyé en cuisine » sans rien envoyer depuis le 7 décembre. Il ouvre maintenant le formulaire de brief de l'accueil avec les talents choisis, et leurs noms partent dans l'e-mail. Mis en ligne directement à la demande de Victor.
 - 2026-12-08 · Maxime (avec Claude) · Référencement de l'accueil après le nouveau site : données structurées remises (Organization, LocalBusiness des studios, FAQPage reprenant les 8 questions visibles de « Vos questions ») et mots « Hiving Food, agence d'influence food » ajoutés dans le titre principal (H1) en texte invisible pour les lecteurs d'écran. Aucun changement visible.

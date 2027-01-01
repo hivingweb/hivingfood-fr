@@ -1,0 +1,75 @@
+/* Accueil 2027 : la pizza en mosaïque (essai).
+   Une scène fixée à l'écran : 1. cinq parts posées, il manque celle de la marque  2. les carrés deviennent le menu  3. la part tendue.
+   Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène avec le défilement. */
+.mz{position:relative;height:430vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
+html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
+.mz *{box-sizing:border-box}
+.mz-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink);background:var(--bg)}
+.mz h1,.mz h2{margin:0;font-weight:800;letter-spacing:-.055em!important;line-height:1.02;text-transform:none}
+.mz svg.ch{width:.62em;height:.62em;flex:none;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.mz a{color:inherit;text-decoration:none}
+.mz a:focus-visible{outline:3px solid #C6EE8B;outline-offset:-3px}
+
+.mz-t{position:absolute;left:40px;top:var(--mh);bottom:0;width:36.5%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.mz-t h1{font-size:clamp(44px,min(5.55vw,11.5vh),116px)}
+.mz-t p{margin:28px 0 0;max-width:24em;font-size:clamp(15px,1.12vw,19px);line-height:1.5;color:var(--gris)}
+.mz-t p b{color:var(--ink);font-weight:700}
+.mz-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
+.mz-b{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;background:#00363E;color:#fff!important;font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.3;transition:background .2s}
+.mz-b svg.ch{color:#C6EE8B}
+.mz-b:hover{background:#0a4b55}
+.mz-b.n{background:none;color:var(--ink)!important;padding-left:14px}
+.mz-b.n svg.ch{color:inherit;transition:transform .2s}
+.mz-b.n:hover svg.ch{transform:translateX(3px)}
+html.nuit .mz-t .mz-b:not(.n){background:#C6EE8B;color:#00363E!important}
+html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
+
+.mz-d{position:absolute;z-index:1;top:var(--mh);right:0;background:#00363E}
+.mz-k{position:absolute;z-index:2;overflow:hidden;pointer-events:none;background:#00363E}
+.mz-k.cl{background:#DCE7E0}
+.mz-k.li{background:#C6EE8B;color:#00363E;z-index:3;pointer-events:auto}
+.mz.menu .mz-k{pointer-events:auto}
+.mz-k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+.mz-k[data-c=g] img{object-position:50% 100%}
+.mz-n{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 24px;background:#fff;color:#00363E;font-weight:800;font-size:clamp(22px,2.25vw,40px);letter-spacing:-.045em;line-height:1.2;transform:translateY(101%)}
+.mz-n.nu{background:none}
+.mz-k.fo .mz-n{color:#fff}
+.mz-n svg.ch{transition:transform .25s}
+@media(hover:hover){.mz.menu .mz-k:hover img{scale:1.04}.mz-k:hover .mz-n svg.ch,.mz-k:hover .mz-vm svg.ch{transform:translateX(5px)}}
+.mz-vm{position:absolute;right:28px;top:24px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(20px,2.1vw,38px);letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.mz-vm svg.ch{transition:transform .25s}
+.mz-vp{position:absolute;right:40px;top:36px;height:52%;width:auto!important;opacity:0}
+.mz-g{position:absolute;left:24px;top:26px;opacity:0;color:#C6EE8B;font-weight:800;font-size:clamp(70px,8.8vw,160px);letter-spacing:-.055em;line-height:1}
+.mz-g small{display:block;margin-top:12px;color:#fff;font-size:clamp(14px,1.4vw,22px);font-weight:600;letter-spacing:-.02em}
+
+.mz-p{position:absolute;left:0;right:0;top:var(--mh);z-index:5;overflow:hidden;pointer-events:none}
+.mz-p>*{position:absolute;max-width:none;will-change:transform}
+.mz-v text{font:800 31px Poppins,sans-serif;letter-spacing:-1.3px;fill:#00363E}
+
+.mz-f{position:absolute;inset:var(--mh) 0 0;z-index:6;overflow:hidden;visibility:hidden;color:#00363E;pointer-events:none}
+.mz-f>img{position:absolute;right:0;bottom:0;width:auto;max-width:none;will-change:transform}
+.mz-f>div{position:absolute;left:40px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.mz-f h2{font-size:clamp(44px,min(5.8vw,12vh),120px)}
+.mz-f p{margin:26px 0 30px;font-weight:600;font-size:clamp(16px,1.32vw,22px);line-height:1.45;letter-spacing:-.02em}
+.mz-f .mz-b{pointer-events:auto}
+
+/* la barre du haut reste posée sur du plein, comme sur hiving.me */
+html:not(.nuit) body .top{background:#fff!important}
+
+@media(max-width:800px){
+.mz{height:400vh;height:400svh;--mh:64px}
+.mz-t{left:20px;right:20px;width:auto}
+.mz-t h1{font-size:clamp(38px,min(12.8vw,6.4vh),84px)}
+.mz-t p{margin-top:14px;font-size:15px}
+.mz-c{margin-top:18px;gap:0}
+.mz-b{padding:13px 18px;font-size:14px}
+.mz-vm{right:12px;top:12px;font-size:clamp(14px,3.9vw,26px)}
+.mz-vm svg.ch{display:none}
+.mz-n{font-size:clamp(17px,4.8vw,32px);padding:9px 14px;gap:9px}
+.mz-g{left:14px;top:16px;font-size:clamp(48px,13.8vw,100px)}
+.mz-g small{margin-top:6px;font-size:13px}
+.mz-vp{right:16px;top:20px;height:44%}
+.mz-f>div{left:20px;right:20px}
+.mz-f h2{font-size:clamp(40px,min(12.8vw,6.6vh),88px)}
+.mz-f p{margin:14px 0 18px;font-size:16px}
+}
