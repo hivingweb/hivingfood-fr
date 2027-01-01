@@ -24,10 +24,9 @@
   // la taille est comptée en centièmes de la largeur (ordinateur) ou de la largeur d'une case double (téléphone)
   var cases = [].slice.call(mz.querySelectorAll('.mz-k')), bas = q('.mz-bas'), vol = q('.mz-vol'), plats = [], k;
   var VOL = [
-    ['croissant', 'x', .875, .56, 7.6, -14, 1], ['cerises', 'x', .735, .71, 4.6, -12, .85], ['macaron', 'x', .945, .2, 4, 14, .6],
-    ['cookie', 'x', .6, .85, 3, 10, .45], ['donut', 'x', .83, .9, 2.6, -16, .32]];
+    ['cerises', 'x', .855, .57, 6, -12, 1], ['macaron', 'x', .94, .2, 4.2, 14, .7], ['cookie', 'x', .735, .84, 3.8, 10, .6], ['donut', 'x', .605, .69, 2.6, -16, .35]];
   var VOLTEL = [
-    ['croissant', 'x', .885, .3, 12.5, -14, 1], ['cerises', 'x', .735, .2, 7, -12, .6], ['macaron', 'x', .955, .1, 4.6, 14, .35]];
+    ['cerises', 'x', .875, .33, 10.5, -12, 1], ['macaron', 'x', .955, .1, 5.4, 14, .5], ['cookie', 'x', .735, .17, 5.6, 10, .55]];
   for (k in PARTS) PARTS[k].el = q('[data-p="' + k + '"]');
 
   var c = function (a, b, t) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }, m = function (a, b, x) { return a + (b - a) * x; },
