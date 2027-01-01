@@ -1,6 +1,6 @@
 /* Accueil 2027, la suite (essai). Voir accueil-2027.css.
    Les talents se font glisser (doigt, souris ou flèches). Les campagnes tournent en rond autour de la vidéo du milieu,
-   seule à être chargée et lue, et seulement quand on la voit. Les logos servent de menu. */
+   seule à être chargée et lue, et seulement quand on la voit. */
 (function () {
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,7 +21,7 @@
   // les campagnes
   (function () {
     var s = document.querySelector('.ac-ca'); if (!s) return;
-    var v = s.querySelector('.ac-v'), K = [].slice.call(s.querySelectorAll('.ac-k')), L = [].slice.call(s.querySelectorAll('.ac-l button')), barre = s.querySelector('.ac-l'), n = K.length, cur = 0, vu = false, libre = true, minuteur = 0, glisse = 0, x0 = null, y0 = 0;
+    var v = s.querySelector('.ac-v'), K = [].slice.call(s.querySelectorAll('.ac-k')), n = K.length, cur = 0, vu = false, libre = true, minuteur = 0, glisse = 0, x0 = null, y0 = 0;
     var place = function (i) { return ((i - cur + n + Math.floor(n / 2)) % n) - Math.floor(n / 2); };
     function pose() {
       var w = K[0].offsetWidth, e = innerWidth <= 800 ? 10 : Math.max(16, innerWidth * .0167), p = .66;
@@ -29,8 +29,6 @@
         var d = place(i), a = Math.abs(d), x = d ? (d < 0 ? -1 : 1) * (w / 2 + e + w * p / 2 + (a - 1) * (w * p + e)) : 0, saute = k.d !== undefined && Math.abs(k.d - d) > n / 2;
         k.classList.toggle('saute', saute || k.d === undefined); k.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0) scale(' + (d ? p : 1) + ')'; k.d = d; k.classList.toggle('on', !d); k.tabIndex = d ? -1 : 0;
       });
-      L.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); });
-      if (barre.scrollWidth > barre.clientWidth + 2) { var b = L[cur]; barre.scrollTo({ left: b.offsetLeft - barre.offsetLeft + b.offsetWidth / 2 - barre.clientWidth / 2, behavior: calme ? 'auto' : 'smooth' }); }
     }
     // la photo reste affichée le temps que l'image arrive, certaines vidéos commencent par du noir
     function lecture() {
@@ -45,7 +43,6 @@
     function va(i) { cur = (i + n) % n; pose(); lecture(); }
     function choisit(i) { libre = false; va(i); }
     K.forEach(function (k, i) { k.addEventListener('click', function (e) { if (glisse > 8) { e.preventDefault(); glisse = 0; return; } if (i !== cur) { e.preventDefault(); choisit(i); } }); });
-    L.forEach(function (b, i) { b.addEventListener('click', function () { choisit(i); }); });
     [].forEach.call(s.querySelectorAll('.ac-f'), function (b) { b.addEventListener('click', function () { choisit(cur + +b.dataset.s); }); });
     var debut = function (x, y) { x0 = x; y0 = y; glisse = 0; }, fin = function (x, y) { if (x0 === null) return; var d = x - x0, h = Math.abs(y - y0); x0 = null; glisse = Math.abs(d); if (glisse > 40 && glisse > h) choisit(cur + (d < 0 ? 1 : -1)); setTimeout(function () { glisse = 0; }, 60); };
     v.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && !e.button) debut(e.clientX, e.clientY); });
