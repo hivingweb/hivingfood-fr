@@ -2,10 +2,12 @@
    Le disque est dessiné dans un repère de 940 de large. Chaque image de part fait 330 x 590, bras compris, et tourne autour du centre. */
 (function () {
   var mz = document.getElementById('mosaique'); if (!mz) return;
-  var q = function (s) { return mz.querySelector(s); }, scene = q('.mz-s'), txt = q('.mz-t'), pz = q('.mz-p'), vide = q('.mz-v'), menu = q('.mz-m'), fin = q('.mz-f'), tendue = q('.mz-f>img'), finT = q('.mz-f>div'), barre = document.getElementById('top');
+  var q = function (s) { return mz.querySelector(s); }, scene = q('.mz-s'), txt = q('.mz-t'), pz = q('.mz-p'), vide = q('.mz-v'), menu = q('.mz-m'), fin = q('.mz-f'), tendue = q('.mz-f>img'), finT = q('.mz-f>div'), barre = document.getElementById('top'), champ = q('.mz-i');
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // chaque part : angle dans la pizza, sens du bras dans l'image (-1 en haut, 1 en bas), retard
   var PARTS = { h: [-60, -1, 0], t: [0, -1, .12], r: [120, 1, .24], b: [180, 1, .36], g: [240, 1, .48] };
+  // ce qui s'échappe de chaque part, et rien du côté de la part de la marque
+  var GARNITURE = { h: ['fraise', 'chocolat'], t: ['tomate', 'basilic'], r: ['fromage', 'champignon'], b: ['piment', 'pepperoni'], g: ['crevette', 'citron'] }, grains = [];
   // place de chaque carré du menu : [colonne, ligne] sur ordinateur, puis sur téléphone
   var CARRES = { h: [0, 0, 0, 0], t: [1, 0, 1, 0], v: [2, 0, 1, 2], g: [0, 1, 0, 1], b: [1, 1, 1, 1], r: [2, 1, 0, 2] };
   var el = {}, k; for (k in CARRES) { var e = q('[data-c="' + k + '"]'); el[k] = { b: e, n: e.querySelector('.mz-n') }; }
@@ -25,7 +27,25 @@
     plein = Math.hypot(Math.max(cx, W - cx), Math.max(cy - T, H - cy)) + 4; // rayon qui couvre tout l'écran
     tendue.style.height = (tel ? Math.min(W * .808, (H - T) * .56) : Math.min(H - T, W * .531)) + 'px';
     finT.style.bottom = tel ? tendue.offsetHeight * .9 + 'px' : '';
-    haut = mz.getBoundingClientRect().top + scrollY; long = Math.max(1, mz.offsetHeight - H);
+    haut = mz.getBoundingClientRect().top + scrollY; long = Math.max(1, mz.offsetHeight - H); seme();
+  }
+
+  // les ingrédients sont posés sur des cercles autour de la pizza, en quinconce, tous les 20 degrés.
+  // Ceux qui toucheraient un texte ou un bord ne sont pas posés. Plus c'est loin, plus c'est petit et transparent.
+  function seme() {
+    var R = D / 2, o = scene.getBoundingClientRect(), zones = [], r = document.createRange(), loin = Math.hypot(Math.max(cx, W - cx), H * .5), liste = [];
+    [].forEach.call(txt.querySelectorAll('h1,p,p b'), function (s) { [].forEach.call(s.childNodes, function (x) { if (x.nodeType !== 3) return; r.selectNodeContents(x); [].forEach.call(r.getClientRects(), function (b) { if (b.width > 4) zones.push(b); }); }); });
+    [].forEach.call(txt.querySelectorAll('.mz-b'), function (b) { zones.push(b.getBoundingClientRect()); });
+    for (var n = 0, ray = R * 1.27; ray < loin; n++, ray += R * (.36 + n * .03)) for (var a = n % 2 ? 10 : 0; a < 360; a += 20) {
+      var k = null; for (var p in PARTS) { var e = Math.abs((a - PARTS[p][0] + 540) % 360 - 180); if (e <= 30) k = p; } if (!k || Math.abs(a - 60) <= 30) continue;
+      var d = (ray - R * 1.27) / (loin - R * 1.27), z = R * m(tel ? .27 : .32, .15, d), x = cx + ray * Math.sin(a * Math.PI / 180), y = cy - ray * Math.cos(a * Math.PI / 180), h = z / 2, j = h + (tel ? 7 : 16);
+      if (x < h + 6 || x > W - h - 6 || y < T + h + 6 || y > H - h - 6) continue;
+      if (zones.some(function (b) { return x > b.left - o.left - j && x < b.right - o.left + j && y > b.top - o.top - j && y < b.bottom - o.top + j; })) continue;
+      liste.push({ a: a, r: ray, z: z, n: n, o: m(1, .1, Math.pow(d, .7)), f: GARNITURE[k][(n + Math.round(a / 20)) % 2] });
+    }
+    while (champ.children.length > liste.length) champ.lastChild.remove();
+    while (champ.children.length < liste.length) champ.appendChild(document.createElement('span')).appendChild(new Image()).alt = '';
+    grains = liste.map(function (g, i) { var s = champ.children[i], im = s.firstChild, u2 = 'assets/mosaique/ing-' + g.f + '.webp'; if (im.getAttribute('src') !== u2) im.src = u2; im.style.animationDelay = -(i * 1.7 % 5) + 's'; s.style.width = s.style.height = g.z + 'px'; g.el = s; return g; });
   }
 
   // le défilement (0 à 1) est traduit en temps de la scène : pause sur l'accueil, pause sur le menu, pause sur la part tendue
@@ -38,9 +58,12 @@
     // les parts entrent et sortent par le bord du disque, chacune dans son axe
     for (k in PARTS) { var P = PARTS[k], d = P[2], z = 1 - rebond(c(.1 + d, .95 + d, arrive)) + Math.pow(c(3.3 + d * .6, 3.85 + d * .6, t), 1.7); P.el.style.transform = 'rotate(' + (P[0] - (P[1] > 0 ? 180 : 0)) + 'deg) translate3d(0,' + P[1] * z * 480 * u + 'px,0)'; }
     vide.style.opacity = c(1.3, 1.65, arrive) * (1 - c(3.75, 4, t));
+    // les ingrédients sortent de derrière la pizza, puis s'éloignent quand on descend
+    var part = Math.pow(c(3.3, 4.3, t), 1.5);
+    grains.forEach(function (G) { var e = out(c(.75 + G.n * .09, 1.75 + G.n * .09, arrive)), r = m(D * .3, G.r, e) + part * D * .7, a = G.a * Math.PI / 180; G.el.style.transform = 'translate3d(' + (cx + r * Math.sin(a) - G.z / 2) + 'px,' + (cy - r * Math.cos(a) - G.z / 2) + 'px,0) rotate(' + (G.a + 180) % 360 + 'deg)'; G.el.style.opacity = G.o * c(0, .35, e) * Math.pow(1 - part, 2.5); });
     // le menu s'ouvre en rond depuis le centre de la pizza, jusqu'à remplir l'écran
     var g = Math.pow(c(3.95, 5.05, t), 1.6);
-    pz.style.visibility = txt.style.visibility = g >= 1 ? 'hidden' : '';
+    champ.style.visibility = pz.style.visibility = txt.style.visibility = g >= 1 ? 'hidden' : '';
     menu.style.visibility = g > 0 ? 'visible' : 'hidden';
     menu.style.clipPath = g >= 1 ? 'none' : 'circle(' + g * plein + 'px at ' + cx + 'px ' + (cy - T) + 'px)';
     var fl = W / (tel ? 2 : 3), fh = (H - T) / (tel ? 3 : 2);
@@ -57,7 +80,7 @@
   function tout() { mesure(); dessine(); }
 
   // les cinq parts arrivent une fois les images prêtes, seulement si la page s'ouvre en haut
-  function joue(n) { if (t0 === null) t0 = n; arrive = (n - t0) / 1000; dessine(); if (arrive < 1.8) requestAnimationFrame(joue); else { arrive = 9; dessine(); } }
+  function joue(n) { if (t0 === null) t0 = n; arrive = (n - t0) / 1000; dessine(); if (arrive < 2.6) requestAnimationFrame(joue); else { arrive = 9; dessine(); } }
   tout();
   if (!calme && scrollY < 40 && !location.hash) {
     arrive = 0; dessine();
