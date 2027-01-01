@@ -27,7 +27,7 @@
       var w = K[0].offsetWidth, e = innerWidth <= 800 ? 10 : Math.max(16, innerWidth * .0167), p = .66;
       K.forEach(function (k, i) {
         var d = place(i), a = Math.abs(d), x = d ? (d < 0 ? -1 : 1) * (w / 2 + e + w * p / 2 + (a - 1) * (w * p + e)) : 0, saute = k.d !== undefined && Math.abs(k.d - d) > n / 2;
-        k.classList.toggle('saute', saute || k.d === undefined); k.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0) scale(' + (d ? p : 1) + ')'; k.d = d; k.classList.toggle('on', !d); k.tabIndex = d ? -1 : 0; k.style.visibility = Math.abs(x) - w * p / 2 > innerWidth / 2 + w * p + e ? 'hidden' : '';
+        k.classList.toggle('saute', saute || k.d === undefined); k.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0) scale(' + (d ? p : 1) + ')'; k.d = d; k.classList.toggle('on', !d); k.tabIndex = d ? -1 : 0;
       });
       L.forEach(function (b, i) { b.classList.toggle('on', i === cur); b.setAttribute('aria-pressed', i === cur); });
       if (barre.scrollWidth > barre.clientWidth + 2) { var b = L[cur]; barre.scrollTo({ left: b.offsetLeft - barre.offsetLeft + b.offsetWidth / 2 - barre.clientWidth / 2, behavior: calme ? 'auto' : 'smooth' }); }
