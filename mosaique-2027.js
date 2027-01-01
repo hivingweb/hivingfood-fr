@@ -1,6 +1,6 @@
 /* Accueil 2027 : la pizza ronde à partager (essai). Voir mosaique-2027.css.
    1. La pizza, il reste la part de la marque.
-   2. Au premier défilement, chacun repart avec sa part (petit film 3D joué dans le disque), « Votre part » grandit jusqu'à remplir l'écran de vert, le blanc prend la suite avec la même forme et le site commence, avec le menu.
+   2. Au premier défilement, chacun repart avec sa part (petit film 3D joué dans le disque), « Votre part » grandit jusqu'à remplir l'écran de vert, le blanc prend la suite en s'ouvrant en rond et le site commence, avec le menu.
       Tout avance seul et se joue toujours, même si on descend vite. Ce n'est coupé que si on quitte la scène. */
 (function () {
   var mz = document.getElementById('mosaique'); if (!mz) return;
@@ -52,20 +52,18 @@
     grains = liste.map(function (g, i) { var s = champ.children[i], im = s.firstChild, u2 = 'assets/mosaique/ing-' + g.f + '.webp?v=3'; if (im.getAttribute('src') !== u2) im.src = u2; im.style.animationDelay = -(i * 1.7 % 5) + 's'; im.style.animationDuration = 4 + i % 3 * 1.3 + 's'; s.style.width = s.style.height = g.z + 'px'; g.el = s; return g; });
   }
 
-  // le quartier « votre part », agrandi autour de son milieu pendant qu'il glisse vers le centre de l'écran. y : décalage du haut de la couche
-  function forme(e, y) {
+  // le quartier « votre part », agrandi autour de son milieu pendant qu'il glisse vers le centre de l'écran
+  function forme(e) {
     var R = D / 2, mx = cx + R * .63 * Math.cos(Math.PI / 6), my = cy - R * .63 * .5, nx = m(mx, W / 2, e), ny = m(my, H / 2, e), K = Math.hypot(W, H) / 2 / (R * .3) * 1.04, k = Math.exp(Math.log(Math.max(K, 1.5)) * e), P = [[cx, cy]], i, a;
     for (i = 0; i <= 14; i++) { a = i / 14 * Math.PI / 3; P.push([cx + R * Math.cos(a), cy - R * Math.sin(a)]); }
-    return { nx: nx, ny: ny, mx: mx, my: my, k: k, clip: 'polygon(' + P.map(function (q) { return (nx + (q[0] - mx) * k).toFixed(1) + 'px ' + (ny + (q[1] - my) * k - y).toFixed(1) + 'px'; }).join(',') + ')' };
+    return { nx: nx, ny: ny, mx: mx, my: my, k: k, clip: 'polygon(' + P.map(function (q) { return (nx + (q[0] - mx) * k).toFixed(1) + 'px ' + (ny + (q[1] - my) * k).toFixed(1) + 'px'; }).join(',') + ')' };
   }
   function quartier(g) {
-    var F = forme(io(g), 0), R = D / 2; plein.style.clipPath = g >= 1 ? 'none' : F.clip;
+    var F = forme(io(g)), R = D / 2; plein.style.clipPath = g >= 1 ? 'none' : F.clip;
     vv.style.transformOrigin = F.mx - cx + R + 'px ' + (F.my - cy + R) + 'px'; vv.style.transform = 'translate(' + (F.nx - F.mx) + 'px,' + (F.ny - F.my) + 'px) scale(' + F.k + ')'; vv.style.opacity = 1 - c(0, .45, g);
   }
-  // le blanc part d'un point au milieu de l'écran, avec la même forme de part
-  function blanc(h) {
-    var F = forme(1, T), e = io(h), x = W / 2, y = H / 2 - T; menu.style.clipPath = h >= 1 ? 'none' : F.clip.replace(/(-?[\d.]+)px (-?[\d.]+)px/g, function (_, a, b) { return (x + (a - x) * e).toFixed(1) + 'px ' + (y + (b - y) * e).toFixed(1) + 'px'; });
-  }
+  // le blanc s'ouvre en rond depuis le milieu de l'écran, comme une assiette
+  function blanc(h) { menu.style.clipPath = h >= 1 ? 'none' : 'circle(' + (Math.hypot(W, H) / 2 * 1.02 * io(h)).toFixed(1) + 'px at ' + W / 2 + 'px ' + (H / 2 - T) + 'px)'; }
 
   // où on en est : 0 la pizza, 1 le film, 2 le vert puis le blanc, 3 le menu. g : le vert, h : le blanc, s : les carrés du menu
   var etape = 0, g = 0, h = 0, s = 0, pa = 0, arrive = 9, t0 = null, depuis = 0, pret = false, avant = 0, attend = 0, tourne = false, FILM = 2.1, QUITTE = 1.38;
@@ -92,7 +90,7 @@
       if (veut) { g = vers(g, 1, dt / .55); if (g === 1) { etape = 3; if (film.style.opacity === '1') range(); } }
       else { if (film.style.opacity === '1') range(); if (h < .35) g = vers(g, 0, dt / .4); if (g === 0) etape = 0; }
     }
-    if (veut) { if (g > .86) h = vers(h, 1, dt / .6); if (h > .3) s = vers(s, 1, dt / 1); }
+    if (veut) { if (g > .86) h = vers(h, 1, dt / .6); if (h > .62) s = vers(s, 1, dt / 1); }
     else { s = vers(s, 0, dt / .3); if (s < .5) h = vers(h, 0, dt / .35); }
     pa = vers(pa, etape > 0 && veut ? 1 : 0, dt / .9);
     dessine();
