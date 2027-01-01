@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : pizza de l’accueil en vraie 3D. Au premier défilement chacun repart avec sa part (petit film `assets/mosaique/partage-*.mp4`, une fois par visite, ne bloque jamais le défilement), l’écran devient vert, une main tend la part margherita, puis le vert se coupe en six pour le menu. Une tomate et un basilic en 3D tombent entre deux blocs. Anciennes images de parts retirées.
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : quelques ingrédients s’envolent de la pizza de l’accueil vers le titre, composés à la main, plus petits et plus transparents en s’éloignant (images `assets/mosaique/ing-*.webp`).
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : l’accueil s’ouvre sur une pizza ronde (cinq parts tendues, la sixième pour la marque) à côté du titre « Hiving passe à table. », elle s’ouvre en rond sur le menu en photos. Textes du menu et de la fin réécrits.
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : mosaïque refaite avec une part centrée dans chaque carré (nouvelles images de parts). L’ancien réglage d’arrêt du défilement sur chaque page (scroll-snap, déjà annulé plus loin) est retiré, il ouvrait la page tout en bas sur ordinateur.

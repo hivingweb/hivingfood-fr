@@ -1,7 +1,7 @@
 /* Accueil 2027 : la pizza ronde à partager (essai).
-   Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. elle s'ouvre sur le menu en photos  3. la part tendue.
-   Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène avec le défilement. */
-.mz{position:relative;overflow-anchor:none;height:430vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
+   Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. chacun repart avec sa part, l'écran devient vert, une main tend la part  3. le vert se coupe en six, le menu.
+   Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène. */
+.mz{position:relative;z-index:7;overflow-anchor:none;height:310vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
 html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
 .mz *{box-sizing:border-box}
 .mz-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink);background:var(--bg)}
@@ -28,7 +28,13 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 
 .mz-p{position:absolute;z-index:2;display:block;border-radius:50%;overflow:hidden}
 .mz-p>*{position:absolute;max-width:none}
-.mz-p>img{will-change:transform}
+.mz-p>img{inset:0;width:100%;height:100%;will-change:transform}
+.mz-film{inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+
+/* « Votre part » grandit jusqu'à remplir l'écran */
+.mz-l{position:absolute;inset:0;z-index:4;overflow:hidden;visibility:hidden;pointer-events:none}
+.mz-l i{position:absolute;inset:0;background:#C6EE8B}
+.mz-l .mz-vv{position:absolute;inset:auto;will-change:transform}
 .mz-d{inset:0;width:100%;height:100%}
 .mz-v{inset:0;width:100%;height:100%}
 .mz-v path,.mz-vp path{fill:none;stroke:#00363E;stroke-width:5.5;stroke-dasharray:15 11;stroke-linecap:round;stroke-linejoin:round}
@@ -43,9 +49,10 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 @media(prefers-reduced-motion:reduce){.mz-i img{animation:none}}
 
 /* 2. le menu */
-.mz-m{position:absolute;inset:var(--mh) 0 0;z-index:3;overflow:hidden;visibility:hidden}
+.mz-m{position:absolute;inset:var(--mh) 0 0;z-index:5;background:var(--bg);overflow:hidden;visibility:hidden}
 .mz-k{position:absolute;overflow:hidden;background:#00363E}
-.mz-k.li{background:#C6EE8B;color:#00363E;z-index:3}
+.mz-o{position:absolute;inset:0;background:#C6EE8B;will-change:transform}
+.mz-k.li{background:#C6EE8B;color:#00363E;}
 .mz-k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.7,.2,1)}
 .mz-n{position:absolute;left:0;bottom:0;padding:13px 24px 15px;background:#fff;color:#00363E;transform:translateY(101%)}
 .mz-n b{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(22px,2.2vw,40px);letter-spacing:-.045em;line-height:1.15}
@@ -59,20 +66,26 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 .mz-g{position:absolute;left:24px;top:24px;color:#C6EE8B;font-weight:800;font-size:clamp(70px,8.4vw,156px);letter-spacing:-.055em;line-height:1}
 .mz-g small{display:block;margin-top:10px;font-size:clamp(14px,1.4vw,22px);font-weight:600;letter-spacing:-.02em}
 
-/* 3. la part tendue */
+/* la part tendue */
 .mz-f{position:absolute;inset:var(--mh) 0 0;z-index:6;overflow:hidden;visibility:hidden;color:#00363E;pointer-events:none}
-.mz-f>img{position:absolute;right:0;bottom:0;width:auto;max-width:none;will-change:transform}
+.mz-h{position:absolute;right:-2.5%;bottom:-8%;aspect-ratio:16/9;transform-origin:100% 100%;will-change:transform}
+.mz-h img{display:block;width:100%;height:100%;max-width:none;transform-origin:96% 100%;animation:mz-tend 2.6s ease-in-out infinite alternate}
+@keyframes mz-tend{from{transform:rotate(-.7deg)}to{transform:rotate(1.1deg)}}
+@media(prefers-reduced-motion:reduce){.mz-h img{animation:none}}
 .mz-f>div{position:absolute;left:40px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.mz-f h2{font-size:clamp(44px,min(5.1vw,12vh),108px)}
+.mz-f h2{font-size:clamp(44px,min(5.5vw,12.6vh),118px)}
 .mz-f p{margin:26px 0 30px;font-weight:600;font-size:clamp(16px,1.32vw,22px);line-height:1.45;letter-spacing:-.02em}
-.mz-f .mz-b{pointer-events:auto}
+.mz-f.on .mz-b{pointer-events:auto}
+
+/* l'ingrédient qui tombe entre deux blocs : 24 images côte à côte */
+.mz-chute{position:absolute;top:0;z-index:6;display:none;width:clamp(58px,7.4vw,120px);aspect-ratio:1;background-size:2400% 100%;background-repeat:no-repeat;pointer-events:none;will-change:transform}
 
 /* la barre du haut reste posée sur du plein et s'aligne sur le titre */
 html:not(.nuit) body .top{background:#fff!important}
 @media(min-width:801px){html body .top{padding-left:40px!important;padding-right:40px!important}}
 
 @media(max-width:800px){
-.mz{height:400vh;height:400svh;--mh:64px}
+.mz{height:300vh;height:300svh;--mh:64px}
 .mz-t{left:20px;right:20px;width:auto;bottom:auto;padding-top:clamp(20px,4vh,48px);display:block}
 .mz-t h1{font-size:clamp(50px,min(15.6vw,9.4vh),110px)}
 .mz-t p{margin-top:16px;font-size:clamp(15px,2.2vw,20px)}
@@ -86,6 +99,7 @@ html:not(.nuit) body .top{background:#fff!important}
 .mz-g{left:14px;top:14px;font-size:clamp(48px,13.8vw,100px)}
 .mz-g small{margin-top:6px;font-size:13px}
 .mz-vp{top:9%;height:50%}
+.mz-h{right:0;bottom:-5%}
 .mz-f>div{left:20px;right:20px}
 .mz-f h2{font-size:clamp(36px,min(11.4vw,6.6vh),84px)}
 .mz-f p{margin:14px 0 18px;font-size:16px}
