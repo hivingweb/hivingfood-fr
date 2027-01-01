@@ -8,13 +8,13 @@
   var PARTS = { h: [-60, -1, 0], t: [0, -1, .12], r: [120, 1, .24], b: [180, 1, .36], g: [240, 1, .48] };
   // les ingrédients, composés à la main comme sur une affiche : [nom, x, y, taille, rotation, opacité].
   // x, y et taille sont comptés en rayons de pizza depuis son centre. Plus c'est loin, plus c'est petit et transparent.
-  // Un seul élan, qui part du haut de la pizza et s'envole au-dessus du titre, et un citron tombé tout seul. Volontairement pas symétrique.
+  // Rien de plus gros que la tomate. Un seul élan, qui part du haut de la pizza et s'envole au-dessus du titre, et un citron tombé tout seul. Volontairement pas symétrique.
   var LANCER = [
     ['tomate', -3.12, -1.14, .13, 20, .2], ['piment', -2.42, -1.2, .27, 38, .42], ['basilic', -1.9, -.98, .2, 96, .62],
-    ['fraise', -1.5, -.34, .27, 34, .9], ['tomate', -1.47, -1.06, .36, -14, 1], ['basilic', -1, -.86, .68, -30, 1],
+    ['fraise', -1.5, -.34, .27, 34, .9], ['tomate', -1.38, -1.0, .36, -14, 1], ['basilic', -.9, -.74, .35, -30, 1],
     ['citron', -1.24, .96, .25, 14, .85]];
   var LANCERTEL = [
-    ['tomate', .87, -2.06, .17, 20, .3], ['fraise', .5, -1.2, .23, 30, .8], ['basilic', -.78, -.9, .52, -30, 1], ['citron', .82, .98, .25, 14, .9]];
+    ['tomate', .87, -2.06, .17, 20, .3], ['fraise', .5, -1.2, .23, 30, .8], ['basilic', -.8, -.8, .31, -30, 1], ['citron', .82, .98, .25, 14, .9]];
   var grains = [];
   // place de chaque carré du menu : [colonne, ligne] sur ordinateur, puis sur téléphone
   var CARRES = { h: [0, 0, 0, 0], t: [1, 0, 1, 0], v: [2, 0, 1, 2], g: [0, 1, 0, 1], b: [1, 1, 1, 1], r: [2, 1, 0, 2] };
@@ -49,7 +49,7 @@
     });
     while (champ.children.length > liste.length) champ.lastChild.remove();
     while (champ.children.length < liste.length) champ.appendChild(document.createElement('span')).appendChild(new Image()).alt = '';
-    grains = liste.map(function (g, i) { var s = champ.children[i], im = s.firstChild, u2 = 'assets/mosaique/ing-' + g.f + '.webp?v=2'; if (im.getAttribute('src') !== u2) im.src = u2; im.style.animationDelay = -(i * 1.7 % 5) + 's'; im.style.animationDuration = 4 + i % 3 * 1.3 + 's'; s.style.width = s.style.height = g.z + 'px'; g.el = s; return g; });
+    grains = liste.map(function (g, i) { var s = champ.children[i], im = s.firstChild, u2 = 'assets/mosaique/ing-' + g.f + '.webp?v=3'; if (im.getAttribute('src') !== u2) im.src = u2; im.style.animationDelay = -(i * 1.7 % 5) + 's'; im.style.animationDuration = 4 + i % 3 * 1.3 + 's'; s.style.width = s.style.height = g.z + 'px'; g.el = s; return g; });
   }
 
   // le défilement (0 à 1) est traduit en temps de la scène : pause sur l'accueil, pause sur le menu, pause sur la part tendue
