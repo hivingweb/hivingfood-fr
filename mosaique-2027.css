@@ -1,21 +1,23 @@
-/* Accueil 2027 : la pizza en mosaïque (essai).
-   Une scène fixée à l'écran : 1. cinq parts posées, il manque celle de la marque  2. les carrés deviennent le menu  3. la part tendue.
+/* Accueil 2027 : la pizza ronde à partager (essai).
+   Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. elle s'ouvre sur le menu en photos  3. la part tendue.
    Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène avec le défilement. */
 .mz{position:relative;overflow-anchor:none;height:430vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
 html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
 .mz *{box-sizing:border-box}
 .mz-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink);background:var(--bg)}
-.mz h1,.mz h2{margin:0;font-weight:800;letter-spacing:-.055em!important;line-height:1.02;text-transform:none}
+.mz h1,.mz h2{margin:0;font-weight:800;letter-spacing:-.055em!important;line-height:1;text-transform:none}
+.mz-t h1{line-height:1.07}
 .mz svg.ch{width:.62em;height:.62em;flex:none;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 .mz a{color:inherit;text-decoration:none}
 .mz a:focus-visible{outline:3px solid #C6EE8B;outline-offset:-3px}
 
-.mz-t{position:absolute;left:40px;top:var(--mh);bottom:0;width:36.5%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.mz-t h1{font-size:clamp(44px,min(5.55vw,11.5vh),116px)}
-.mz-t p{margin:28px 0 0;max-width:24em;font-size:clamp(15px,1.12vw,19px);line-height:1.5;color:var(--gris)}
+/* 1. Hiving d'abord, la pizza à côté */
+.mz-t{position:absolute;left:40px;top:var(--mh);bottom:0;width:60%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.mz-t h1{font-size:clamp(60px,min(8.5vw,18vh),190px);white-space:nowrap}
+.mz-t p{margin:32px 0 0;max-width:25em;font-size:clamp(16px,1.32vw,23px);line-height:1.5;color:var(--gris);text-wrap:balance}
 .mz-t p b{color:var(--ink);font-weight:700}
-.mz-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:30px}
-.mz-b{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;background:#00363E;color:#fff!important;font-weight:700;font-size:15px;letter-spacing:-.01em;line-height:1.3;transition:background .2s}
+.mz-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:32px}
+.mz-b{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:99px;background:#00363E;color:#fff!important;font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.3;transition:background .2s}
 .mz-b svg.ch{color:#C6EE8B}
 .mz-b:hover{background:#0a4b55}
 .mz-b.n{background:none;color:var(--ink)!important;padding-left:14px}
@@ -24,53 +26,59 @@ html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
 html.nuit .mz-t .mz-b:not(.n){background:#C6EE8B;color:#00363E!important}
 html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 
-.mz-d{position:absolute;z-index:1;top:var(--mh);right:0;background:#00363E}
-.mz-k{position:absolute;z-index:2;overflow:hidden;pointer-events:none;background:#00363E}
-.mz-k.cl{background:#DCE7E0}
-.mz-k.li{background:#C6EE8B;color:#00363E;z-index:3;pointer-events:auto}
-.mz.menu .mz-k{pointer-events:auto}
-.mz-k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:scale .5s cubic-bezier(.2,.7,.2,1)}
-.mz-k[data-c=g] img{object-position:50% 100%}
-.mz-n{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 24px;background:#fff;color:#00363E;font-weight:800;font-size:clamp(22px,2.25vw,40px);letter-spacing:-.045em;line-height:1.2;transform:translateY(101%)}
-.mz-n.nu{background:none}
-.mz-k.fo .mz-n{color:#fff}
+.mz-p{position:absolute;z-index:2;display:block;border-radius:50%;overflow:hidden}
+.mz-p>*{position:absolute;max-width:none}
+.mz-p>img{will-change:transform}
+.mz-d{inset:0;width:100%;height:100%}
+.mz-v{inset:0;width:100%;height:100%}
+.mz-v path,.mz-vp path{fill:none;stroke:#00363E;stroke-width:5.5;stroke-dasharray:15 11;stroke-linecap:round;stroke-linejoin:round}
+.mz-v text{font:800 48px Poppins,sans-serif;letter-spacing:-2px;fill:#00363E;text-anchor:middle}
+
+/* 2. le menu */
+.mz-m{position:absolute;inset:var(--mh) 0 0;z-index:3;overflow:hidden;visibility:hidden}
+.mz-k{position:absolute;overflow:hidden;background:#00363E}
+.mz-k.li{background:#C6EE8B;color:#00363E;z-index:3}
+.mz-k img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+.mz-n{position:absolute;left:0;bottom:0;padding:13px 24px 15px;background:#fff;color:#00363E;transform:translateY(101%)}
+.mz-n b{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(22px,2.2vw,40px);letter-spacing:-.045em;line-height:1.15}
+.mz-n small{display:block;margin-top:3px;font-size:clamp(13px,1vw,17px);font-weight:500;line-height:1.35;color:#5A6383}
+.mz-k.fo .mz-n,.mz-k.li .mz-n{background:none}
+.mz-k.fo .mz-n,.mz-k.fo small{color:#fff}
+.mz-k.li .mz-n small{color:#00363E}
 .mz-n svg.ch{transition:transform .25s}
-@media(hover:hover){.mz.menu .mz-k:hover img{scale:1.04}.mz-k:hover .mz-n svg.ch,.mz-k:hover .mz-vm svg.ch{transform:translateX(5px)}}
-.mz-vm{position:absolute;left:0;right:0;top:24px;justify-content:center;display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(20px,2.1vw,38px);letter-spacing:-.045em;line-height:1;white-space:nowrap}
-.mz-vm svg.ch{transition:transform .25s}
-.mz-vp{position:absolute;left:0;right:0;margin:auto;top:12%;height:56%;width:auto!important;opacity:0}
-.mz-g{position:absolute;left:24px;top:26px;opacity:0;color:#C6EE8B;font-weight:800;font-size:clamp(70px,8.8vw,160px);letter-spacing:-.055em;line-height:1}
-.mz-g small{display:block;margin-top:12px;color:#fff;font-size:clamp(14px,1.4vw,22px);font-weight:600;letter-spacing:-.02em}
+@media(hover:hover){.mz-k:hover img{scale:1.04}.mz-k:hover .mz-n svg.ch{transform:translateX(5px)}}
+.mz-vp{position:absolute;left:0;right:0;margin:auto;top:10%;height:54%}
+.mz-g{position:absolute;left:24px;top:24px;color:#C6EE8B;font-weight:800;font-size:clamp(70px,8.4vw,156px);letter-spacing:-.055em;line-height:1}
+.mz-g small{display:block;margin-top:10px;font-size:clamp(14px,1.4vw,22px);font-weight:600;letter-spacing:-.02em}
 
-.mz-p{position:absolute;left:0;right:0;top:var(--mh);z-index:5;overflow:hidden;pointer-events:none}
-.mz-p>*{position:absolute;max-width:none;will-change:transform}
-.mz-v text{font:800 43px Poppins,sans-serif;letter-spacing:-2px;fill:#00363E}
-
+/* 3. la part tendue */
 .mz-f{position:absolute;inset:var(--mh) 0 0;z-index:6;overflow:hidden;visibility:hidden;color:#00363E;pointer-events:none}
 .mz-f>img{position:absolute;right:0;bottom:0;width:auto;max-width:none;will-change:transform}
 .mz-f>div{position:absolute;left:40px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.mz-f h2{font-size:clamp(44px,min(5.8vw,12vh),120px)}
+.mz-f h2{font-size:clamp(44px,min(5.1vw,12vh),108px)}
 .mz-f p{margin:26px 0 30px;font-weight:600;font-size:clamp(16px,1.32vw,22px);line-height:1.45;letter-spacing:-.02em}
 .mz-f .mz-b{pointer-events:auto}
 
-/* la barre du haut reste posée sur du plein, comme sur hiving.me */
+/* la barre du haut reste posée sur du plein et s'aligne sur le titre */
 html:not(.nuit) body .top{background:#fff!important}
+@media(min-width:801px){html body .top{padding-left:40px!important;padding-right:40px!important}}
 
 @media(max-width:800px){
 .mz{height:400vh;height:400svh;--mh:64px}
-.mz-t{left:20px;right:20px;width:auto}
-.mz-t h1{font-size:clamp(38px,min(12.8vw,6.4vh),84px)}
-.mz-t p{margin-top:14px;font-size:15px}
+.mz-t{left:20px;right:20px;width:auto;bottom:auto;padding-top:clamp(20px,4vh,48px);display:block}
+.mz-t h1{font-size:clamp(50px,min(15.6vw,9.4vh),110px)}
+.mz-t p{margin-top:16px;font-size:clamp(15px,2.2vw,20px)}
 .mz-c{margin-top:18px;gap:0}
-.mz-b{padding:13px 18px;font-size:14px}
-.mz-vm{top:14px;font-size:clamp(14px,3.9vw,26px)}
-.mz-vm svg.ch{display:none}
-.mz-n{font-size:clamp(17px,4.8vw,32px);padding:9px 14px;gap:9px}
-.mz-g{left:14px;top:16px;font-size:clamp(48px,13.8vw,100px)}
+.mz-b{padding:13px 20px;font-size:15px}
+.mz-b.n{padding-right:0}
+@media(max-width:380px){.mz-b{padding:12px 16px;font-size:14px;gap:8px}.mz-b.n{padding-left:12px}}
+.mz-n{padding:9px 14px 10px}
+.mz-n b{font-size:clamp(17px,4.7vw,32px);gap:9px}
+.mz-n small{font-size:clamp(11.5px,3vw,16px);line-height:1.3}
+.mz-g{left:14px;top:14px;font-size:clamp(48px,13.8vw,100px)}
 .mz-g small{margin-top:6px;font-size:13px}
-.mz-vp{top:16%;height:50%}
+.mz-vp{top:9%;height:50%}
 .mz-f>div{left:20px;right:20px}
-.mz-f h2{font-size:clamp(40px,min(12.8vw,6.6vh),88px)}
+.mz-f h2{font-size:clamp(36px,min(11.4vw,6.6vh),84px)}
 .mz-f p{margin:14px 0 18px;font-size:16px}
 }
-@media(min-width:801px){html body .top{padding-left:40px!important;padding-right:40px!important}}
