@@ -6,8 +6,16 @@
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // chaque part : angle dans la pizza, sens du bras dans l'image (-1 en haut, 1 en bas), retard
   var PARTS = { h: [-60, -1, 0], t: [0, -1, .12], r: [120, 1, .24], b: [180, 1, .36], g: [240, 1, .48] };
-  // ce qui s'échappe de chaque part, et rien du côté de la part de la marque
-  var GARNITURE = { h: ['fraise', 'chocolat'], t: ['tomate', 'basilic'], r: ['fromage', 'champignon'], b: ['piment', 'pepperoni'], g: ['crevette', 'citron'] }, grains = [];
+  // les ingrédients, composés à la main comme sur une affiche : [nom, x, y, taille, rotation, opacité].
+  // x, y et taille sont comptés en rayons de pizza depuis son centre. Plus c'est loin, plus c'est petit et transparent.
+  // Un seul élan, qui part du haut de la pizza et s'envole au-dessus du titre, et un citron tombé tout seul. Volontairement pas symétrique.
+  var LANCER = [
+    ['tomate', -3.12, -1.14, .13, 20, .2], ['piment', -2.42, -1.2, .27, 38, .42], ['basilic', -1.9, -.98, .2, 96, .62],
+    ['fraise', -1.5, -.34, .27, 34, .9], ['tomate', -1.47, -1.06, .36, -14, 1], ['basilic', -1, -.86, .68, -30, 1],
+    ['citron', -1.24, .96, .25, 14, .85]];
+  var LANCERTEL = [
+    ['tomate', .87, -2.06, .17, 20, .3], ['fraise', .5, -1.2, .23, 30, .8], ['basilic', -.78, -.9, .52, -30, 1], ['citron', .82, .98, .25, 14, .9]];
+  var grains = [];
   // place de chaque carré du menu : [colonne, ligne] sur ordinateur, puis sur téléphone
   var CARRES = { h: [0, 0, 0, 0], t: [1, 0, 1, 0], v: [2, 0, 1, 2], g: [0, 1, 0, 1], b: [1, 1, 1, 1], r: [2, 1, 0, 2] };
   var el = {}, k; for (k in CARRES) { var e = q('[data-c="' + k + '"]'); el[k] = { b: e, n: e.querySelector('.mz-n') }; }
@@ -30,22 +38,18 @@
     haut = mz.getBoundingClientRect().top + scrollY; long = Math.max(1, mz.offsetHeight - H); seme();
   }
 
-  // les ingrédients sont posés sur des cercles autour de la pizza, en quinconce, tous les 20 degrés.
-  // Ceux qui toucheraient un texte ou un bord ne sont pas posés. Plus c'est loin, plus c'est petit et transparent.
+  // chaque ingrédient est posé à sa place, sauf s'il toucherait un texte ou la barre du haut
   function seme() {
-    var R = D / 2, o = scene.getBoundingClientRect(), zones = [], r = document.createRange(), loin = Math.hypot(Math.max(cx, W - cx), H * .5), liste = [];
+    var R = D / 2, o = scene.getBoundingClientRect(), zones = [], r = document.createRange();
     [].forEach.call(txt.querySelectorAll('h1,p,p b'), function (s) { [].forEach.call(s.childNodes, function (x) { if (x.nodeType !== 3) return; r.selectNodeContents(x); [].forEach.call(r.getClientRects(), function (b) { if (b.width > 4) zones.push(b); }); }); });
     [].forEach.call(txt.querySelectorAll('.mz-b'), function (b) { zones.push(b.getBoundingClientRect()); });
-    for (var n = 0, ray = R * 1.27; ray < loin; n++, ray += R * (.36 + n * .03)) for (var a = n % 2 ? 10 : 0; a < 360; a += 20) {
-      var k = null; for (var p in PARTS) { var e = Math.abs((a - PARTS[p][0] + 540) % 360 - 180); if (e <= 30) k = p; } if (!k || Math.abs(a - 60) <= 30) continue;
-      var d = (ray - R * 1.27) / (loin - R * 1.27), z = R * m(tel ? .27 : .32, .15, d), x = cx + ray * Math.sin(a * Math.PI / 180), y = cy - ray * Math.cos(a * Math.PI / 180), h = z / 2, j = h + (tel ? 7 : 16);
-      if (x < h + 6 || x > W - h - 6 || y < T + h + 6 || y > H - h - 6) continue;
-      if (zones.some(function (b) { return x > b.left - o.left - j && x < b.right - o.left + j && y > b.top - o.top - j && y < b.bottom - o.top + j; })) continue;
-      liste.push({ a: a, r: ray, z: z, n: n, o: m(1, .1, Math.pow(d, .7)), f: GARNITURE[k][(n + Math.round(a / 20)) % 2] });
-    }
+    var liste = (tel ? LANCERTEL : LANCER).map(function (L, i) { return { f: L[0], x: L[1] * R, y: L[2] * R, z: L[3] * R, a: L[4], o: L[5], n: i }; }).filter(function (g) {
+      var x = cx + g.x, y = cy + g.y, j = g.z / 2 + (tel ? 4 : 10);
+      return y > T + g.z / 2 && !zones.some(function (b) { return x > b.left - o.left - j && x < b.right - o.left + j && y > b.top - o.top - j && y < b.bottom - o.top + j; });
+    });
     while (champ.children.length > liste.length) champ.lastChild.remove();
     while (champ.children.length < liste.length) champ.appendChild(document.createElement('span')).appendChild(new Image()).alt = '';
-    grains = liste.map(function (g, i) { var s = champ.children[i], im = s.firstChild, u2 = 'assets/mosaique/ing-' + g.f + '.webp'; if (im.getAttribute('src') !== u2) im.src = u2; im.style.animationDelay = -(i * 1.7 % 5) + 's'; s.style.width = s.style.height = g.z + 'px'; g.el = s; return g; });
+    grains = liste.map(function (g, i) { var s = champ.children[i], im = s.firstChild, u2 = 'assets/mosaique/ing-' + g.f + '.webp?v=2'; if (im.getAttribute('src') !== u2) im.src = u2; im.style.animationDelay = -(i * 1.7 % 5) + 's'; im.style.animationDuration = 4 + i % 3 * 1.3 + 's'; s.style.width = s.style.height = g.z + 'px'; g.el = s; return g; });
   }
 
   // le défilement (0 à 1) est traduit en temps de la scène : pause sur l'accueil, pause sur le menu, pause sur la part tendue
@@ -58,9 +62,9 @@
     // les parts entrent et sortent par le bord du disque, chacune dans son axe
     for (k in PARTS) { var P = PARTS[k], d = P[2], z = 1 - rebond(c(.1 + d, .95 + d, arrive)) + Math.pow(c(3.3 + d * .6, 3.85 + d * .6, t), 1.7); P.el.style.transform = 'rotate(' + (P[0] - (P[1] > 0 ? 180 : 0)) + 'deg) translate3d(0,' + P[1] * z * 480 * u + 'px,0)'; }
     vide.style.opacity = c(1.3, 1.65, arrive) * (1 - c(3.75, 4, t));
-    // les ingrédients sortent de derrière la pizza, puis s'éloignent quand on descend
+    // les ingrédients sont lancés depuis la pizza, puis s'éloignent quand on descend
     var part = Math.pow(c(3.3, 4.3, t), 1.5);
-    grains.forEach(function (G) { var e = out(c(.75 + G.n * .09, 1.75 + G.n * .09, arrive)), r = m(D * .3, G.r, e) + part * D * .7, a = G.a * Math.PI / 180; G.el.style.transform = 'translate3d(' + (cx + r * Math.sin(a) - G.z / 2) + 'px,' + (cy - r * Math.cos(a) - G.z / 2) + 'px,0) rotate(' + (G.a + 180) % 360 + 'deg)'; G.el.style.opacity = G.o * c(0, .35, e) * Math.pow(1 - part, 2.5); });
+    grains.forEach(function (G) { var d = G.n % 5 * .07, e = out(c(.85 + d, 1.85 + d, arrive)), q2 = m(.45, 1, e) + part * .8; G.el.style.transform = 'translate3d(' + (cx + G.x * q2 - G.z / 2) + 'px,' + (cy + G.y * q2 - G.z / 2) + 'px,0) rotate(' + (G.a + (1 - e) * -70 + part * 50) + 'deg) scale(' + m(.4, 1, e) + ')'; G.el.style.opacity = G.o * c(0, .35, e) * Math.pow(1 - part, 2.5); });
     // le menu s'ouvre en rond depuis le centre de la pizza, jusqu'à remplir l'écran
     var g = Math.pow(c(3.95, 5.05, t), 1.6);
     champ.style.visibility = pz.style.visibility = txt.style.visibility = g >= 1 ? 'hidden' : '';

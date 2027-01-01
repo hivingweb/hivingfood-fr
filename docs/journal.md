@@ -2,7 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
-- 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : des ingrédients s’échappent de chaque part de la pizza de l’accueil, en cercles, plus petits et plus transparents en s’éloignant (images `assets/mosaique/ing-*.webp`).
+- 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : quelques ingrédients s’envolent de la pizza de l’accueil vers le titre, composés à la main, plus petits et plus transparents en s’éloignant (images `assets/mosaique/ing-*.webp`).
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : l’accueil s’ouvre sur une pizza ronde (cinq parts tendues, la sixième pour la marque) à côté du titre « Hiving passe à table. », elle s’ouvre en rond sur le menu en photos. Textes du menu et de la fin réécrits.
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : mosaïque refaite avec une part centrée dans chaque carré (nouvelles images de parts). L’ancien réglage d’arrêt du défilement sur chaque page (scroll-snap, déjà annulé plus loin) est retiré, il ouvrait la page tout en bas sur ordinateur.
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : nouveau haut d’accueil, la pizza en mosaïque (mosaique-2027.css, mosaique-2027.js, assets/mosaique/). Cinq parts posées, celle de la marque manque, les carrés deviennent le menu, puis la part est tendue. L’ancienne scène du burger est masquée et ne charge plus rien, aucun fichier supprimé.
