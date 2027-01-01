@@ -11,11 +11,11 @@
   // Rien de plus gros que la tomate. Un seul élan, qui part du haut de la pizza et s'envole au-dessus du titre, et un citron tombé tout seul. Volontairement pas symétrique.
   var LANCER = [
     ['tomate', -3.3, -1.03, .12, 20, .2], ['fromage', -2.74, -1.27, .17, 24, .34], ['piment', -2.3, -1, .26, 38, .48], ['basilic', -1.82, -1.2, .2, 96, .68],
-    ['fraise', -1.66, -.55, .28, 34, .92], ['tomate', -1.3, -1, .36, -14, 1], ['champignon', -1.25, -.27, .24, -26, 1], ['basilic', -.88, -.78, .34, -30, 1],
+    ['fraise', -1.66, -.55, .28, 34, .92], ['tomate', -1.3, -1, .36, -14, 1], ['champignon', -1.25, -.27, .24, -26, 1], ['basilic', -.74, -1.12, .32, -30, 1],
     ['basilic', -1.93, .7, .16, 205, .5], ['crevette', -1.45, .4, .3, 20, .95], ['citron', -1.06, .93, .23, 14, 1]];
   var LANCERTEL = [
-    ['tomate', .88, -2.08, .16, 20, .28], ['basilic', -.96, .95, .15, 205, .55], ['fraise', .74, -1.22, .2, 30, .85], ['tomate', -.36, -1.13, .26, -14, 1],
-    ['basilic', -.8, -.8, .29, -30, 1], ['citron', .84, .96, .24, 14, 1], ['piment', .5, 1.19, .2, -20, .9]];
+    ['tomate', .88, -2.08, .16, 20, .28], ['basilic', -.96, .95, .15, 205, .55], ['fraise', .74, -1.22, .2, 30, .85], ['tomate', -.3, -1.2, .25, -14, 1],
+    ['basilic', -.87, -.98, .27, -30, 1], ['citron', .84, .96, .24, 14, 1], ['piment', .5, 1.19, .2, -20, .9]];
   var grains = [];
   // place de chaque carré du menu : [colonne, ligne] sur ordinateur, puis sur téléphone
   var CARRES = { h: [0, 0, 0, 0], t: [1, 0, 1, 0], v: [2, 0, 1, 2], g: [0, 1, 0, 1], b: [1, 1, 1, 1], r: [2, 1, 0, 2] };
