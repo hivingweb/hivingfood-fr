@@ -1,6 +1,6 @@
 /* Accueil 2027 : la pizza ronde à partager (essai). Voir mosaique-2027.css.
    1. La pizza, il reste la part de la marque.
-   2. Au premier défilement, chacun repart avec sa part (petit film 3D joué dans le disque), « Votre part » grandit jusqu'à remplir l'écran de vert, le blanc prend la suite en s'ouvrant en rond et le site commence, avec le menu.
+   2. Au premier défilement, chacun repart avec sa part (petit film 3D joué dans le disque), « Votre part » grandit jusqu'à remplir l'écran de vert, le blanc prend la suite en s'ouvrant en rond et le site commence, avec le sommaire.
       Tout avance seul et se joue toujours, même si on descend vite. Ce n'est coupé que si on quitte la scène. */
 (function () {
   var mz = document.getElementById('mosaique'); if (!mz) return;
@@ -19,8 +19,16 @@
     ['tomate', .88, -2.08, .16, 20, .28], ['basilic', -.96, .95, .15, 205, .55], ['fraise', .74, -1.22, .2, 30, .85], ['tomate', -.3, -1.2, .25, -14, 1],
     ['basilic', -.87, -.98, .27, -30, 1], ['citron', .84, .96, .24, 14, 1], ['piment', .5, 1.19, .2, -20, .9]];
   var grains = [];
-  // le menu : six bons de commande pincés sur un fil
-  var bons = [].slice.call(mz.querySelectorAll('.mz-k')), fils = [].slice.call(mz.querySelectorAll('.mz-fil')), bas = q('.mz-bas'), PENCHE = [-2.2, 1.6, -1, 2.3, -1.8, 1.4], fil = {}, k;
+  // le sommaire : une mosaïque, et des aliments posés par rapport aux cases : [nom, case, x, y dans la case, taille, rotation]
+  // la taille est comptée en centièmes de la largeur (ordinateur) ou de la largeur d'une case double (téléphone)
+  var cases = [].slice.call(mz.querySelectorAll('.mz-k')), bas = q('.mz-bas'), vol = q('.mz-vol'), plats = [], k;
+  var VOL = [
+    ['croissant', 'x', .875, .24, 9.6, -14], ['macaron', 'x', .9, .8, 7.2, 8], ['cerises', 'x', .68, .76, 6.2, -12],
+    ['maki', 'h', .985, .17, 7, -14], ['cookie', 'h', .035, .66, 5.6, 10], ['glace', 't', .985, .24, 9, 16],
+    ['pasteque', 'g', .93, .82, 8, -12], ['donut', 'b', .6, .03, 8.4, 12], ['oeuf', 'r', .95, .1, 6.4, 14]];
+  var VOLTEL = [
+    ['croissant', 'x', .86, .3, 17, -14], ['donut', 'h', .98, .15, 14, 12], ['cerises', 'g', .87, .1, 12, -12],
+    ['avocat', 'b', .93, .36, 15, 14], ['oeuf', 'r', .91, .19, 11.5, 14], ['pasteque', 'v', .74, .4, 18, -12]];
   for (k in PARTS) PARTS[k].el = q('[data-p="' + k + '"]');
 
   var c = function (a, b, t) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }, m = function (a, b, x) { return a + (b - a) * x; },
@@ -34,7 +42,7 @@
     else { D = Math.round(Math.min(W * .352, (H - T) * .74)); cx = W - 40 - D / 2; cy = T + (H - T) / 2; }
     u = D / 940; pz.style.left = cx - D / 2 + 'px'; pz.style.top = cy - D / 2 + 'px'; pz.style.width = pz.style.height = D + 'px';
     vv.style.left = pz.style.left; vv.style.top = pz.style.top; vv.style.width = vv.style.height = D + 'px';
-    etend(); haut = mz.getBoundingClientRect().top + scrollY; seme(); chutes();
+    garnit(); haut = mz.getBoundingClientRect().top + scrollY; seme(); chutes();
   }
 
   // chaque ingrédient est posé à sa place, sauf s'il toucherait un texte ou la barre du haut
@@ -64,20 +72,19 @@
   // le blanc s'ouvre en rond depuis le milieu de l'écran, comme une assiette
   function blanc(h) { menu.style.clipPath = h >= 1 ? 'none' : 'circle(' + (Math.hypot(W, H) / 2 * 1.02 * io(h)).toFixed(1) + 'px at ' + W / 2 + 'px ' + (H / 2 - T) + 'px)'; }
 
-  // où passent le ou les fils, et la taille des bons selon l'écran : 6 par fil, 3 sur tablette, 2 sur téléphone
-  function etend() {
-    var n = tel ? 2 : W < 1000 ? 3 : 6, L = 6 / n, bord = tel ? 20 : 40, ec = tel ? 18 : Math.max(18, W * .02), y1 = tete.offsetHeight, pied = bas.offsetHeight + (tel ? 22 : 44), dispo = (H - T - y1 - pied) / L;
-    var e = tel ? 9 : Math.min(28, Math.max(15, W * .019)), creux = tel ? 15 : n === 3 ? 34 : Math.min(W * .055, dispo * .17), w = Math.min((W - bord * 2 - ec * (n - 1)) / n, 300), ph = Math.min(w * 1.6, dispo - creux - e - w * .13 - (tel ? 12 : 16));
-    var mini = tel ? .68 : .86; if (ph < w * mini) w = ph / mini;
-    var pas = (W - bord * 2 - w) / (n - 1), vide = Math.max(0, dispo - creux - e - w * .13 - ph) / 2;
-    fil = { n: n, w: w, ph: ph, e: e, creux: creux, x: function (i) { return bord + w / 2 + i % n * pas; }, y: function (i) { return y1 + Math.floor(i / n) * dispo + Math.min(vide, 40) + w * .09; } };
-    fils.forEach(function (f, i) { f.style.display = i < L ? 'block' : 'none'; f.style.top = fil.y(i * n) + 'px'; f.style.height = creux + e + 'px'; });
-    bons.forEach(function (b) { b.style.width = w + 'px'; b.style.height = ph + 'px'; b.style.fontSize = w / 12.5 + 'px'; });
+  // les aliments du sommaire, accrochés à leur case pour tomber juste sur tous les écrans
+  function garnit() {
+    var haute = getComputedStyle(cases[5]).display !== 'none', L = haute ? VOLTEL : VOL, u3 = haute ? Math.min(W, H * .62) : Math.min(W, H * 1.75);
+    while (vol.children.length > L.length) vol.lastChild.remove();
+    while (vol.children.length < L.length) vol.appendChild(document.createElement('span')).appendChild(new Image()).alt = '';
+    plats = L.map(function (P, i) {
+      var b = P[1] === 'x' ? tete : q('.mz-k[data-c=' + P[1] + ']'), s2 = vol.children[i], im = s2.firstChild, a = 'assets/mosaique/plat-' + P[0] + '.webp', z = P[4] / 100 * u3;
+      if (im.getAttribute('src') !== a) im.src = a; im.style.animationDelay = -(i * 1.3 % 5) + 's'; im.style.animationDuration = 4.2 + i % 3 * 1.1 + 's'; s2.style.width = s2.style.height = z + 'px';
+      return { el: s2, x: b.offsetLeft + P[2] * b.offsetWidth, y: b.offsetTop + P[3] * b.offsetHeight, z: z, a: P[5], v: P[1] === 'x' ? .03 : .12 + i % 3 * .08, n: i };
+    });
   }
-  // hauteur du fil à cet endroit
-  function corde(i, x) { var a = 2 * x / W - 1; return fil.y(i) + fil.creux * (1 - Math.min(1, a * a)) + fil.e / 2; }
 
-  // où on en est : 0 la pizza, 1 le film, 2 le vert puis le blanc, 3 le menu. g : le vert, h : le blanc, s : les bons du menu
+  // où on en est : 0 la pizza, 1 le film, 2 le vert puis le blanc, 3 le sommaire. g : le vert, h : le blanc, s : le sommaire
   var etape = 0, g = 0, h = 0, s = 0, pa = 0, arrive = 9, t0 = null, depuis = 0, pret = false, avant = 0, attend = 0, tourne = false, FILM = 2.1, QUITTE = 1.38;
   var ou = function () { return (scrollY - haut) / H; }; // combien d'écrans on a descendus
   function versVert() { etape = 2; }
@@ -121,13 +128,15 @@
     champ.style.visibility = pz.style.visibility = txt.style.visibility = g >= 1 ? 'hidden' : '';
     vert.style.visibility = g > 0 && h < 1 ? 'visible' : 'hidden'; if (g > 0) quartier(g);
 
-    // le blanc s'ouvre sur le menu : le fil se tend, les bons arrivent en glissant dessus et se balancent
+    // le blanc s'ouvre sur le sommaire : les cases se dévoilent une à une, les aliments jaillissent d'en bas
     menu.style.visibility = h > 0 ? 'visible' : 'hidden'; if (!h) return; blanc(h);
-    var w0 = out(c(0, .3, s)); tete.style.opacity = w0; tete.style.transform = 'translateY(' + (1 - w0) * 40 + 'px)'; bas.style.opacity = c(.72, .95, s);
-    fils.forEach(function (f, i) { f.style.clipPath = 'inset(-20px ' + (1 - io(c(i * .05, .3 + i * .05, s))) * 100 + '% -20px 0)'; });
-    bons.forEach(function (b, i) {
-      var d = .1 + i * .05, p = c(d, d + .62, s), x = fil.x(i) + (1 - out(p)) * W * 1.1, a = PENCHE[i] - 15 * Math.exp(-3 * p) * Math.cos(7.5 * p) * (1 - p * p * p);
-      b.style.transform = 'translate3d(' + (x - fil.w / 2) + 'px,' + (corde(i, x) + fil.w * .108) + 'px,0) rotate(' + a + 'deg)';
+    var w0 = out(c(0, .35, s)); tete.style.opacity = w0; tete.style.transform = 'translateY(' + (1 - w0) * 50 + 'px)';
+    cases.forEach(function (b, i) { var p = io(c(i * .06, .42 + i * .06, s)), r = (1 - p) * 100 + '%', o = [0, 0, 0, 0]; o[i % 2 ? 0 : 2] = r; b.style.clipPath = p >= 1 ? 'none' : 'inset(' + o.join(' ') + ')'; b.style.setProperty('--z', m(1.25, 1, p)); });
+    // puis, en descendant, ils partent un peu plus vite que la page
+    var fuite = Math.max(0, ou() - (mz.offsetHeight - H) / H) * H;
+    plats.forEach(function (P) {
+      var d = .22 + P.n * .035, e = out(c(d, d + .5, s)), x = m(W / 2 + (P.x - W / 2) * .55, P.x, e), y = m(H * 1.1, P.y, e) - fuite * P.v;
+      P.el.style.transform = 'translate3d(' + (x - P.z / 2) + 'px,' + (y - P.z / 2) + 'px,0) rotate(' + (P.a + (1 - e) * (P.n % 2 ? 160 : -160)) + 'deg)'; P.el.style.opacity = c(0, .15, e);
     });
   }
 
@@ -157,7 +166,7 @@
     if (calme || charge.ok) return; charge.ok = true; film.src = 'assets/mosaique/' + (tel ? 'partage-720' : 'partage-1080') + '.mp4?v=2'; film.muted = true;
     var j = film.play(), fini = function () { if (etape !== 1) { film.pause(); try { film.currentTime = 0; } catch (e) {} } pret = true; }; if (j && j.then) j.then(fini, function () {}); else film.addEventListener('canplay', fini, { once: true });
   }
-  // « Descendez » emmène juste après le menu
+  // « Descendez » emmène juste après le sommaire
   bas.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: haut + mz.offsetHeight - T, behavior: calme ? 'auto' : 'smooth' }); });
   tout();
   addEventListener('scroll', reveille, { passive: true }); addEventListener('resize', tout); addEventListener('load', function () { tout(); charge(); setTimeout(chutes, 1500); }); if (document.readyState === 'complete') charge();

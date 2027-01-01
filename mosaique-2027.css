@@ -1,5 +1,5 @@
 /* Accueil 2027 : la pizza ronde à partager (essai).
-   Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. chacun repart avec sa part, l'écran devient vert puis blanc  3. le site commence avec le menu.
+   Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. chacun repart avec sa part, l'écran devient vert puis blanc   3. le site commence avec le sommaire.
    Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène. */
 .mz{position:relative;z-index:7;overflow-anchor:none;height:240vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
 html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
@@ -37,7 +37,7 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 .mz-l .mz-vv{position:absolute;inset:auto;will-change:transform}
 .mz-d{inset:0;width:100%;height:100%}
 .mz-v{inset:0;width:100%;height:100%}
-.mz-v path,.mz-ph svg path{fill:none;stroke:#00363E;stroke-width:5.5;stroke-dasharray:15 11;stroke-linecap:round;stroke-linejoin:round}
+.mz-v path{fill:none;stroke:#00363E;stroke-width:5.5;stroke-dasharray:15 11;stroke-linecap:round;stroke-linejoin:round}
 .mz-v text{font:800 48px Poppins,sans-serif;letter-spacing:-2px;fill:#00363E;text-anchor:middle}
 
 /* quelques ingrédients lancés depuis la pizza, qui s'effacent en s'éloignant (composition dans le script) */
@@ -48,37 +48,44 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 @keyframes mz-flotte{from{transform:translateY(-4px) rotate(-3deg)}to{transform:translateY(4px) rotate(3deg)}}
 @media(prefers-reduced-motion:reduce){.mz-i img{animation:none}}
 
-/* 2. le menu */
-.mz-m{position:absolute;inset:var(--mh) 0 0;z-index:5;background:var(--bg);overflow:hidden;visibility:hidden}
-.mz-tt{position:absolute;left:40px;right:40px;top:0;padding:clamp(18px,3.6vh,44px) 0 clamp(6px,1.4vh,16px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
-.mz-tt h2{font-size:clamp(44px,min(6.2vw,12vh),132px)}
-.mz-tt p{margin:0 0 .5em;font-weight:500;font-size:clamp(15px,1.32vw,22px);line-height:1.45;color:var(--gris)}
-.mz-fil{position:absolute;left:0;width:100%;max-width:none;z-index:1}
-.mz-k{position:absolute;left:0;top:0;z-index:2;display:block;color:#00363E!important;transform-origin:51.3% -1.35em;will-change:transform}
-.mz-bon{position:absolute;inset:0;transform-origin:51.3% -1.35em;transition:rotate .5s cubic-bezier(.3,1.4,.5,1),scale .3s;animation:mz-pend 4.6s ease-in-out infinite alternate}
-.mz-k:nth-of-type(2n) .mz-bon{animation-duration:5.7s;animation-delay:-2s}
-.mz-k:nth-of-type(3n) .mz-bon{animation-duration:6.5s;animation-delay:-4s}
-@keyframes mz-pend{from{transform:rotate(-.9deg)}to{transform:rotate(.9deg)}}
-@media(hover:hover){.mz-k:hover .mz-bon{rotate:-3deg;scale:1.03}.mz-k:hover svg.ch{transform:translateX(4px)}}
-@media(prefers-reduced-motion:reduce){.mz-bon{animation:none}}
-.mz-pap{position:absolute;inset:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 .5em .7em rgba(0,54,62,.16))}
-.mz-pin{position:absolute;left:51.3%;width:1.75em;height:auto;top:0;max-width:none;translate:-50% -62.5%;z-index:3}
-.mz-in{position:absolute;inset:.95em 1.15em 2.1em;display:flex;flex-direction:column}
-.mz-ph{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mz-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mz-ph svg{height:74%;margin-top:10%}
-.mz-ph strong{font-weight:800;font-size:4.1em;letter-spacing:-.055em;line-height:1;margin-top:.35em}
-.mz-ph em{font-style:normal;font-weight:600;font-size:.86em;letter-spacing:-.01em;margin-top:.3em}
-.mz-in b{display:flex;align-items:center;justify-content:space-between;gap:.3em;font-weight:800;font-size:1.2em;letter-spacing:-.05em;line-height:1.1;margin-top:.5em;white-space:nowrap}
-.mz-in b svg.ch{transition:transform .25s;width:.55em;height:.55em}
-.mz-in small{display:block;margin-top:.3em;min-height:2.7em;font-size:.93em;font-weight:500;line-height:1.35;color:#5A6383;text-wrap:balance}
-/* on comprend qu'on peut descendre */
-.mz-bas{position:absolute;left:0;right:0;margin:auto;bottom:22px;width:max-content;z-index:3;display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:99px;background:#00363E;color:#fff!important;font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.3}
+/* 2. le sommaire, une mosaïque bord à bord avec des aliments qui volent par-dessus */
+.mz-m{position:absolute;inset:var(--mh) 0 0;z-index:5;background:var(--bg);overflow:hidden;visibility:hidden;display:grid;grid-template:1fr 1fr/5fr 3.1fr 3.1fr 3.4fr;grid-template-areas:"h t t g" "x x b r"}
+.mz-tt{grid-area:x;position:relative;padding:0 40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.mz-tt h2{font-size:clamp(48px,min(6.4vw,12vh),150px);line-height:1.02;white-space:nowrap}
+.mz-tt p{margin:clamp(10px,2.3vh,26px) 0 clamp(14px,3vh,32px);font-weight:500;font-size:clamp(16px,1.38vw,24px);line-height:1.45;color:var(--gris)}
+.mz-tt p b{font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.mz-dd{display:flex;align-items:center;gap:26px}
+.mz-bas{display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:99px;background:#00363E;color:#fff!important;font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.3;transition:background .2s}
+.mz-bas:hover{background:#0a4b55}
 .mz-bas svg.ch{width:14px;height:14px;animation:mz-bas 1.5s ease-in-out infinite alternate}
 @keyframes mz-bas{from{transform:translateY(-2px)}to{transform:translateY(4px)}}
-@media(prefers-reduced-motion:reduce){.mz-bas svg.ch{animation:none}}
 html.nuit .mz-bas{background:#fff;color:#00363E!important}
-html.nuit .mz-fil{filter:brightness(1.7)}
+.mz-br{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.01em}
+.mz-br svg.ch{transition:transform .2s}
+.mz-k{position:relative;overflow:hidden;will-change:clip-path}
+.mz-k[data-c=h]{grid-area:h}.mz-k[data-c=t]{grid-area:t}.mz-k[data-c=g]{grid-area:g}.mz-k[data-c=b]{grid-area:b}.mz-k[data-c=r]{grid-area:r;background:#00363E}.mz-k[data-c=v]{display:none;background:#DCE7E0}
+.mz-k img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;scale:var(--z,1);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mz-k[data-c=h] img{object-position:50% 24%}.mz-k[data-c=t] img{object-position:50% 30%}.mz-k[data-c=g] img{object-position:40% 60%}.mz-k[data-c=b] img{object-position:88% 50%}
+.mz-k b{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:.42em;padding:.5em .75em .5em;background:#fff;color:#00363E;font-weight:800;font-size:clamp(20px,1.9vw,34px);letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
+.mz-k b svg.ch{width:.5em;height:.5em;transition:transform .25s}
+.mz-k[data-c=r] b{background:none;color:#fff}.mz-k[data-c=v] b{background:none}
+.mz-logo{position:absolute;left:0;right:0;margin:auto;top:12%;height:58%;fill:#fff;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.mz-k:hover img,.mz-k:hover .mz-logo{transform:scale(1.05)}.mz-k:hover b svg.ch,.mz-br:hover svg.ch{transform:translateX(5px)}}
+.mz-vol{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.mz-vol span{position:absolute;left:0;top:0;will-change:transform}
+.mz-vol img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;animation:mz-flotte 5s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.mz-bas svg.ch,.mz-vol img{animation:none}}
+/* écran étroit ou debout : le titre en haut, six cases dessous */
+@media(max-width:1000px),(max-aspect-ratio:1/1){
+.mz-m{grid-template:auto 1.25fr 1fr 1fr/1fr 1fr;grid-template-areas:"x x" "h t" "g b" "r v"}
+.mz-tt{padding:clamp(14px,2.6vh,30px) 40px clamp(12px,2.2vh,26px)}
+.mz-tt h2{font-size:clamp(36px,min(10.9vw,7.2vh),96px)}
+.mz-tt p{margin:8px 0 0}.mz-tt p br{display:none}
+.mz-dd{position:absolute;right:40px;bottom:clamp(12px,2.2vh,26px)}.mz-br{display:none}
+.mz-bas{padding:0;width:44px;height:44px;justify-content:center}.mz-bas span{display:none}
+.mz-k[data-c=v]{display:block;grid-area:v}
+.mz-k b{font-size:clamp(18px,min(5vw,3.4vh),34px)}
+}
 
 /* l'ingrédient qui tombe entre deux blocs : 24 images côte à côte */
 .mz-chute{position:absolute;top:0;z-index:6;display:none;width:clamp(58px,7.4vw,120px);aspect-ratio:1;background-size:2400% 100%;background-repeat:no-repeat;pointer-events:none;will-change:transform}
@@ -96,14 +103,8 @@ html:not(.nuit) body .top{background:#fff!important}
 .mz-b{padding:13px 20px;font-size:15px}
 .mz-b.n{padding-right:0}
 @media(max-width:380px){.mz-b{padding:12px 16px;font-size:14px;gap:8px}.mz-b.n{padding-left:12px}}
-.mz-tt{left:20px;right:20px;padding:18px 0 14px;display:block}
-.mz-tt h2{font-size:clamp(32px,10vw,70px)}
-.mz-tt p{margin:6px 0 0;font-size:15px}
-.mz-bas{bottom:12px;padding:10px 20px;font-size:15px}
-.mz-in{inset:.8em 1em 1.5em}
-.mz-in small{display:none}
-.mz-in b{font-size:1.27em}
-.mz-ph strong{font-size:3.1em;margin-top:.5em}
-.mz-ph em{margin-top:.1em}
-@media(max-height:700px){.mz-tt{padding:12px 0 6px}.mz-tt p br{display:none}.mz-tt p{font-size:13px}.mz-in{inset:.5em 1em 1.1em}.mz-in b{margin-top:.25em}.mz-ph svg{margin-top:16%;height:66%}.mz-ph strong{font-size:2.5em}}
+.mz-tt{padding-left:20px;padding-right:20px}
+.mz-tt p{font-size:clamp(13px,3.7vw,20px);padding-right:52px;text-wrap:balance}
+.mz-dd{right:20px}
+.mz-k b{padding:.45em .6em}
 }
