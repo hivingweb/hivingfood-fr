@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-01 · Victor (avec Claude) · Roster, le bouton « Envoyer le brief » affichait « Envoyé en cuisine » sans rien envoyer depuis le 7 décembre. Il ouvre maintenant le formulaire de brief de l'accueil avec les talents choisis, et leurs noms partent dans l'e-mail. Mis en ligne directement à la demande de Victor.
 - 2026-12-08 · Maxime (avec Claude) · Référencement de l'accueil après le nouveau site : données structurées remises (Organization, LocalBusiness des studios, FAQPage reprenant les 8 questions visibles de « Vos questions ») et mots « Hiving Food, agence d'influence food » ajoutés dans le titre principal (H1) en texte invisible pour les lecteurs d'écran. Aucun changement visible.
 
 - 2026-12-07 · Accueil sur téléphone, page « Le studio » : le texte des cuisines recouvrait toute la photo. La photo est maintenant en haut de la carte et le texte dessous. Étiquette et prix remis à leur taille prévue (prix sur une ligne). Demandé par Victor.

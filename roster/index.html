@@ -126,9 +126,6 @@ img{display:block}
 .tick .go{width:100%;justify-content:center;margin-top:16px;padding:13px 16px}
 .tick .go[disabled]{opacity:.45;cursor:not-allowed}
 .tick .bars{height:22px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--petrol) 0 2px,transparent 2px 4px,var(--petrol) 4px 5px,transparent 5px 8px,var(--petrol) 8px 11px,transparent 11px 13px);opacity:.85}
-.tick .ok{display:none;text-align:center;padding:18px 0 4px}
-.tick.sent .ok{display:block}
-.tick.sent .form{display:none}
 .ok .st{display:inline-block;transform:rotate(-8deg);border:2px solid var(--petrol);background:var(--lime);font-size:12px;font-weight:800;letter-spacing:.2em;padding:6px 12px;border-radius:6px}
 .ok p{font-size:13px;line-height:1.5;color:var(--mute);margin:14px 0 0}
 .side .hint{margin:22px 4px 0;font-size:12px;line-height:1.5;color:var(--mute)}
@@ -233,9 +230,8 @@ if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/
    <div class="form">
     <ul id="lines"></ul>
     <div class="tot"><span>AUDIENCE CUMULÉE</span><b id="tot">0</b></div>
-    <a class="pill lime go" id="go" href="#" aria-disabled="true">ENVOYER LE BRIEF</a>
+    <a class="pill lime go" id="go" href="../index.html#brief" aria-disabled="true">PASSER AU BRIEF</a>
    </div>
-   <div class="ok"><span class="st">ENVOYÉ EN CUISINE</span><p>On revient vers vous sous 48h avec un devis clair et les idées pour vos talents.</p></div>
    <div class="bars"></div>
   </div>
   <p class="hint">Votre sélection n'engage à rien. On vous conseille aussi si un autre talent colle mieux à votre marque.</p>
@@ -304,11 +300,12 @@ function render(){
  document.getElementById('mob').classList.toggle('show',cmd.length>0);
  var fk=document.getElementById('fiche').dataset.k;if(fk)setFAdd(fk);
 }
-function toggle(k){var i=cmd.indexOf(k);if(i>-1)cmd.splice(i,1);else cmd.push(k);tick.classList.remove('sent');save();render()}
+function toggle(k){var i=cmd.indexOf(k);if(i>-1)cmd.splice(i,1);else cmd.push(k);save();render()}
 document.getElementById('postes').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){e.stopPropagation();toggle(a.dataset.add);return}var c=e.target.closest('.tk');if(c)openF(c.dataset.k)});
 document.getElementById('postes').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var c=e.target.closest('.tk');if(c&&!e.target.closest('[data-add]')){e.preventDefault();openF(c.dataset.k)}});
 lines.addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b)toggle(b.dataset.rm)});
-go.addEventListener('click',function(e){e.preventDefault();if(!cmd.length)return;tick.classList.add('sent')});
+/* la commande part avec le formulaire de brief de l'accueil, qui relit hv-cmd */
+go.addEventListener('click',function(e){if(!cmd.length)e.preventDefault()});
 
 /* la commande sur telephone */
 var side=document.getElementById('side');

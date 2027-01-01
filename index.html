@@ -1700,6 +1700,13 @@ dispatchEvent(new Event('resize'));
 .bf textarea{min-height:110px;resize:vertical}
 .bf input:focus,.bf select:focus,.bf textarea:focus{border-color:var(--petrol)}
 .bf .bad{border-color:#C24A3A!important}
+.bf-cmd{margin:0 0 16px;padding:11px 14px;border-radius:12px;background:var(--lime);color:#00363E;font-size:13px;line-height:1.5}
+.bf-cmd[hidden]{display:none}
+.bf-cmd b{display:block;font-size:10px;font-weight:800;letter-spacing:.16em}
+.bf-cmd a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.bf{scroll-margin-top:84px;min-width:0}
+@media (max-width:480px){.bf-act .pill{padding-left:13px;padding-right:13px;letter-spacing:.08em}}
+@media (max-width:380px){.bf-act .pill{padding-left:10px;padding-right:10px;letter-spacing:0}}
 .bf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .bf-msg{min-height:20px;margin:2px 0 10px;font-size:13px;font-weight:600;color:#C24A3A}
 .bf-msg.info{color:var(--mute);font-weight:500}
@@ -1726,7 +1733,11 @@ var BUDGETS=['Moins de 5 000 € HT','5 000 à 15 000 € HT','15 000 à 50 000 
 var ECH=['Dès que possible','Sous 1 mois','1 à 3 mois','Plus de 3 mois','Pas encore fixée'];
 function chips(name,list){return '<div class="bf-chips" role="radiogroup">'+list.map(function(v){return '<label><input type="radio" name="'+name+'" value="'+v+'"><span>'+v+'</span></label>'}).join('')+'</div>'}
 var box=document.createElement('div');box.className='bf';box.id='brief';
+/* talents choisis sur le roster (hv-cmd), ils partent avec le message */
+var NOMS={qistoh:'Qistoh',drice:'Dricecook',bash:'Cook With Bash',kilian:'Kilian',julios:'Julios',chefologue:'Le Chefologue',dorian:'Dorian',salur:'Vincent Salur',timos:'Timos',chester:'Chester Foodies',andji:'Andji',flo:'By Flo',abellini:'Abellini',swiss:'Swiss Fit Cook',aleratable:'Alex et Laura'};
+function choisis(){try{return JSON.parse(localStorage.getItem('hv-cmd')||'[]').filter(function(k){return NOMS[k]}).map(function(k){return NOMS[k]})}catch(e){return[]}}
 box.innerHTML='<form novalidate>'
+ +'<div class="bf-cmd" id="bfCmd" hidden></div>'
  +'<div class="bf-k" id="bfK">BRIEF EN 3 ÉTAPES · ÉTAPE 1 / 3</div><div class="bf-bar"><i class="on"></i><i></i><i></i></div>'
  +'<div class="bf-st on" data-s="1"><h3>Votre demande</h3><div class="bf-f"><span class="bf-l">TYPE DE DEMANDE *</span>'+chips('type',TYPES)+'</div></div>'
  +'<div class="bf-st" data-s="2"><h3>Votre marque et votre cadre</h3>'
@@ -1755,14 +1766,20 @@ function check(s){var er='';
 function show(s){step=s;[].forEach.call(box.querySelectorAll('.bf-st'),function(x){x.classList.toggle('on',+x.dataset.s===s)});
  [].forEach.call(box.querySelectorAll('.bf-bar i'),function(x,i){x.classList.toggle('on',i<s)});
  document.getElementById('bfK').textContent='BRIEF EN 3 ÉTAPES · ÉTAPE '+s+' / 3';back.style.visibility=s>1?'visible':'hidden';go.textContent=s<3?'SUIVANT →':'ENVOYER MON BRIEF →';msg.textContent=''}
+function commande(){var l=choisis(),c=document.getElementById('bfCmd');c.hidden=!l.length;c.innerHTML=l.length?'<b>'+(l.length>1?'VOS TALENTS':'VOTRE TALENT')+'</b>'+l.join(', ')+'. <a href="roster/index.html">Modifier</a>':'';
+ if(l.length&&!val('type')){var t=[].filter.call(f.elements.type,function(x){return x.value===TYPES[3]})[0];if(t)t.checked=true}}
+commande();addEventListener('pageshow',commande);
+/* arrivée depuis le roster : le formulaire est créé par ce script et la page s'allonge au chargement, on se recale dessus */
+if(location.hash==='#brief'){var va=function(){box.scrollIntoView({behavior:'instant',block:'start'})};va();addEventListener('load',function(){va();setTimeout(va,250)})}
 back.addEventListener('click',function(){show(step-1)});
 f.addEventListener('change',function(){if(msg.textContent)check(step)});
 f.addEventListener('submit',function(e){e.preventDefault();if(!check(step))return;if(step<3){show(step+1);return}
  var d={type:val('type'),company:val('company'),budget:val('budget'),deadline:val('deadline'),message:val('message'),email:val('email'),name:val('name'),website:val('website')};
+ var tal=choisis();if(tal.length)d.message='Talents choisis : '+tal.join(', ')+'\n\n'+d.message;
  go.disabled=true;msg.className='bf-msg info';msg.textContent='Envoi en cours…';
  /* sur hivingfood.fr : meme envoi que le site actuel (/api/brief envoie le mail). Ailleurs (maquette) : on ouvre le mail pre-rempli */
  if(location.protocol!=='file:'){
-  fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;box.classList.add('sent')}).catch(function(){go.disabled=false;msg.className='bf-msg';msg.textContent='L’envoi n’a pas marché, réessayez ou écrivez-nous à contact@hivingfood.fr.'});
+  fetch('/api/brief',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;box.classList.add('sent');try{localStorage.removeItem('hv-cmd')}catch(e){}}).catch(function(){go.disabled=false;msg.className='bf-msg';msg.textContent='L’envoi n’a pas marché, réessayez ou écrivez-nous à contact@hivingfood.fr.'});
  }else{
   var body='Type de demande : '+d.type+'\nMarque / société : '+d.company+'\nBudget indicatif : '+d.budget+'\nÉchéance : '+d.deadline+'\n\n'+d.message+'\n\n'+(d.name?d.name+'\n':'')+d.email;
   location.href='mailto:contact@hivingfood.fr?subject='+encodeURIComponent('Brief '+d.company+' · '+d.type)+'&body='+encodeURIComponent(body);
