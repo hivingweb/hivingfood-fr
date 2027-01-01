@@ -68,9 +68,11 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 
 /* la part tendue */
 .mz-f{position:absolute;inset:var(--mh) 0 0;z-index:6;overflow:hidden;visibility:hidden;color:#00363E;pointer-events:none}
-.mz-h{position:absolute;right:-2.5%;bottom:-8%;aspect-ratio:16/9;transform-origin:100% 100%;will-change:transform}
-.mz-h img{display:block;width:100%;height:100%;max-width:none;transform-origin:96% 100%;animation:mz-tend 2.6s ease-in-out infinite alternate}
-@keyframes mz-tend{from{transform:rotate(-.7deg)}to{transform:rotate(1.1deg)}}
+.mz-h{position:absolute;right:0;top:50%;translate:0 -50%;aspect-ratio:16/9;transform-origin:100% 60%;will-change:transform}
+.mz-tend{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%),linear-gradient(transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%) intersect,linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.mz-h.film .mz-tend{opacity:1}.mz-h.film img{opacity:0;animation:none}
+.mz-h img{display:block;width:100%;height:100%;max-width:none;transform-origin:100% 78%;animation:mz-tend 2.4s ease-in-out infinite alternate}
+@keyframes mz-tend{from{transform:none}to{transform:rotate(1.6deg)}}
 @media(prefers-reduced-motion:reduce){.mz-h img{animation:none}}
 .mz-f>div{position:absolute;left:40px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .mz-f h2{font-size:clamp(44px,min(5.5vw,12.6vh),118px)}
@@ -99,8 +101,8 @@ html:not(.nuit) body .top{background:#fff!important}
 .mz-g{left:14px;top:14px;font-size:clamp(48px,13.8vw,100px)}
 .mz-g small{margin-top:6px;font-size:13px}
 .mz-vp{top:9%;height:50%}
-.mz-h{right:0;bottom:-5%}
+.mz-h{right:0;top:auto;bottom:0;translate:none}
 .mz-f>div{left:20px;right:20px}
-.mz-f h2{font-size:clamp(36px,min(11.4vw,6.6vh),84px)}
+.mz-f h2{font-size:clamp(32px,min(10.7vw,6.6vh),84px);white-space:nowrap}
 .mz-f p{margin:14px 0 18px;font-size:16px}
 }

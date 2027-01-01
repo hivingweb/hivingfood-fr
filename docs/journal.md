@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : même espace entre toutes les parts de la pizza, mains du haut et du bas refaites (pouce de côté), la main tendue arrive par la droite (film `tendre-*.mp4`) et invite à visiter l’agence. Le film des mains manquait sur la version d’essai, les vidéos étant ignorées par `.gitignore` : les quatre petits films de `assets/mosaique/` (moins de 1 Mo) sont ajoutés avec `git add -f`. Le départ des mains se joue maintenant à chaque descente depuis le haut.
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : pizza de l’accueil en vraie 3D. Au premier défilement chacun repart avec sa part (petit film `assets/mosaique/partage-*.mp4`, une fois par visite, ne bloque jamais le défilement), l’écran devient vert, une main tend la part margherita, puis le vert se coupe en six pour le menu. Une tomate et un basilic en 3D tombent entre deux blocs. Anciennes images de parts retirées.
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : quelques ingrédients s’envolent de la pizza de l’accueil vers le titre, composés à la main, plus petits et plus transparents en s’éloignant (images `assets/mosaique/ing-*.webp`).
 - 2027-01-01 · Victor (avec Claude) · ESSAI, pas en ligne : l’accueil s’ouvre sur une pizza ronde (cinq parts tendues, la sixième pour la marque) à côté du titre « Hiving passe à table. », elle s’ouvre en rond sur le menu en photos. Textes du menu et de la fin réécrits.
