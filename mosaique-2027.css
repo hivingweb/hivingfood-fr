@@ -69,7 +69,7 @@ html.nuit .mz-bas{background:#fff;color:#00363E!important}
 .mz-k b{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:.42em;padding:.5em .75em .5em;background:#fff;color:#00363E;font-weight:800;font-size:clamp(20px,1.9vw,34px);letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
 .mz-k b svg.ch{width:.5em;height:.5em;transition:transform .25s}
 .mz-k[data-c=r] b{background:none;color:#fff}.mz-k[data-c=v] b{background:none}
-.mz-logo{position:absolute;left:0;right:0;margin:auto;top:12%;height:58%;fill:#fff;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mz-logo{position:absolute;inset:0;margin:auto;height:34%;fill:#fff;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.mz-k:hover img,.mz-k:hover .mz-logo{transform:scale(1.05)}.mz-k:hover b svg.ch,.mz-br:hover svg.ch{transform:translateX(5px)}}
 .mz-vol{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
 .mz-vol span{position:absolute;left:0;top:0;will-change:transform}

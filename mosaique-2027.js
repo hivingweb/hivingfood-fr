@@ -19,16 +19,15 @@
     ['tomate', .88, -2.08, .16, 20, .28], ['basilic', -.96, .95, .15, 205, .55], ['fraise', .74, -1.22, .2, 30, .85], ['tomate', -.3, -1.2, .25, -14, 1],
     ['basilic', -.87, -.98, .27, -30, 1], ['citron', .84, .96, .24, 14, 1], ['piment', .5, 1.19, .2, -20, .9]];
   var grains = [];
-  // le sommaire : une mosaïque, et des aliments posés par rapport aux cases : [nom, case, x, y dans la case, taille, rotation]
+  // le sommaire : une mosaïque, et des aliments posés par rapport aux cases : [nom, case, x, y dans la case, taille, rotation, opacité]
+  // jamais sur les photos, seulement dans le blanc autour du titre. Un seul gros, les autres s'effacent en s'éloignant
   // la taille est comptée en centièmes de la largeur (ordinateur) ou de la largeur d'une case double (téléphone)
   var cases = [].slice.call(mz.querySelectorAll('.mz-k')), bas = q('.mz-bas'), vol = q('.mz-vol'), plats = [], k;
   var VOL = [
-    ['croissant', 'x', .875, .24, 9.6, -14], ['macaron', 'x', .9, .8, 7.2, 8], ['cerises', 'x', .68, .76, 6.2, -12],
-    ['maki', 'h', .985, .17, 7, -14], ['cookie', 'h', .035, .66, 5.6, 10], ['glace', 't', .985, .24, 9, 16],
-    ['pasteque', 'g', .93, .82, 8, -12], ['donut', 'b', .6, .03, 8.4, 12], ['oeuf', 'r', .95, .1, 6.4, 14]];
+    ['croissant', 'x', .875, .56, 7.6, -14, 1], ['cerises', 'x', .735, .71, 4.6, -12, .85], ['macaron', 'x', .945, .2, 4, 14, .6],
+    ['cookie', 'x', .6, .85, 3, 10, .45], ['donut', 'x', .83, .9, 2.6, -16, .32]];
   var VOLTEL = [
-    ['croissant', 'x', .86, .3, 17, -14], ['donut', 'h', .98, .15, 14, 12], ['cerises', 'g', .87, .1, 12, -12],
-    ['avocat', 'b', .93, .36, 15, 14], ['oeuf', 'r', .91, .19, 11.5, 14], ['pasteque', 'v', .74, .4, 18, -12]];
+    ['croissant', 'x', .885, .3, 12.5, -14, 1], ['cerises', 'x', .735, .2, 7, -12, .6], ['macaron', 'x', .955, .1, 4.6, 14, .35]];
   for (k in PARTS) PARTS[k].el = q('[data-p="' + k + '"]');
 
   var c = function (a, b, t) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }, m = function (a, b, x) { return a + (b - a) * x; },
@@ -80,7 +79,7 @@
     plats = L.map(function (P, i) {
       var b = P[1] === 'x' ? tete : q('.mz-k[data-c=' + P[1] + ']'), s2 = vol.children[i], im = s2.firstChild, a = 'assets/mosaique/plat-' + P[0] + '.webp', z = P[4] / 100 * u3;
       if (im.getAttribute('src') !== a) im.src = a; im.style.animationDelay = -(i * 1.3 % 5) + 's'; im.style.animationDuration = 4.2 + i % 3 * 1.1 + 's'; s2.style.width = s2.style.height = z + 'px';
-      return { el: s2, x: b.offsetLeft + P[2] * b.offsetWidth, y: b.offsetTop + P[3] * b.offsetHeight, z: z, a: P[5], v: P[1] === 'x' ? .03 : .12 + i % 3 * .08, n: i };
+      return { el: s2, x: b.offsetLeft + P[2] * b.offsetWidth, y: b.offsetTop + P[3] * b.offsetHeight, z: z, a: P[5], o: P[6], cote: haute, n: i };
     });
   }
 
@@ -128,15 +127,15 @@
     champ.style.visibility = pz.style.visibility = txt.style.visibility = g >= 1 ? 'hidden' : '';
     vert.style.visibility = g > 0 && h < 1 ? 'visible' : 'hidden'; if (g > 0) quartier(g);
 
-    // le blanc s'ouvre sur le sommaire : les cases se dévoilent une à une, les aliments jaillissent d'en bas
+    // le blanc s'ouvre sur le sommaire : les cases se dévoilent une à une, les aliments jaillissent d'en bas, ou du côté sur téléphone pour ne pas passer sur les photos
     menu.style.visibility = h > 0 ? 'visible' : 'hidden'; if (!h) return; blanc(h);
     var w0 = out(c(0, .35, s)); tete.style.opacity = w0; tete.style.transform = 'translateY(' + (1 - w0) * 50 + 'px)';
     cases.forEach(function (b, i) { var p = io(c(i * .06, .42 + i * .06, s)), r = (1 - p) * 100 + '%', o = [0, 0, 0, 0]; o[i % 2 ? 0 : 2] = r; b.style.clipPath = p >= 1 ? 'none' : 'inset(' + o.join(' ') + ')'; b.style.setProperty('--z', m(1.25, 1, p)); });
     // puis, en descendant, ils partent un peu plus vite que la page
     var fuite = Math.max(0, ou() - (mz.offsetHeight - H) / H) * H;
     plats.forEach(function (P) {
-      var d = .22 + P.n * .035, e = out(c(d, d + .5, s)), x = m(W / 2 + (P.x - W / 2) * .55, P.x, e), y = m(H * 1.1, P.y, e) - fuite * P.v;
-      P.el.style.transform = 'translate3d(' + (x - P.z / 2) + 'px,' + (y - P.z / 2) + 'px,0) rotate(' + (P.a + (1 - e) * (P.n % 2 ? 160 : -160)) + 'deg)'; P.el.style.opacity = c(0, .15, e);
+      var d = .22 + P.n * .035, e = out(c(d, d + .5, s)), x = m(P.cote ? W * 1.15 : W / 2 + (P.x - W / 2) * .55, P.x, e), y = m(P.cote ? P.y : H * 1.1, P.y, e) - fuite * .03;
+      P.el.style.transform = 'translate3d(' + (x - P.z / 2) + 'px,' + (y - P.z / 2) + 'px,0) rotate(' + (P.a + (1 - e) * (P.n % 2 ? 160 : -160)) + 'deg)'; P.el.style.opacity = P.o * c(0, .15, e);
     });
   }
 
