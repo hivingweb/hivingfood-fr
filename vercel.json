@@ -54,13 +54,28 @@
       "permanent": true
     },
     {
+      "source": "/food/evenementiel.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/food/evenementiel",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/evenementiel/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/evenementiel",
-      "destination": "/food/evenementiel.html",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/evenementiel/",
-      "destination": "/food/evenementiel.html",
+      "destination": "/",
       "permanent": true
     },
     {

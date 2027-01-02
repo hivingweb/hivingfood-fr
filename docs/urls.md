@@ -9,7 +9,6 @@ Ne jamais casser une de ces adresses sans redirection dans `vercel.json` (voir C
 - https://www.hivingfood.fr/campagnes/
 - https://www.hivingfood.fr/studios.html
 - https://www.hivingfood.fr/carnet/
-- https://www.hivingfood.fr/food/evenementiel.html (page de l'ancien site gardée telle quelle : pas d'équivalent dans le nouveau site)
 - https://www.hivingfood.fr/expertises/
 - https://www.hivingfood.fr/expertises/gastronomie.html
 - https://www.hivingfood.fr/expertises/restaurant.html
@@ -71,7 +70,7 @@ Anciennes pages de l'import OVH (destinations mises à jour le 2026-12-07 pour �
 - /influenceurs-food → /roster/
 - /studio-food → /studios.html
 - /campagnes-influence-food → /campagnes/
-- /evenementiel → /food/evenementiel.html
+- /evenementiel, /evenementiel/index.html et /food/evenementiel.html → / (page retirée le 2027-01-02, pas de cas à montrer pour le moment)
 - /reserver/ → https://hivingstudio.fr/pages/devis.html (ancien module de réservation PHP non repris)
 
 Anciennes pages du site SËNSE (supprimées du dépôt le 2026-11-09) :
