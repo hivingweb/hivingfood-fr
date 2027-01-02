@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : les 15 pages talents, la page campagnes et les 28 campagnes reprennent celles du nouveau hiving.me. Un clic sur une campagne ouvre sa page, la vidéo joue dedans. Brief court sur chaque page talent, même envoi que l’accueil. Mentions légales, confidentialité et page introuvable dans le même style, textes légaux inchangés. Adresses, titres et descriptions inchangés.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : nouvelle page roster, « Quinze talents. Faites votre casting. ». Le + ajoute au brief, la photo ouvre la page du talent, plus de petite fenêtre. Ordre tiré au sort à chaque visite. Barre du haut, boutons et bas de page communs dans `pages-2027.css`.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la boîte du brief se referme plus doucement et le scooter part plus tôt.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : après l’envoi du brief les mains s’en vont, la boîte se ferme et saute sur le scooter. Plus d’air sur l’accueil et autour du brief, rond et carton plus petits, mêmes marges à gauche et à droite.

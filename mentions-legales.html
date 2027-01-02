@@ -12,68 +12,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-:root{--petrol:#00363E;--petrol2:#0B4650;--lime:#C6EE8B;--paper:#F6F3EC;--paper2:#EFEAE0;--mute:#5A6383;--line:rgba(0,54,62,.14)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-html,body{margin:0;background:var(--paper);color:var(--petrol);font-family:Poppins,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
-.skip-link{position:absolute;left:-9999px}
-.skip-link:focus{left:16px;top:16px;z-index:100;background:var(--lime);padding:10px 14px;border-radius:999px;font-weight:700}
-.top{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(20px,3vw);background:rgba(246,243,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:7px;text-decoration:none}
-.logo img{height:22px;width:auto;display:block}
-.logo img+img{height:19px}
-.top nav{display:flex;gap:22px;font-size:11px;font-weight:800;letter-spacing:.16em}
-.top nav a{text-decoration:none;opacity:.75}
-.top nav a:hover{opacity:1}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-size:11px;font-weight:800;letter-spacing:.18em;white-space:nowrap;text-decoration:none;color:var(--petrol)}
-.pill.lime{background:var(--lime);border-color:var(--lime)}
-.legal{max-width:860px;margin:0 auto;padding:clamp(110px,15vh,140px) max(20px,3vw) 20px}
-.legal-back{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;border:2px solid rgba(0,54,62,.3);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--petrol);margin-bottom:28px;transition:background .25s,border-color .25s}
-.legal-back:hover{background:var(--lime);border-color:var(--lime)}
-.legal h1{margin:0 0 14px;font-size:clamp(34px,6vw,62px);font-weight:800;line-height:1.02;letter-spacing:-.035em;text-transform:uppercase}
-.legal h1 em{font-style:normal;display:inline-block;background:var(--lime);padding:0 .16em;transform:rotate(-1.5deg)}
-.legal .legal-subtitle{margin:0 0 44px;padding-bottom:26px;border-bottom:1px dashed rgba(0,54,62,.25);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.legal h2{margin:46px 0 14px;font-size:clamp(19px,2.4vw,23px);font-weight:800;line-height:1.2;letter-spacing:-.015em}
-.legal h3{margin:24px 0 8px;font-size:16px;font-weight:700}
-.legal p{margin:0 0 14px;font-size:15px;line-height:1.75;color:#24474D}
-.legal p strong{color:var(--petrol);font-weight:700}
-.legal ul{list-style:none;padding:0;margin:0 0 16px}
-.legal ul li{position:relative;padding-left:22px;font-size:15px;line-height:1.75;color:#24474D}
-.legal ul li::before{content:'';position:absolute;left:0;top:.8em;width:10px;height:3px;border-radius:2px;background:var(--lime);box-shadow:0 0 0 1px rgba(0,54,62,.12)}
-.legal a:not(.legal-back){font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:3px;text-underline-offset:4px}
-.foot{max-width:860px;margin:50px auto 0;padding:26px max(20px,3vw) 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
-.foot a{text-decoration:none}
-.foot a:hover{text-decoration:underline}
-@media (max-width:720px){.top nav{display:none}.legal .legal-subtitle{margin-bottom:34px}}
-html.nuit .legal p,html.nuit .legal ul li{color:#D5DEEC}
-html.nuit .legal p strong,html.nuit .legal h1,html.nuit .legal h2,html.nuit .legal h3{color:#fff}
-html.nuit .legal h1 em{color:#0B1626}
-html.nuit .legal-back{color:#fff;border-color:rgba(255,255,255,.3)}
-html.nuit .legal-back:hover{color:#0B1626}
-html.nuit .legal .legal-subtitle{border-color:rgba(255,255,255,.22);color:#A9B8D0}
-html.nuit .legal ul li::before{box-shadow:none}
-</style>
 <link rel="stylesheet" href="/nuit.css?v=8">
 <script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
+<link rel="stylesheet" href="/pages-2027.css?v=1">
+<link rel="stylesheet" href="/fiches-2027.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
-<header class="top">
- <a class="logo" href="/" aria-label="Hiving Food"><img src="/logo-hiving.png" alt="hiving"><img src="/logo-food.png" alt="food"></a>
- <nav><a href="/roster/index.html">LE ROSTER</a><a href="/campagnes/index.html">LES CAMPAGNES</a><a href="/carnet/index.html">LE CARNET</a></nav>
- <a class="pill lime" href="/index.html#fin">CONTACT</a>
+<header class="top" id="top">
+ <a class="logo" href="/index.html" aria-label="Hiving Food"><img src="/logo-hiving.png" alt="hiving"><img src="/logo-food.png" alt="food"></a>
+ <nav><a href="/roster/index.html">Le roster</a><a href="/campagnes/index.html">Les campagnes</a><a href="/carnet/index.html">Le carnet</a></nav>
+ <a class="pill" href="/index.html#brief">Contact</a>
 </header>
-
-    <main id="contenu" class="legal">
-        <a href="/" class="legal-back">&larr; Retour</a>
-        <h1>Mentions <em>Legales</em></h1>
-        <p class="legal-subtitle">Site : www.hivingfood.fr</p>
-
-        <h2>1. Presentation du site</h2>
-        <p>En vertu de l'article 6 de la loi n&deg;2004-575 du 21 juin 2004 pour la confiance dans l'economie numerique, il est precise aux utilisateurs du site www.hivingfood.fr l'identite des differents intervenants dans le cadre de sa realisation et de son suivi.</p>
+<main id="contenu" class="h7">
+<section class="zlo"><h1>Mentions <mark>légales.</mark></h1><div><p>Site : www.hivingfood.fr</p><nav aria-label="Pages légales"><a href="/mentions-legales.html" class="on" aria-current="page">Mentions légales</a><a href="/politique-confidentialite.html">Confidentialité</a></nav></div></section>
+<div class="zll"><section><h2><i>1</i><span>Presentation du site</span></h2><div><p>En vertu de l'article 6 de la loi n&deg;2004-575 du 21 juin 2004 pour la confiance dans l'economie numerique, il est precise aux utilisateurs du site www.hivingfood.fr l'identite des differents intervenants dans le cadre de sa realisation et de son suivi.</p>
 
         <p><strong>Editeur du site</strong><br>
         HIVING FOOD SAS au capital de 5 000 &euro;<br>
@@ -100,15 +53,11 @@ html.nuit .legal ul li::before{box-shadow:none}
         Vercel Inc.<br>
         440 N Barranca Ave #4133<br>
         Covina, CA 91723 &mdash; &Eacute;tats-Unis<br>
-        <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a></p>
-
-        <h2>2. Conditions generales d'utilisation du site</h2>
-        <p>L'utilisation du site www.hivingfood.fr implique l'acceptation pleine et entiere des conditions generales d'utilisation decrites ci-apres.</p>
+        <a href="https://vercel.com" target="_blank" rel="noopener">vercel.com</a></p></div></section>
+<section><h2><i>2</i><span>Conditions generales d'utilisation du site</span></h2><div><p>L'utilisation du site www.hivingfood.fr implique l'acceptation pleine et entiere des conditions generales d'utilisation decrites ci-apres.</p>
         <p>Ces conditions d'utilisation peuvent etre modifiees ou completees a tout moment. Les utilisateurs du site sont donc invites a les consulter regulierement.</p>
-        <p>Le site est normalement accessible a tout moment aux utilisateurs. Une interruption pour maintenance technique peut toutefois etre decidee par HIVING FOOD, qui s'efforcera de communiquer prealablement les dates et heures d'intervention.</p>
-
-        <h2>3. Description des services fournis</h2>
-        <p>Le site www.hivingfood.fr a pour objet de presenter les activites de la societe HIVING FOOD, notamment :</p>
+        <p>Le site est normalement accessible a tout moment aux utilisateurs. Une interruption pour maintenance technique peut toutefois etre decidee par HIVING FOOD, qui s'efforcera de communiquer prealablement les dates et heures d'intervention.</p></div></section>
+<section><h2><i>3</i><span>Description des services fournis</span></h2><div><p>Le site www.hivingfood.fr a pour objet de presenter les activites de la societe HIVING FOOD, notamment :</p>
         <ul>
             <li>Production de contenus digitaux</li>
             <li>Influence marketing</li>
@@ -118,15 +67,11 @@ html.nuit .legal ul li::before{box-shadow:none}
             <li>Production audiovisuelle et digitale</li>
         </ul>
         <p>HIVING FOOD s'efforce de fournir sur le site des informations aussi precises que possible. Toutefois, la societe ne pourra etre tenue responsable des omissions, inexactitudes ou carences dans la mise a jour.</p>
-        <p>Les informations presentes sur le site sont donnees a titre indicatif et sont susceptibles d'evoluer.</p>
-
-        <h2>4. Limitations techniques</h2>
-        <p>Le site utilise differentes technologies web (HTML, CSS, JavaScript).</p>
+        <p>Les informations presentes sur le site sont donnees a titre indicatif et sont susceptibles d'evoluer.</p></div></section>
+<section><h2><i>4</i><span>Limitations techniques</span></h2><div><p>Le site utilise differentes technologies web (HTML, CSS, JavaScript).</p>
         <p>L'utilisateur s'engage a acceder au site avec un materiel recent, ne contenant pas de virus et avec un navigateur mis a jour.</p>
-        <p>HIVING FOOD ne pourra etre tenue responsable de dommages materiels lies a l'utilisation du site.</p>
-
-        <h2>5. Propriete intellectuelle</h2>
-        <p>HIVING FOOD est proprietaire des droits de propriete intellectuelle ou detient les droits d'usage sur tous les elements accessibles sur le site, notamment :</p>
+        <p>HIVING FOOD ne pourra etre tenue responsable de dommages materiels lies a l'utilisation du site.</p></div></section>
+<section><h2><i>5</i><span>Propriete intellectuelle</span></h2><div><p>HIVING FOOD est proprietaire des droits de propriete intellectuelle ou detient les droits d'usage sur tous les elements accessibles sur le site, notamment :</p>
         <ul>
             <li>Textes</li>
             <li>Images</li>
@@ -138,10 +83,8 @@ html.nuit .legal ul li::before{box-shadow:none}
             <li>Logiciels</li>
         </ul>
         <p>Toute reproduction, representation, modification, publication ou adaptation de tout ou partie du site, quel que soit le moyen ou le procede utilise, est interdite sans autorisation ecrite prealable de HIVING FOOD.</p>
-        <p>Toute exploitation non autorisee du site sera consideree comme constitutive d'une contrefacon et poursuivie conformement aux articles L.335-2 et suivants du Code de la propriete intellectuelle.</p>
-
-        <h2>6. Limitations de responsabilite</h2>
-        <p>HIVING FOOD ne pourra etre tenue responsable des dommages directs ou indirects causes au materiel de l'utilisateur lors de l'acces au site.</p>
+        <p>Toute exploitation non autorisee du site sera consideree comme constitutive d'une contrefacon et poursuivie conformement aux articles L.335-2 et suivants du Code de la propriete intellectuelle.</p></div></section>
+<section><h2><i>6</i><span>Limitations de responsabilite</span></h2><div><p>HIVING FOOD ne pourra etre tenue responsable des dommages directs ou indirects causes au materiel de l'utilisateur lors de l'acces au site.</p>
         <p>HIVING FOOD decline egalement toute responsabilite concernant :</p>
         <ul>
             <li>L'utilisation faite des informations presentes sur le site</li>
@@ -150,10 +93,8 @@ html.nuit .legal ul li::before{box-shadow:none}
             <li>La perte de donnees ou de marche liee a l'utilisation du site</li>
         </ul>
         <p>Des espaces interactifs (formulaire de contact, email, etc.) peuvent etre proposes aux utilisateurs.</p>
-        <p>HIVING FOOD se reserve le droit de supprimer tout contenu contraire a la legislation francaise, notamment les messages racistes, diffamatoires, injurieux, illegaux ou pornographiques.</p>
-
-        <h2>7. Protection des donnees personnelles</h2>
-        <p>Les informations personnelles pouvant etre collectees sur le site www.hivingfood.fr sont utilisees uniquement dans le cadre des relations commerciales et professionnelles avec HIVING FOOD.</p>
+        <p>HIVING FOOD se reserve le droit de supprimer tout contenu contraire a la legislation francaise, notamment les messages racistes, diffamatoires, injurieux, illegaux ou pornographiques.</p></div></section>
+<section><h2><i>7</i><span>Protection des donnees personnelles</span></h2><div><p>Les informations personnelles pouvant etre collectees sur le site www.hivingfood.fr sont utilisees uniquement dans le cadre des relations commerciales et professionnelles avec HIVING FOOD.</p>
         <p>Conformement au Reglement General sur la Protection des Donnees (RGPD) et a la loi Informatique et Libertes, l'utilisateur dispose des droits suivants :</p>
         <ul>
             <li>Droit d'acces</li>
@@ -163,18 +104,20 @@ html.nuit .legal ul li::before{box-shadow:none}
             <li>Droit a la limitation du traitement</li>
         </ul>
         <p>Pour exercer ces droits, l'utilisateur peut contacter : <a href="mailto:contact@hivingfood.fr">contact@hivingfood.fr</a></p>
-        <p>Les donnees collectees ne sont en aucun cas revendues a des tiers.</p>
-
-        <h2>8. Cookies</h2>
-        <p>Le site www.hivingfood.fr peut utiliser des cookies afin d'ameliorer l'experience utilisateur et realiser des statistiques de navigation.</p>
-        <p>L'utilisateur peut a tout moment configurer son navigateur afin de refuser les cookies.</p>
-
-        <h2>9. Droit applicable</h2>
-        <p>Tout litige en relation avec l'utilisation du site www.hivingfood.fr est soumis au droit francais.</p>
-        <p>Il est fait attribution exclusive de juridiction aux tribunaux competents de Nanterre.</p>
-    </main>
-
-<footer class="foot"><span>© 2026 Hiving. Tous droits réservés.</span><span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/politique-confidentialite.html">Politique de confidentialité</a> · <a href="#" data-hf-consent-open>Gérer mes cookies</a></span></footer>
+        <p>Les donnees collectees ne sont en aucun cas revendues a des tiers.</p></div></section>
+<section><h2><i>8</i><span>Cookies</span></h2><div><p>Le site www.hivingfood.fr peut utiliser des cookies afin d'ameliorer l'experience utilisateur et realiser des statistiques de navigation.</p>
+        <p>L'utilisateur peut a tout moment configurer son navigateur afin de refuser les cookies.</p></div></section>
+<section><h2><i>9</i><span>Droit applicable</span></h2><div><p>Tout litige en relation avec l'utilisation du site www.hivingfood.fr est soumis au droit francais.</p>
+        <p>Il est fait attribution exclusive de juridiction aux tribunaux competents de Nanterre.</p></div></section></div>
+</main>
+<footer class="f27" id="foot">
+<div class="f1">
+<div><span>4-10 rue Mozart, 92110 Clichy</span><a href="mailto:contact@hivingfood.fr">contact@hivingfood.fr</a><a href="tel:+33188479806">01 88 47 98 06</a></div>
+<div><a href="/roster/index.html">Talents</a><a href="/campagnes/index.html">Campagnes</a><a href="/studios.html">Cuisines</a><a href="https://hiving.me" target="_blank" rel="noopener">Hiving</a><a href="https://sense.contact" target="_blank" rel="noopener">Sënse</a></div>
+<div><a href="/carnet/index.html">Le carnet</a><a href="/expertises/index.html">Nos expertises</a><a href="/expertises/glossaire.html">Le glossaire</a></div>
+<div><a href="https://www.instagram.com/hivingfood/" target="_blank" rel="noopener">Instagram</a><a href="https://fr.linkedin.com/company/hivingfr" target="_blank" rel="noopener">LinkedIn</a><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Confidentialité</a><button type="button" data-hf-consent-open>Gérer mes cookies</button></div></div>
+<img class="f2" src="/grp/hiving-blanc-grand.webp" width="1600" height="516" alt="" loading="lazy">
+</footer>
 <script id="acc">/* titres en capitales avec accents ou cedille, un peu plus d air entre les lignes pour que rien ne se touche */(function(){function run(){document.querySelectorAll("h1,h2,h3").forEach(function(e){var c=getComputedStyle(e);if(c.textTransform!=="uppercase")return;if(!/[àâäéèêëîïôöùûüçœ]/i.test(e.textContent))return;var fs=parseFloat(c.fontSize),lh=parseFloat(c.lineHeight);if(lh/fs<1.02)e.style.lineHeight="1.02"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();</script>
 <style id="chv-css">svg.chv{position:static!important;display:inline-block!important;width:1em!important;height:1em!important;margin:0!important;vertical-align:-.15em;fill:none!important;stroke:currentColor!important;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:none!important;flex:none;overflow:visible}svg.chv path{fill:none!important;stroke:currentColor!important;stroke-width:2.6!important;stroke-dasharray:none!important}</style>
 <script id="chv">
