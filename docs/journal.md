@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : le bloc des cuisines de l'accueil parle clairement de location, « Deux cuisines à louer. », bouton « Réserver une cuisine » vers la réservation, « Louer le Studio Pro » et « Louer le Studio Famille » sur les photos, et les quatre usages dessous.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : nouveau bloc « Deux cuisines, une adresse. » après les campagnes de l'accueil, Studio Pro et Studio Famille côte à côte, vers la page studios. L'ancienne page du studio dans le parcours du burger est masquée, ses liens mènent au nouveau bloc.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : sommaire et talents de l'accueil, plus de filet de photo visible sous les étiquettes blanches, quel que soit le zoom.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : talents et campagnes de l'accueil, le texte se rapproche des photos et des vidéos, même petit écart partout, l'ensemble centré dans l'écran.

@@ -59,11 +59,15 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#fff;--
 @keyframes ac-file{to{transform:translateX(-100%)}}
 
 /* les deux cuisines, côte à côte et à la même taille */
-.ac-c{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,.84vw,20px);height:min(37vw,max(280px,100vh - 350px));margin:0 var(--m)}
+.ac-c{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,.84vw,20px);height:min(33vw,max(240px,100vh - 425px));margin:0 var(--m)}
 .ac-c a{position:relative;display:block;min-height:0;background:#DCE7E0}
 .ac-c img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .ac-c span{position:absolute;left:-1px;bottom:-1px;padding:.75em 1.15em .8em;background:#fff;color:#5A6383;font-weight:500;font-size:clamp(14px,1.05vw,20px);line-height:1.35;letter-spacing:-.02em}
 .ac-c b{display:flex;align-items:center;gap:.4em;font-weight:800;font-size:1.3em;letter-spacing:-.045em;color:#00363E}
+/* à quoi elles servent, aligné sur les bords des photos */
+.ac-u{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,.84vw,20px);margin:0 var(--m);padding:0;list-style:none}
+.ac-u li{color:var(--gris);font-weight:500;font-size:clamp(13px,1.02vw,19px);line-height:1.4;letter-spacing:-.01em}
+.ac-u b{display:block;font-weight:800;font-size:1.25em;letter-spacing:-.04em;color:var(--ink)}
 @media(hover:hover){.ac-c a:hover img{transform:scale(1.03)}.ac-c a:hover svg.ch{transform:translateX(4px)}}
 /* l'ancienne page du studio, plus bas, ferait doublon */
 #p-studio{display:none!important}
@@ -85,11 +89,12 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#fff;--
 }
 @media(max-width:800px){
 .ac-cu{--t:clamp(21px,6.7vw,54px)}
-.ac-c{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:clamp(250px,var(--ecran) - 250px,150vw)}
+.ac-c{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:clamp(230px,var(--ecran) - 375px,140vw)}
+.ac-u{grid-template-columns:1fr 1fr;gap:12px 16px}.ac-u li{font-size:12.5px;line-height:1.35}
 }
 /* petit téléphone : quatre talents, et le carré vert devient une bande, pour tenir dans l'écran */
 @media(max-width:800px) and (max-height:740px){
-.ac-c span{padding:.55em .9em .6em;font-size:12px}
+.ac-c{height:clamp(220px,var(--ecran) - 245px,150vw)}.ac-c span{padding:.55em .9em .6em;font-size:12px}.ac-u{display:none}
 .ac-r{--h:clamp(140px,(var(--ecran) - 248px)/2,var(--l)*.805)}
 .ac-r>div:nth-child(5){height:56px}.ac-r>div:nth-child(5) a:first-child,.ac-r>div:not(:nth-child(5)) a:last-child{display:none}
 .ac-tt strong{top:0;display:flex;align-items:center;gap:.35em;padding:0 .8em}
