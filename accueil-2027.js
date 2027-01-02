@@ -15,6 +15,8 @@
       r.scrollTo({ left: bord.reduce(function (p, x) { return Math.abs(x - vise) < Math.abs(p - vise) ? x : p; }), behavior: calme ? 'auto' : 'smooth' });
     }); });
     r.addEventListener('scroll', etat, { passive: true }); addEventListener('resize', etat); addEventListener('load', etat); etat();
+    // les portraits se chargent bien avant d'arriver à l'écran
+    var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); [].forEach.call(r.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); }, { rootMargin: '150% 0px' }); pres.observe(s);
     // à la souris, on attrape la bande
     r.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; x = e.clientX; d0 = r.scrollLeft; bouge = 0; });
     addEventListener('pointermove', function (e) { if (x === null) return; bouge = Math.max(bouge, Math.abs(e.clientX - x)); if (bouge > 5) { r.classList.add('tire'); r.scrollLeft = d0 - (e.clientX - x); } });

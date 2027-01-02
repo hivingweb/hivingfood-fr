@@ -83,14 +83,14 @@
   }
 
   // où on en est : 0 la pizza, 1 le film, 2 le vert puis le blanc, 3 le sommaire. g : le vert, h : le blanc, s : le sommaire
-  var etape = 0, g = 0, h = 0, s = 0, pa = 0, arrive = 9, t0 = null, depuis = 0, pret = false, avant = 0, attend = 0, tourne = false, FILM = 2.1, QUITTE = 1.38;
+  var etape = 0, g = 0, h = 0, s = 0, pa = 0, arrive = 9, t0 = null, depuis = 0, pret = false, avant = 0, attend = 0, tourne = false, sans = false, dep = 0, FILM = 2.1, QUITTE = .75;
   var ou = function () { return (scrollY - haut) / H; }; // combien d'écrans on a descendus
   function versVert() { etape = 2; }
   function lance(n) {
     if (calme || ou() > QUITTE) { arrive = 9; return versVert(); }
-    if (!attend) attend = n; if (arrive < 1.5) return; if (!pret && n - attend < 2500) return; attend = 0; arrive = 9; if (!pret) return versVert();
-    etape = 1; depuis = n;
-    film.playbackRate = tel ? 1.2 : 1; var j = film.play(); if (j && j.catch) j.catch(versVert);
+    if (!attend) attend = n; if (arrive < 1.5) return; if (!pret && n - attend < 250) return; attend = 0; arrive = 9; etape = 1; depuis = n;
+    sans = !pret; if (sans) return; // le film n'est pas là : les parts s'en vont toutes seules, la pizza ne reste jamais figée
+    film.playbackRate = tel ? 1.2 : 1; var j = film.play(); if (j && j.catch) j.catch(function () { sans = true; });
   }
   function range() { film.pause(); film.style.opacity = 0; try { film.currentTime = 0; } catch (e) {} }
 
@@ -99,11 +99,15 @@
     if (calme) { etape = veut ? 3 : 0; g = h = s = pa = veut ? 1 : 0; dessine(); return false; }
     if (veut && etape === 0) lance(n); else if (!veut) attend = 0;
     if (etape === 1) {
-      if (film.currentTime > 0) film.style.opacity = 1;
-      if (!veut) { range(); etape = 0; }
-      else if (S > QUITTE || film.ended || film.currentTime >= FILM || n - depuis > 3600 || (n - depuis > 500 && !film.currentTime)) versVert();
+      if (!sans && n - depuis > 500 && !film.currentTime) { sans = true; film.pause(); }
+      if (!sans && film.currentTime > 0) { film.style.opacity = 1; film.playbackRate = Math.min(2.4, (tel ? 1.2 : 1) + Math.max(0, S - .1) * 2.6); } // plus on descend vite, plus le film va vite
+      if (sans) dep = vers(dep, 1, dt / (.9 - Math.min(.4, S * .5)));
+      if (!veut) { range(); etape = 0; dep = 0; }
+      else if (S > QUITTE || n - depuis > 3600 || (sans ? dep >= .8 : film.ended || film.currentTime >= FILM)) versVert();
     }
+    if (veut) dt *= 1 + Math.min(1.1, Math.max(0, S - .45) * 2.2); // qui descend vite voit tout s'enchaîner plus vite
     if (etape >= 2) {
+      if (sans && dep < 1 && veut) dep = vers(dep, 1, dt / .7); if (g === 1 || !veut) dep = 0;
       if (veut) { g = vers(g, 1, dt / .55); if (g === 1) { etape = 3; if (film.style.opacity === '1') range(); } }
       else { if (film.style.opacity === '1') range(); if (h < .35) g = vers(g, 0, dt / .4); if (g === 0) etape = 0; }
     }
@@ -118,7 +122,7 @@
 
   function dessine() {
     var k;
-    for (k in PARTS) { var P = PARTS[k], d = P[1], z = (1 - rebond(c(.1 + d, .95 + d, arrive))) * 480 * D / 940, a = P[0] * Math.PI / 180; P.el.style.transform = 'translate3d(' + Math.sin(a) * z + 'px,' + -Math.cos(a) * z + 'px,0)'; }
+    for (k in PARTS) { var P = PARTS[k], d = P[1], z = (1 - rebond(c(.1 + d, .95 + d, arrive))) * 480 * D / 940 + Math.pow(c(P[1] * .7, P[1] * .7 + .66, dep), 2.2) * Math.max(W, H) * .9, a = P[0] * Math.PI / 180; P.el.style.transform = 'translate3d(' + Math.sin(a) * z + 'px,' + -Math.cos(a) * z + 'px,0)'; }
     q('.mz-p .mz-v').style.opacity = c(1.3, 1.65, arrive);
     // les ingrédients sont lancés depuis la pizza, puis emportés par le mouvement
     var part = Math.pow(pa, 1.5);
@@ -159,14 +163,14 @@
     var go = function () { if (go.ok) return; go.ok = true; requestAnimationFrame(joue); };
     Promise.all(Object.keys(PARTS).map(function (k) { var i = PARTS[k].el; return i.decode ? i.decode().catch(function () {}) : 0; })).then(go); setTimeout(go, 2000);
   }
-  // le film se charge après la page, et seulement s'il va servir
+  // le film se charge tout de suite, pour être prêt au premier défilement
   function charge() {
     if (calme || charge.ok) return; charge.ok = true; film.src = 'assets/mosaique/' + (tel ? 'partage-720' : 'partage-1080') + '.mp4?v=2'; film.muted = true;
-    var j = film.play(), fini = function () { if (etape !== 1) { film.pause(); try { film.currentTime = 0; } catch (e) {} } pret = true; }; if (j && j.then) j.then(fini, function () {}); else film.addEventListener('canplay', fini, { once: true });
+    var j = film.play(), fini = function () { if (etape !== 1) { film.pause(); try { film.currentTime = 0; } catch (e) {} } pret = true; }; if (j && j.then) j.then(fini, function () { if (film.readyState > 2) fini(); else film.addEventListener('canplay', fini, { once: true }); }); else film.addEventListener('canplay', fini, { once: true });
   }
   // « Descendez » emmène juste après le sommaire
   bas.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: haut + mz.offsetHeight - T, behavior: calme ? 'auto' : 'smooth' }); });
   tout();
-  addEventListener('scroll', reveille, { passive: true }); addEventListener('resize', tout); addEventListener('load', function () { tout(); charge(); setTimeout(chutes, 1500); }); if (document.readyState === 'complete') charge();
+  addEventListener('scroll', reveille, { passive: true }); addEventListener('resize', tout); addEventListener('load', function () { tout(); setTimeout(chutes, 1500); }); charge();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(tout);
 })();

@@ -1,7 +1,7 @@
 /* Accueil 2027 : la pizza ronde à partager (essai).
    Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. chacun repart avec sa part, l'écran devient vert puis blanc   3. le site commence avec le sommaire.
    Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène. */
-.mz{position:relative;z-index:7;overflow-anchor:none;height:240vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
+.mz{position:relative;z-index:7;overflow-anchor:none;height:220vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
 html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
 .mz *{box-sizing:border-box}
 .mz-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink);background:var(--bg)}
@@ -95,7 +95,7 @@ html:not(.nuit) body .top{background:#fff!important}
 @media(min-width:801px){html body .top{padding-left:40px!important;padding-right:40px!important}}
 
 @media(max-width:800px){
-.mz{height:240vh;height:240svh;--mh:64px}
+.mz{height:220vh;height:220svh;--mh:64px}
 .mz-t{left:20px;right:20px;width:auto;bottom:auto;padding-top:clamp(20px,4vh,48px);display:block}
 .mz-t h1{font-size:clamp(50px,min(15.6vw,9.4vh),110px)}
 .mz-t p{margin-top:16px;font-size:clamp(15px,2.2vw,20px)}

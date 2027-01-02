@@ -279,7 +279,7 @@
       "permanent": false
     },
     {
-      "source": "/:file(.*\\.(?:mp4|webm|glb))",
+      "source": "/:file((?!assets/).*\\.(?:mp4|webm|glb))",
       "destination": "https://xy8wkkceax6fodpg.public.blob.vercel-storage.com/hivingfood-fr/:file",
       "permanent": false
     }
