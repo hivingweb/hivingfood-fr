@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : fiches talents, photo en portrait (4/5) au lieu de large, bloc du haut centré avec plus d’air sur les côtés.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : filtres enlevés de la page campagnes ; bouton de retour refait en pastille simple, dans un seul fichier (retour-2027.js) pour toutes les pages, absent des pages du menu.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : page Cuisines refaite (studios.html, cuisines-2027.css), les deux cuisines face à face, puis un écran chacune. Adresse, tarifs, lien de devis et guide inchangés.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : menu du haut repris du nouveau hiving.me sur les 59 pages à barre blanche (menu-2027.css et menu-2027.js), avec un vrai menu sur téléphone. Lien Cuisines ajouté, vers studios.html. Titre du roster « Faites votre commande. ».

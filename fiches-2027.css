@@ -647,3 +647,8 @@
 .h7 .hk{display:block}
 .h7 .hk_{flex-direction:row;align-items:flex-end;gap:30px}
 @media(max-width:800px){.h7 .hk_{display:block}.h7 .hk_ p{margin-bottom:0}}
+
+/* fiches talents : la photo en portrait comme dans les présentations, jamais rognée en largeur, et l'ensemble centré avec le même air des deux côtés */
+@media(min-width:801px){.h7 .t1{--hp:min(calc(100svh - var(--hd) - 112*var(--p)),calc(690*var(--p)));grid-template-rows:var(--hp);grid-template-columns:calc(var(--hp)*.8) calc(176*var(--p)) minmax(0,calc(770*var(--p)));justify-content:center;padding:0 calc(40*var(--p))}
+.h7 .tt{padding-right:0}}
+@media(max-width:800px){.h7 .t1{padding:20px 20px 44px}.h7 .t1 .p:first-child{height:auto;aspect-ratio:4/5}.h7 .tt{padding:28px 0 0}}
