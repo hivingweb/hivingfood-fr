@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la méthode devient une phrase en bande compacte vert clair, « Vous avez l’idée, on a le talent, on tourne et ça parle de vous. », sur le modèle de hiving.me. Les pages du burger brief, talents, idée, fraîcheur et diffusion sont masquées, leurs liens mènent aux nouveaux blocs. Reste la page des résultats.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : l'accueil reprend le rythme de couleurs de hiving.me, talents sur vert gris, campagnes en bleu pétrole avec bouton vert clair, cuisines sur blanc avec le nom des studios surligné.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : le bloc des cuisines de l'accueil devient « Louez la cuisine, tournez ce que vous voulez. », texte et bouton « Réserver une cuisine » à gauche, les deux studios en grand à droite. Les quatre usages sous les photos sont retirés.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : le bloc des cuisines de l'accueil parle clairement de location, « Deux cuisines à louer. », bouton « Réserver une cuisine » vers la réservation, « Louer le Studio Pro » et « Louer le Studio Famille » sur les photos, et les quatre usages dessous.

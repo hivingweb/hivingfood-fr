@@ -36,8 +36,8 @@
     var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); [].forEach.call(r.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); }, { rootMargin: '150% 0px' }); pres.observe(r);
   })();
 
-  // les liens vers l'ancienne page du studio mènent au nouveau bloc des cuisines
-  addEventListener('load', function () { [].forEach.call(document.querySelectorAll('a[href="#p-studio"]'), function (a) { a.setAttribute('href', '#cuisines'); }); });
+  // les liens vers les anciennes pages du burger mènent aux nouveaux blocs
+  addEventListener('load', function () { var V = { brief: 'methode', idee: 'methode', fraicheur: 'methode', diffusion: 'methode', talents: 'talents', studio: 'cuisines' }; [].forEach.call(document.querySelectorAll('a[href^="#p-"]'), function (a) { var v = V[a.getAttribute('href').slice(3)]; if (v) a.setAttribute('href', '#' + v); }); });
 
   // quand on s'arrête entre deux blocs, la page se pose doucement sur le plus proche (ordinateur seulement, et un coup de molette reprend la main)
   (function () {
