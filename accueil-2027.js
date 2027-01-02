@@ -36,6 +36,18 @@
     var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); [].forEach.call(r.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); }, { rootMargin: '150% 0px' }); pres.observe(r);
   })();
 
+  // quand on s'arrête entre deux blocs, la page se pose doucement sur le plus proche (ordinateur seulement, et un coup de molette reprend la main)
+  (function () {
+    var B = document.querySelectorAll('.ac'), barre = document.getElementById('top'), t = 0, appui = false; if (calme || !B.length || !matchMedia('(hover:hover) and (min-width:801px)').matches) return;
+    function pose() {
+      var l = window.hvLenis, T = barre ? barre.offsetHeight : 84, H = innerHeight - T, mieux = null, lequel = 0; if (!l || appui || document.body.style.overflow === 'hidden') return;
+      [].forEach.call(B, function (b, i) { var d = b.getBoundingClientRect().top - T; if (b.offsetHeight < H * 1.08 && (mieux === null || Math.abs(d) < Math.abs(mieux))) { mieux = d; lequel = i; } });
+      if (mieux !== null && Math.abs(mieux) > 2 && Math.abs(mieux) < H * (lequel === 0 && mieux > 0 || lequel === B.length - 1 && mieux < 0 ? .3 : .52)) l.scrollTo(scrollY + mieux, { duration: .75 });
+    }
+    addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(pose, 170); }, { passive: true });
+    addEventListener('pointerdown', function () { appui = true; }); addEventListener('pointerup', function () { appui = false; });
+  })();
+
   // les campagnes
   (function () {
     var s = document.querySelector('.ac-ca'); if (!s) return;
