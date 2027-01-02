@@ -9,7 +9,11 @@
     var s = document.querySelector('.ac-ta'); if (!s) return;
     var r = s.querySelector('.ac-r'), f = s.querySelectorAll('.ac-f'), x = null, d0 = 0, bouge = 0;
     function etat() { f[0].disabled = r.scrollLeft < 4; f[1].disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 4; }
-    [].forEach.call(f, function (b) { b.addEventListener('click', function () { var pas = r.children[1].offsetLeft - r.children[0].offsetLeft; r.scrollBy({ left: b.dataset.s * pas * Math.max(1, Math.floor(r.clientWidth / pas) - 1), behavior: calme ? 'auto' : 'smooth' }); }); });
+    [].forEach.call(f, function (b) { b.addEventListener('click', function () {
+      // on avance d'environ un écran, en s'arrêtant toujours au bord d'un portrait
+      var bord = [].map.call(r.children, function (e) { return e.offsetLeft - r.children[0].offsetLeft; }), vise = r.scrollLeft + b.dataset.s * r.clientWidth * .7;
+      r.scrollTo({ left: bord.reduce(function (p, x) { return Math.abs(x - vise) < Math.abs(p - vise) ? x : p; }), behavior: calme ? 'auto' : 'smooth' });
+    }); });
     r.addEventListener('scroll', etat, { passive: true }); addEventListener('resize', etat); addEventListener('load', etat); etat();
     // à la souris, on attrape la bande
     r.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; x = e.clientX; d0 = r.scrollLeft; bouge = 0; });
