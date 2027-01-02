@@ -117,7 +117,7 @@
       if (!i[0].src) { i[0].src = A + 'scooter-vide.webp'; i[1].src = A + 'scooter.webp'; i[2].src = A + 'boite-fermee-' + (tel ? 'telephone' : 'ordi') + '.webp?v=2'; i[3].src = A + 'colis.webp'; } 
       if (calme) return; l.hidden = false; if (film || innerWidth > 500 && innerWidth < 1000) { place(film); return; }
       film = document.createElement('video'); film.muted = true; film.playsInline = true; film.preload = 'auto'; film.className = 'lv-v'; film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
-      film.src = 'assets/brief/fermeture-' + (tel ? 'telephone' : 'ordi') + '.mp4?v=3'; s.querySelector('.bx-s').appendChild(film); place(film);
+      film.src = 'assets/brief/fermeture-' + (tel ? 'telephone' : 'ordi') + '.mp4?v=4'; s.querySelector('.bx-s').appendChild(film); place(film);
     }
     // la boîte fermée, exactement là où le film s'arrête (sans film, elle apparaît au milieu). Placée dès le chargement, pour que tout soit déjà dessiné, invisible, avant le saut
     function place(F) {
@@ -148,7 +148,7 @@
         dans(1190 + D, function () { s.classList.add('charge'); });
         dans(2820 + D, function () { pose(mail); });
       }
-      if (film) { film.currentTime = 0; film.onplaying = function () { s.classList.add('film'); }; film.onended = route; (function suit() { if (suite) return; if (film.currentTime > 1.36) return route(); requestAnimationFrame(suit); })(); film.onerror = route; var j = film.play(); if (j && j.catch) j.catch(route); dans(4000, route); } else dans(200, route);
+      if (film) { film.currentTime = 0; film.onplaying = function () { s.classList.add('film'); }; film.onended = route; (function suit() { if (suite) return; if (film.currentTime > .69) return route(); requestAnimationFrame(suit); })(); film.onerror = route; var j = film.play(); if (j && j.catch) j.catch(route); dans(4000, route); } else dans(200, route);
     }
     // la petite bande qui reste
     function pose(mail) {
