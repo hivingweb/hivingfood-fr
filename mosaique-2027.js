@@ -130,7 +130,7 @@
   }
   // le film se charge tout de suite, pour être prêt au premier défilement
   function charge() {
-    if (calme || charge.ok) return; charge.ok = true; film.src = 'assets/mosaique/' + (tel ? 'partage-720' : 'partage-1080') + '.mp4?v=2'; film.muted = true;
+    if (calme || charge.ok) return; charge.ok = true; film.src = 'assets/mosaique/' + (pz.offsetWidth * (devicePixelRatio || 1) > 1150 ? 'partage-1600' : 'partage-1080') + '.mp4?v=3'; film.muted = true;
     var j = film.play(), fini = function () { if (etape !== 1) { film.pause(); try { film.currentTime = 0; } catch (e) {} } pret = true; }; if (j && j.then) j.then(fini, function () { if (film.readyState > 2) fini(); else film.addEventListener('canplay', fini, { once: true }); }); else film.addEventListener('canplay', fini, { once: true });
   }
   // « Descendez » emmène juste après le sommaire
