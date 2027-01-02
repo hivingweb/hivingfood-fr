@@ -228,7 +228,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-off
 .rg-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .rg-n{margin:0;font-size:13px;color:rgba(255,255,255,.7)}
 @media (max-width:720px){.rg-btn{padding-left:20px}.rg-btn b{font-size:13px;letter-spacing:.08em;white-space:nowrap}.rg-btn i{width:44px;height:44px}}
-html.nuit .rg-btn{color:#0B1626}html.nuit .rg-btn i{background:#0B1626}
+
 .hp{position:absolute;left:-9999px}
 /* bas de page commun */
 .foot{flex-direction:column;gap:14px}
@@ -256,9 +256,8 @@ addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('h1,h2').forE
 if(h.tagName=='H1'&&h.textContent.trim().length>42&&!h.closest('.home-txt')){h.style.fontSize=(fs*.8)+'px'}
 if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/fs<1.02&&getComputedStyle(h).whiteSpace!='nowrap'){h.style.lineHeight='1.04'}})});
 </script>
-<link rel="stylesheet" href="/nuit.css?v=8">
-<link rel="stylesheet" href="/nuit-studios.css?v=2">
-<script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
+<meta name="theme-color" content="#F6F3EC">
+<style>@media (max-width:720px){.top{gap:8px}.plate,.an-ico,.feat .ing,.art-ing{display:none!important}}</style>
 </head>
 <body>
 <header class="top">
@@ -357,5 +356,4 @@ function go(){fix(document.body);new MutationObserver(function(ms){ms.forEach(fu
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
 </script>
-<script src="/nuit.js?v=3"></script>
 </body></html>

@@ -2,7 +2,7 @@
    Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. chacun repart avec sa part, l'écran devient vert puis blanc   3. le site commence avec le sommaire.
    Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène. */
 .mz{position:relative;z-index:7;overflow-anchor:none;--mh:84px;height:calc(200vh - var(--mh));--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
-html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
+
 .mz *{box-sizing:border-box}
 .mz-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink);background:var(--bg)}
 .mz h1,.mz h2{margin:0;font-weight:800;letter-spacing:-.055em!important;line-height:1;text-transform:none}
@@ -23,8 +23,8 @@ html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
 .mz-b.n{background:none;color:var(--ink)!important;padding-left:14px}
 .mz-b.n svg.ch{color:inherit;transition:transform .2s}
 .mz-b.n:hover svg.ch{transform:translateX(3px)}
-html.nuit .mz-t .mz-b:not(.n){background:#C6EE8B;color:#00363E!important}
-html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
+
+
 
 .mz-p{position:absolute;z-index:2;display:block;border-radius:50%;overflow:hidden}
 .mz-p>*{position:absolute;max-width:none}
@@ -60,7 +60,7 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 .mz-bas:hover{background:#0a4b55}
 .mz-bas svg.ch{width:14px;height:14px;animation:mz-bas 1.5s ease-in-out infinite alternate}
 @keyframes mz-bas{from{transform:translateY(-2px)}to{transform:translateY(4px)}}
-html.nuit .mz-bas{background:#fff;color:#00363E!important}
+
 .mz-br{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.01em}
 .mz-br svg.ch{transition:transform .2s}
 .ph{position:absolute;inset:0;overflow:hidden}
@@ -88,7 +88,7 @@ html.nuit .mz-bas{background:#fff;color:#00363E!important}
 @media(prefers-reduced-motion:reduce){.mz-bas svg.ch{animation:none}}
 
 /* la barre du haut reste posée sur du plein et s'aligne sur le titre */
-html:not(.nuit) body .top{background:#fff!important}
+html:root body .top{background:#fff!important}
 @media(min-width:801px){html body .top{padding-left:40px!important;padding-right:40px!important}}
 
 @media(max-width:800px){

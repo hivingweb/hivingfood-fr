@@ -515,118 +515,109 @@
 .h7 .z4x{padding-bottom:26px;max-width:none}
 .h7 .z4x p{max-width:none;margin:12px 0 16px}}
 
-/* mode nuit */
-html.nuit .h7{color:#fff;background:#0B1626}
-html.nuit .h7 a.bt{background:#213E6B}
-html.nuit .h7 a.bt.w{color:#fff}
-html.nuit .h7 .bt.w .cv{color:#fff}
-html.nuit .h7 a.bt.l{background:#C6EE8B;color:#00363E;color:#fff}
-html.nuit .h7 .bt.l .cv{color:#fff}
-html.nuit .h7 .et{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .tx{color:#A9B8D0}
-html.nuit .h7 .tx b{color:#fff}
-html.nuit .h7 figure{background-color:#14243D}
-html.nuit .h7 figcaption b{background:#C6EE8B;color:#00363E}
-html.nuit .h7 figcaption i{background:#0B1626}
-html.nuit .h7 .fo{background:#14243D}
-html.nuit .h7 .ch u{background:#0B1626}
-html.nuit .h7 .ch .on{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .in{background:#0B1626}
-html.nuit .h7 .nx{background:#0B1626}
-html.nuit .h7 .nx p{color:#A9B8D0}
-html.nuit .h7 .sq .l{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .sq .g{background:#14243D}
-html.nuit .h7 .sq .p{background:#213E6B}
-html.nuit .h7 .at{color:#A9B8D0}
-html.nuit .h7 mark{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .ab p{color:#A9B8D0}
-html.nuit .h7 .ab p b{color:#fff}
-html.nuit .h7 button.bt{background:#213E6B}
-html.nuit .h7 .ch label span{background:#0B1626}
-html.nuit .h7 .ch input:checked+span{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .cs button{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .ok_ p{color:#A9B8D0}
-html.nuit .h7 .sq .w{background:#14243D}
-html.nuit .h7 .solo p{color:#A9B8D0}
-html.nuit .h7 .solo p b{color:#fff}
-html.nuit .h7 .br,html.nuit .h7 .nx{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .br .tx,html.nuit .h7 .nx p{color:#A9B8D0}
-html.nuit .h7 .br .et{background:#213E6B}
-html.nuit .h7 .br .fo{background:#0B1626}
-html.nuit .h7 .br .in,html.nuit .h7 .br .ch label span{background:#14243D}
-html.nuit .h7 .br .ch input:checked+span{background:#213E6B}
-html.nuit .h7 .br .cs button{background:#14243D}
-html.nuit .h7 .nx .bt.l{background:#213E6B}
-html.nuit .h7 .t1{background:#14243D}
-html.nuit .h7 .t1 .sq .g{background:#0B1626}
-html.nuit .h7 .br .in::placeholder{color:#A9B8D0}
-html.nuit .h7 .br .ch label:hover input:not(:checked)+span{background:#14243D}
-html.nuit .h7 .solo.pe,html.nuit .h7 .ab.pe{background:#213E6B}
-html.nuit .h7 .pe figcaption b{color:#fff}
-html.nuit .h7 .pe figcaption,html.nuit .h7 .pe figcaption i{color:#fff}
-html.nuit .h7 .hk{color:#fff}
-html.nuit .h7 .hk_ p{color:#A9B8D0}
-html.nuit .h7 .hk_ p b{color:#fff}
-html.nuit .h7 .kc button{background:#14243D;color:#fff}
-html.nuit .h7 .kc .k-sport{background:#213E6B}
-html.nuit .h7 .kc .k-food{background:#14243D}
-html.nuit .h7 .kc .on,html.nuit .h7 .kc .k-sport.on,html.nuit .h7 .kc .k-food.on{background:#C6EE8B;color:#00363E}
-@media(hover:hover){html.nuit .h7 .kc button:not(.on):hover{background:#C6EE8B;color:#00363E}}
-html.nuit .h7 .rd{background:#0B1626;color:#fff}
-html.nuit .h7 .on .rd{background:#213E6B}
-@media(hover:hover){html.nuit .h7 .kc .k-sport:hover>span{color:#fff}}
-html.nuit .h7 .kb{background:#14243D;color:#fff}
-html.nuit .h7 .kb-food{background:#14243D}
-html.nuit .h7 .kb-sport{background:#213E6B}
-@media(hover:hover){html.nuit .h7 .kb:hover .rd{background:#C6EE8B;color:#00363E}}
-html.nuit .h7 .kc button,html.nuit .h7 .kc .on{background:#14243D}
-html.nuit .h7 .kc .k-lifestyle,html.nuit .h7 .kc .k-lifestyle.on,html.nuit .h7 .kb-lifestyle{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .kc .k-sport,html.nuit .h7 .kc .k-sport.on{background:#213E6B}
-html.nuit .h7 .kc .k-food,html.nuit .h7 .kc .k-food.on{background:#14243D}
-html.nuit .h7 .kc .k-sport.on .rd{background:#C6EE8B;color:#00363E;color:#fff}
-@media(hover:hover){html.nuit .h7 .kc button:not(.on):hover{background:#14243D}
-html.nuit .h7 .kc .k-lifestyle:not(.on):hover{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .kc .k-sport:not(.on):hover{background:#213E6B}
-html.nuit .h7 .kc .k-food:not(.on):hover{background:#14243D}
-html.nuit .h7 .kb-lifestyle:hover .rd{background:#213E6B}}
-html.nuit .h7 .zcm{background:#14243D;color:#fff}
-html.nuit .h7 .zcm-lifestyle{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .zch mark{background:#C6EE8B;color:#00363E;color:#fff}
-html.nuit .h7 .zcm-lifestyle .zch mark{background:#0B1626}
-html.nuit .h7 .zcx p{color:#A9B8D0}
-html.nuit .h7 .zpj{background:#C6EE8B;color:#00363E;color:#fff}
-html.nuit .h7 .zct{background:#0B1626;color:#fff}
-html.nuit .h7 .zct span{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .zct i{background:#213E6B}
-html.nuit .h7 .zcf{background:#213E6B}
-html.nuit .h7 .zcl{background:#0B1626}
-html.nuit .h7 .zcl span{background:#213E6B}
-html.nuit .h7 .zcs{background:#14243D;color:#fff}
-@media(hover:hover){html.nuit .h7 .zct[href]:hover i{background:#C6EE8B;color:#00363E;color:#fff}}
-@media(max-width:800px){html.nuit .h7 .zcm{background:#0B1626;color:#fff}
-html.nuit .h7 .zcm-lifestyle .zch mark{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .zcx p{color:#A9B8D0}
-html.nuit .h7 .zca .bt{background:#213E6B}}
-html.nuit .h7 .zcm,html.nuit .h7 .zcm-lifestyle{background:#0B1626;color:#fff}
-html.nuit .h7 .zcm-lifestyle .zch mark{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .zcx p{color:#A9B8D0}
-html.nuit .h7 .zcl{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .zcs .kb{background:#0B1626;color:#fff}
-html.nuit .h7 .zcs .kb .rd{background:#213E6B}
-@media(hover:hover){html.nuit .h7 .zcs .kb:hover .rd{background:#C6EE8B;color:#00363E;color:#fff}}
-html.nuit .h7 main mark{background:#C6EE8B;color:#00363E;color:#fff}
-html.nuit .h7 .zlo{background:#0B1626;color:#fff}
-html.nuit .h7 .zlo p{color:#A9B8D0}
-html.nuit .h7 .zlo small{color:#A9B8D0}
-html.nuit .h7 .zlo nav a{background:#14243D;color:#fff}
-html.nuit .h7 .zlo nav .on{background:#213E6B}
-html.nuit .h7 .zll{background:#14243D;color:#fff}
-html.nuit .h7 .zll h2 i{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .z4{background:#213E6B}
-html.nuit .h7 .z4g{background:#0B1626;color:#fff}
-html.nuit .h7 .z4g span{color:#A9B8D0}
-@media(hover:hover){html.nuit .h7 .z4g a:hover{background:#C6EE8B;color:#00363E}
-html.nuit .h7 .z4g a:hover span{color:#A9B8D0}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* réglages propres au site food */
 .h7{--hd:var(--bar);padding-top:var(--bar);display:block}
@@ -638,17 +629,16 @@ html.nuit .h7 .z4g a:hover span{color:#A9B8D0}}
 .h7 .kc .k-sport b{color:#fff}
 .h7 .zll h2 span{min-width:0}.h7 .zll ul{margin:.6em 0 0;padding-left:1.1em}
 .skip-link{position:absolute;left:-9999px}.skip-link:focus{left:20px;top:20px;z-index:200;background:#C6EE8B;color:#00363E;padding:10px 16px;border-radius:99px}
-/* mode nuit : boutons lime sur les fonds sombres, pétrole sur les fonds lime */
-html.nuit .h7 mark,html.nuit .h7 .sq .l,html.nuit .h7 .sq .l *,html.nuit .h7 .kbs:not(.zcs .kbs) .kb-lifestyle,html.nuit .h7 .kbs:not(.zcs .kbs) .kb-lifestyle :not(.rd,.rd *),html.nuit .h7 .k-lifestyle,html.nuit .h7 .k-lifestyle>span,html.nuit .h7 .k-lifestyle b{color:#00363E!important}
-html.nuit .h7 .bt,html.nuit .h7 .kbp button{background:#C6EE8B!important;color:#00363E!important}html.nuit .h7 .bt .cv,html.nuit .h7 .kbp .cv{color:#00363E!important}
-html.nuit .h7 .au .bt{background:none!important;color:#fff!important}html.nuit .h7 .au .bt .cv{color:#C6EE8B!important}
-html.nuit .h7 .nx,html.nuit .h7 .nx h2,html.nuit .h7 .nx p,html.nuit .h7 .br h2,html.nuit .h7 .br h2~p,html.nuit .h7 .br h2~p *{color:#00363E!important}
-html.nuit .h7 .nx .bt{background:#00363E!important;color:#fff!important}html.nuit .h7 .nx .bt .cv{color:#C6EE8B!important}
-html.nuit .h7 .kc .on,html.nuit .h7 .kc .on *{color:#fff}html.nuit .h7 .kc .on{box-shadow:0 0 0 3px #0B1626,0 0 0 6px #C6EE8B}
-html.nuit .h7 .rd{background:#C6EE8B!important;color:#00363E!important}html.nuit .h7 .kb-lifestyle .rd,html.nuit .h7 .k-lifestyle .rd{background:#00363E!important;color:#fff!important}
-html.nuit .h7 form :is(label,span,b,small,legend,p){color:#fff}html.nuit .h7 form :is(input,textarea){background:#0B1626;color:#fff}html.nuit .h7 form ::placeholder{color:#A9B8D0}html.nuit .h7 form .cs button{background:#0B1626;color:#fff}
-html.nuit .h7 form input:checked+span,html.nuit .h7 form label:has(:checked),html.nuit .h7 form label:has(:checked) span{background:#C6EE8B!important;color:#00363E!important}
-html.nuit .h7 .at img{filter:brightness(0) invert(1)}
-html.nuit .h7 .zll h2 i,html.nuit .h7 .zlo nav .on{background:#C6EE8B;color:#00363E}html.nuit .h7 .zlo nav a:not(.on){background:#14243D;color:#fff}html.nuit .h7 .zll p,html.nuit .h7 .zll li{color:#C9D4E6}html.nuit .h7 .zll a{color:#C6EE8B}html.nuit .h7 .zll section,html.nuit .h7 .z4g a{border-color:#26395A}
-html.nuit .h7 .br .et{background:#00363E!important;color:#fff!important}html.nuit .h7 .br .tx,html.nuit .h7 .br .tx *{color:#00363E!important}
-html.nuit .h7 .ab figcaption b{color:#00363E}html.nuit .h7 .zcs .kb-lifestyle .rd{background:#C6EE8B!important;color:#00363E!important}
+
+
+
+
+
+
+
+
+
+
+
+
+

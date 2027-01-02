@@ -1,7 +1,7 @@
 /* DA 2027 : l'accueil food dans la continuité de hiving.me.
    Chargé en dernier par index.html. Les formes valent pour les deux modes, les couleurs seulement pour le mode jour. */
-html:not(.nuit){--paper:#fff;--paper2:#F1F5F2;--vg:#DCE7E0}
-html:not(.nuit) .stage,html:not(.nuit) .pages{background:#fff}
+html:root{--paper:#fff;--paper2:#F1F5F2;--vg:#DCE7E0}
+html:root .stage,html:root .pages{background:#fff}
 
 /* titres : bas de casse, droits, serrés */
 h1,h2,.pg-h,.dhead h2,.home-txt h1,.foot-hero h2.fin-h{text-transform:none!important;letter-spacing:-.045em!important}
@@ -18,7 +18,7 @@ h1 em,h2 em,.dhead h2 .hl,.home-t span:first-of-type{transform:none!important;bo
 .pg-tags .tg.navy,.pg-lab.tg.out,.mq-hd .tg.out,.fq-hd .tg.out,.mm-hd .tg.out,.fin-tags .tg.lime{background:none!important;border:0!important;padding:0!important;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none}
 .pg-tags .tg.lime{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;letter-spacing:0;font-size:12px}
 .fin-tags .tg.lime{color:#C6EE8B!important}
-html:not(.nuit) .pg-tags .tg.navy,html:not(.nuit) .pg-lab.tg.out{color:#5A6383}
+html:root .pg-tags .tg.navy,html:root .pg-lab.tg.out{color:#5A6383}
 
 /* ni ombre ni halo, des bords droits */
 .hb,.home .fd:not(.ftal){display:none!important}
@@ -32,19 +32,19 @@ html:not(.nuit) .pg-tags .tg.navy,html:not(.nuit) .pg-lab.tg.out{color:#5A6383}
 .home-hint{font-size:0!important;gap:0}
 
 /* recette */
-html:not(.nuit) .diag[data-m] .dlab.c{background:#F1F5F2}
-html:not(.nuit) .diag[data-m] .dlab.c:hover{background:#C6EE8B}
-html:not(.nuit) .diag[data-m] .dlab.c:hover .no{background:#fff}
+html:root .diag[data-m] .dlab.c{background:#F1F5F2}
+html:root .diag[data-m] .dlab.c:hover{background:#C6EE8B}
+html:root .diag[data-m] .dlab.c:hover .no{background:#fff}
 
 /* étapes : les fonds alternent comme sur hiving.me */
-html:not(.nuit) .pg,html:not(.nuit) .pg.pin .pg-in{background-color:#fff}
-html:not(.nuit) #p-talents,html:not(.nuit) #p-resultats{background:#DCE7E0}
-html:not(.nuit) #p-studio,html:not(.nuit) #p-diffusion{background:#F1F5F2}
-html:not(.nuit) .mq-sec{background:#fff}
-html:not(.nuit) .fq{background:#F1F5F2}
-html:not(.nuit) .top.solid,html:not(.nuit) body.at-foot .top{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html:root .pg,html:root .pg.pin .pg-in{background-color:#fff}
+html:root #p-talents,html:root #p-resultats{background:#DCE7E0}
+html:root #p-studio,html:root #p-diffusion{background:#F1F5F2}
+html:root .mq-sec{background:#fff}
+html:root .fq{background:#F1F5F2}
+html:root .top.solid,html:root body.at-foot .top{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .pg-s{letter-spacing:-.03em}
-html:not(.nuit) .pg-p,html:not(.nuit) .fq-hd p{color:#5A6383}
+html:root .pg-p,html:root .fq-hd p{color:#5A6383}
 
 /* les bons de commande : droits, alignés */
 .tk,.tk.rv.in{--r:0deg!important;transform:none}
@@ -69,7 +69,7 @@ html:not(.nuit) .pg-p,html:not(.nuit) .fq-hd p{color:#5A6383}
 .tag{transform:none!important;background:#DCE7E0!important;color:#00363E!important;border-radius:0!important}
 .tag:nth-child(2){background:#C6EE8B!important}
 .tag em{transform:none!important}
-html:not(.nuit) .tag-h{background:#fff;box-shadow:none}
+html:root .tag-h{background:#fff;box-shadow:none}
 .tag i{opacity:1;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
 
 /* réseaux */
@@ -92,18 +92,18 @@ html:not(.nuit) .tag-h{background:#fff;box-shadow:none}
 @media (max-width:720px){.home-txt h1{font-size:11.4vw!important}}
 
 /* plus de textes tout en majuscules : première lettre seulement */
-.pill,.pg-tags .tg.navy,.pg-lab.tg.out,.mq-hd .tg.out,.mm-hd .tg.out,.fin-tags .tg.lime,.tag i,.tag em,.mq-n span,.bf-k,.bf-l,.top nav a,.diag .dhint,.tixm .see,.rsx a,.rsx .rsx-k,#p-idee .pj .ty,.hv-sw button{text-transform:lowercase!important}
-.pill::first-letter,.pg-tags .tg.navy::first-letter,.pg-lab.tg.out::first-letter,.mq-hd .tg.out::first-letter,.mm-hd .tg.out::first-letter,.fin-tags .tg.lime::first-letter,.tag i::first-letter,.tag em::first-letter,.mq-n span::first-letter,.bf-k::first-letter,.bf-l::first-letter,.top nav a::first-letter,.diag .dhint::first-letter,.tixm .see::first-letter,.rsx a::first-letter,.rsx .rsx-k::first-letter,#p-idee .pj .ty::first-letter,.hv-sw button::first-letter{text-transform:uppercase}
+.pill,.pg-tags .tg.navy,.pg-lab.tg.out,.mq-hd .tg.out,.mm-hd .tg.out,.fin-tags .tg.lime,.tag i,.tag em,.mq-n span,.bf-k,.bf-l,.top nav a,.diag .dhint,.tixm .see,.rsx a,.rsx .rsx-k,#p-idee .pj .ty{text-transform:lowercase!important}
+.pill::first-letter,.pg-tags .tg.navy::first-letter,.pg-lab.tg.out::first-letter,.mq-hd .tg.out::first-letter,.mm-hd .tg.out::first-letter,.fin-tags .tg.lime::first-letter,.tag i::first-letter,.tag em::first-letter,.mq-n span::first-letter,.bf-k::first-letter,.bf-l::first-letter,.top nav a::first-letter,.diag .dhint::first-letter,.tixm .see::first-letter,.rsx a::first-letter,.rsx .rsx-k::first-letter,#p-idee .pj .ty::first-letter{text-transform:uppercase}
 .fq-hd .tg.out{display:none!important}
 .fq-hd h2{margin-top:0!important}
 .pill{letter-spacing:-.01em!important;font-size:14px!important;font-weight:700!important;padding:10px 20px!important}
 .home-cta .pill{font-size:15px!important;padding:13px 24px!important}
 .top nav a,.rsx a,.foot-mid nav a{letter-spacing:-.01em!important;font-size:14px!important;font-weight:600!important}
 .foot-mid nav a{text-transform:none!important}
-.hv-sw button,.tixm .see,.tag em,.rsx .rsx-k{letter-spacing:0!important;font-size:12px!important;font-weight:700!important}
+.tixm .see,.tag em,.rsx .rsx-k{letter-spacing:0!important;font-size:12px!important;font-weight:700!important}
 .diag .dhint{letter-spacing:0!important;font-size:13px!important;font-weight:500!important}
 .tixm .see{padding:5px 10px}
-@media (max-width:720px){.hv-sw button{font-size:11px!important}.top .pill{font-size:12.5px!important;padding:8px 13px!important}.home-cta .pill{font-size:14px!important;padding:12px 18px!important}.bf-act .pill{padding:10px 15px!important}}
+@media (max-width:720px){.top .pill{font-size:12.5px!important;padding:8px 13px!important}.home-cta .pill{font-size:14px!important;padding:12px 18px!important}.bf-act .pill{padding:10px 15px!important}}
 
 /* arrivages : trois colonnes égales sur toute la largeur */
 @media (min-width:721px){.tags:has(>.tag){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:24px!important;max-width:none!important}.tags>.tag{width:auto!important;margin:0!important}}

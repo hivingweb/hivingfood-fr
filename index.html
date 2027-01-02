@@ -66,12 +66,10 @@ if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/
 #hv-ret{display:none!important}
 }
 </style>
-<link rel="stylesheet" href="/nuit.css?v=8">
-<link rel="stylesheet" href="/nuit-accueil.css?v=23">
-<script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://www.hivingfood.fr/#organization", "name": "Hiving Food", "alternateName": "Hiving", "url": "https://www.hivingfood.fr/", "logo": "https://www.hivingfood.fr/icon-512.png", "description": "Première agence d'influence dédiée à la gastronomie en France. Campagnes avec les meilleurs créateurs culinaires entre gastronomie, lifestyle, sport et divertissement.", "address": {"@type": "PostalAddress", "streetAddress": "4 Rue Mozart", "addressLocality": "Clichy", "postalCode": "92110", "addressCountry": "FR"}, "email": "contact@hivingfood.fr", "sameAs": ["https://www.instagram.com/hivingfood/", "https://www.tiktok.com/@hivingfood", "https://www.linkedin.com/showcase/hivingfood/"], "knowsAbout": ["Food Marketing", "Influence Marketing", "Video Production", "Talent Management", "Brand Content"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Hiving Food Studios", "description": "Location de studios cuisine professionnels équipés pour tournages vidéo, photo et production culinaire.", "address": {"@type": "PostalAddress", "streetAddress": "4 Rue Mozart", "addressLocality": "Clichy", "postalCode": "92110", "addressCountry": "FR"}, "url": "https://www.hivingfood.fr/studios.html", "image": "https://www.hivingfood.fr/img/og-image.jpg", "areaServed": {"@type": "Country", "name": "France"}, "parentOrganization": {"@id": "https://www.hivingfood.fr/#organization"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte une campagne d’influence food ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque campagne est chiffrée sur mesure, ça dépend du nombre de créateurs, du format (Reel, TikTok, YouTube, UGC, brand content), de la fenêtre paid et de la complexité de production. Briefez-nous sur vos objectifs et votre périmètre, on vous revient avec un devis précis."}}, {"@type": "Question", "name": "Quels créateurs sont en exclusivité chez Hiving Food ?", "acceptedAnswer": {"@type": "Answer", "text": "Nos créateurs sont accompagnés en exclusivité. Qistoh, Dricecook, Cook With Bash, Dorian, Chester Foodies, Andji, Vincent Salur, Swiss Fit Cook, By Flo, Kilian, Timos, Julios, Le Chefologue, Alex et Laura et Abellini. Voir le roster pour découvrir chacun d’eux."}}, {"@type": "Question", "name": "En combien de temps livrez-vous une campagne ?", "acceptedAnswer": {"@type": "Answer", "text": "Le délai dépend du brief, avec le casting des créateurs, complexité de production, exclusivités sectorielles à valider. On vous donne une roadmap précise après le premier échange, et on tient les délais."}}, {"@type": "Question", "name": "Travaillez-vous avec des marques hors France ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nous accompagnons des marques internationales sur leur lancement français (Feastables par exemple) ou européen. Nos studios sont à Paris/Clichy, mais nos campagnes peuvent être tournées partout en Europe."}}, {"@type": "Question", "name": "Quels types de contenus produisez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "TikTok, Instagram Reels, YouTube Shorts, brand content long format, recettes filmées, UGC (User Generated Content), publicités vidéo et photos culinaires. On maîtrise la production de bout en bout, du brief créatif à la publication, dans nos studios à Clichy."}}, {"@type": "Question", "name": "Comment mesurez-vous les performances ?", "acceptedAnswer": {"@type": "Answer", "text": "Reporting de campagne avec engagement organique, vues, reach, CPM, CPV, sentiment audience et, quand le client en a la mesure, impact ventes ou conversion site. On lit toujours le business derrière la metric."}}, {"@type": "Question", "name": "Peut-on louer un studio sans faire appel à vos talents ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nos 2 studios à Clichy sont ouverts à toutes les marques, agences, photographes, vidéastes et créateurs indépendants. Tarifs à la journée, Studio Pro (80 m²) 850 € HT, Studio Famille (65 m²) 1 000 € HT. Réservation à contact@hivingfood.fr."}}, {"@type": "Question", "name": "Pourquoi choisir Hiving Food plutôt qu’une agence d’influence généraliste ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce qu’on ne fait que de la food. Nos chefs sont nos talents. Nos studios sont conçus pour la cuisine. Notre équipe vit dans la cuisine. Une agence généraliste connaît l’influence ; nous, on connaît la cuisine ET l’influence."}}]}</script>
+<meta name="theme-color" content="#ffffff">
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1828,7 +1826,7 @@ dispatchEvent(new Event('resize'));
 #p-studio .pick-s .kp{margin-top:12px;padding-top:12px}
 #p-studio .pick-s .kp-p b{font-size:22px;display:inline}
 }
-html.nuit #p-studio .pick-s{background:var(--n-card)}
+
 </style>
 <style>
 .top nav a.ext{opacity:.8!important;pointer-events:auto!important}
@@ -2055,17 +2053,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <style>/* rien ne dépasse sur le côté : la page ne peut plus glisser à gauche ou à droite */html,body{overflow-x:hidden;overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}</style>
 <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js" integrity="sha384-kdY9hFBPoAPpxcrLihsO3APivFOxtQwSeYdzFD5CIIfLurwhdMrEHhkQxZJDkxgk" crossorigin="anonymous"></script>
 <script src="/defilement.js?v=1"></script>
-<script>
-/* mode nuit : repère quand la scène derrière la barre du haut est claire (haut de page, scène finale) */
-(function(){var R=document.documentElement,h=document.getElementById('home'),r=document.getElementById('recette'),s=document.getElementById('servi');
-function maj(){var c=false,b;if(h&&r&&h.style.visibility!=='hidden'&&r.getBoundingClientRect().bottom>60)c=true;if(s){b=s.getBoundingClientRect();if(b.top<60&&b.bottom>60)c=true;}R.classList.toggle('hv-clair',c);}
-function plus(){maj();requestAnimationFrame(function(){requestAnimationFrame(maj);});}
-addEventListener('scroll',plus,{passive:true});addEventListener('resize',plus);addEventListener('load',plus);plus();})();
-</script>
-<link rel="stylesheet" href="/da-2027.css?v=1">
-<link rel="stylesheet" href="/mosaique-2027.css?v=33">
-<link rel="stylesheet" href="/accueil-2027.css?v=33">
+<link rel="stylesheet" href="/da-2027.css?v=2">
+<link rel="stylesheet" href="/mosaique-2027.css?v=34">
+<link rel="stylesheet" href="/accueil-2027.css?v=34">
 <script src="/accueil-2027.js?v=29" defer></script>
 <script src="/mosaique-2027.js?v=32"></script>
-<script src="/nuit.js?v=3"></script>
 </body></html>
