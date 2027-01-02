@@ -642,3 +642,8 @@
 
 
 
+
+/* page campagnes sans filtres : le titre à gauche, la phrase à droite */
+.h7 .hk{display:block}
+.h7 .hk_{flex-direction:row;align-items:flex-end;gap:30px}
+@media(max-width:800px){.h7 .hk_{display:block}.h7 .hk_ p{margin-bottom:0}}
