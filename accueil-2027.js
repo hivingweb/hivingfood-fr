@@ -1,27 +1,39 @@
 /* Accueil 2027, la suite (essai). Voir accueil-2027.css.
-   Les talents se font glisser (doigt, souris ou flèches). Les campagnes défilent toutes seules, à la même taille,
+   Les talents tiennent dans une mosaïque fixe. Les campagnes défilent toutes seules, à la même taille,
    et seules les vidéos à l'écran sont chargées et lues. */
 (function () {
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // les talents
+  // à chaque visite, les talents et leurs places sont tirés au hasard parmi les quinze. Le carré vert ne bouge pas.
+  // [page, nom, visage x, visage y, zoom, hauteur du visage] : le cadrage sert seulement dans les petits carrés
   (function () {
-    var s = document.querySelector('.ac-ta'); if (!s) return;
-    var r = s.querySelector('.ac-r'), f = s.querySelectorAll('.ac-f'), x = null, d0 = 0, bouge = 0;
-    function etat() { f[0].disabled = r.scrollLeft < 4; f[1].disabled = r.scrollLeft > r.scrollWidth - r.clientWidth - 4; }
-    [].forEach.call(f, function (b) { b.addEventListener('click', function () {
-      // on avance d'environ un écran, en s'arrêtant toujours au bord d'un portrait
-      var bord = [].map.call(r.children, function (e) { return e.offsetLeft - r.children[0].offsetLeft; }), vise = r.scrollLeft + b.dataset.s * r.clientWidth * .7;
-      r.scrollTo({ left: bord.reduce(function (p, x) { return Math.abs(x - vise) < Math.abs(p - vise) ? x : p; }), behavior: calme ? 'auto' : 'smooth' });
-    }); });
-    r.addEventListener('scroll', etat, { passive: true }); addEventListener('resize', etat); addEventListener('load', etat); etat();
-    // les portraits se chargent bien avant d'arriver à l'écran
-    var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); [].forEach.call(r.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); }, { rootMargin: '150% 0px' }); pres.observe(s);
-    // à la souris, on attrape la bande
-    r.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button) return; x = e.clientX; d0 = r.scrollLeft; bouge = 0; });
-    addEventListener('pointermove', function (e) { if (x === null) return; bouge = Math.max(bouge, Math.abs(e.clientX - x)); if (bouge > 5) { r.classList.add('tire'); r.scrollLeft = d0 - (e.clientX - x); } });
-    addEventListener('pointerup', function () { if (x === null) return; x = null; setTimeout(function () { r.classList.remove('tire'); }, 0); });
-    r.addEventListener('click', function (e) { if (bouge > 5) { e.preventDefault(); bouge = 0; } }, true);
+    var T = [["kilian","Kilian",46,26,1.35,0.42],
+      ["flo","By Flo",50,27,1.25,0.42],
+      ["timos","Timos",40,42,1.25,0.42],
+      ["julios","Julios",50,28,1.35,0.42],
+      ["andji","Andji",55,34,1.25,0.42],
+      ["bash","Ilyes",47,21,1.25,0.4],
+      ["abellini","Abellini",48,26,1.25,0.42],
+      ["dorian","Dorian",47,31,1.25,0.42],
+      ["swiss","Swiss Fit Cook",50,38,1.25,0.42],
+      ["aleratable","Alex & Laura",50,37,1,0.42],
+      ["chester","Chester",52,27,1,0.42],
+      ["salur","Vincent Salur",53,28,1.25,0.42],
+      ["chefologue","Le Chefologue",55,32,1.3,0.42],
+      ["drice","Drice",50,22,1.25,0.42],
+      ["qistoh","Quentin",55,37,1.2,0.42]];
+    for (var i = T.length - 1, k, x; i > 0; i--) { k = Math.floor(Math.random() * (i + 1)); x = T[i]; T[i] = T[k]; T[k] = x; }
+    [].forEach.call(document.querySelectorAll('.ac-r a:not(.ac-tt)'), function (a, n) {
+      var t = T[n], im = a.querySelector('img'), nom = a.querySelector('b').firstChild;
+      a.href = 'talents/' + t[0] + '.html'; im.alt = t[1] + ', talent food Hiving'; im.src = 'assets/accueil/' + t[0] + '.webp'; nom.nodeValue = t[1] + ' ';
+      ['--x', '--y', '--z', '--v'].forEach(function (v, q) { im.style.setProperty(v, t[q + 2]); });
+    });
+  })();
+
+  // les portraits des talents se chargent bien avant d'arriver à l'écran
+  (function () {
+    var r = document.querySelector('.ac-r'); if (!r) return;
+    var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); [].forEach.call(r.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); }, { rootMargin: '150% 0px' }); pres.observe(r);
   })();
 
   // les campagnes
