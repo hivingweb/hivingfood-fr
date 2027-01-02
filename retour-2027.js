@@ -35,7 +35,9 @@ function gene(){var r=b.getBoundingClientRect(),l=lien&&lien.getBoundingClientRe
 b.addEventListener('click',function(){var f=b._f;if(!f)return;s(K,null);s(RK,String(f.y));b.classList.remove('in');
  var p=f.u.split('#');if(p[0]===location.pathname&&hp){if(location.hash!=='#'+(p[1]||''))location.hash=p[1]||'';else rest()}else location.href=f.u});
 /* retour pile à la bonne hauteur, même si la page se met en place un peu après */
-function rest(){var y=g(RK);if(y==null)return;s(RK,null);y=+y;[30,250,700,1400].forEach(function(t){setTimeout(function(){scrollTo(0,y)},t)})}
+function rest(){var y=g(RK);if(y==null)return;s(RK,null);y=+y;T=[30,250,700,1400].map(function(t){return setTimeout(function(){scrollTo(0,y)},t)})}
+/* dès que la personne reprend la main, on ne touche plus à la hauteur */
+var T=[];['pointerdown','click','wheel','touchstart','keydown'].forEach(function(e){addEventListener(e,function(){T.forEach(clearTimeout);T=[]},{capture:true,passive:true})});
 addEventListener('hashchange',function(){setTimeout(function(){rest();maj()},20)});
 addEventListener('pageshow',function(){rest();maj();ton()});
 

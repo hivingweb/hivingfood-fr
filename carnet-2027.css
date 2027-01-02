@@ -56,3 +56,10 @@
 .ca-h{display:block;min-height:0}.ca-h>div{padding:12px 20px 26px}.ca-h mark.r{margin-top:16px}.ca-h h2{margin:12px 0;font-size:36px}.ca-h figure{height:80vw}
 .ca-i{padding:28px 20px}.ca-s{display:block;padding:30px 20px}.ca-s h3{margin-bottom:12px}.ca-s ul,.ca-s ul.n2{grid-template-columns:1fr;gap:8px}.ca-s li{padding:17px 18px}.ca-k{display:block}.ca-k>*{padding:28px 20px}.ca-g{padding:20px;flex-wrap:wrap}
 .ca-n{padding:34px 20px 40px}.ca-n>div{grid-template-columns:1fr;gap:14px}.ca-n figure{height:54vw}}
+
+/* on voit que chaque ligne s'ouvre : un petit bouton au bout, et « Lire l'article » sous la photo */
+.ca-l a u{align-self:center;flex:none;display:grid;place-items:center;width:26px;height:26px;margin-block:-2px;border-radius:50%;background:#00363E;color:#C6EE8B;text-decoration:none;transition:background-color .15s,color .15s,transform .15s}.ca-l a u svg{width:6px;height:10px;margin-left:1px}
+.ca-p strong{display:flex;align-items:center;gap:10px;width:fit-content;height:42px;margin-top:14px;padding:0 17px 0 19px;border-radius:99px;background:#C6EE8B;color:#00363E;font-size:15.5px;font-weight:700;letter-spacing:-.03em}.ca-p strong svg{width:7px;height:12px;transition:transform .2s}.ca-p:hover strong svg{transform:translateX(3px)}
+.ca-p figure{min-height:160px}
+@media(min-width:801px){.ca-p>span{min-height:12em}.ca-l a.on u{background:#C6EE8B;color:#00363E}.ca-l a:hover u{transform:translateX(3px)}}
+@media(max-width:800px){.ca-l a{gap:10px}.ca-l a u{width:30px;height:30px}.ca-l a u svg{width:7px;height:12px}}
