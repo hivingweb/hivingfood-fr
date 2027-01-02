@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Essai 2027 · Le carnet est refait comme la carte d'un restaurant, avec les dix articles dans le nouveau style. Textes des articles et adresses inchangés. Inscription à la newsletter, filtres et liste « Les essentiels » retirés de la page. Branche modif/food-2027, pas en ligne.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : fiches talents, photo en portrait (4/5) au lieu de large, bloc du haut centré avec plus d’air sur les côtés.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : filtres enlevés de la page campagnes ; bouton de retour refait en pastille simple, dans un seul fichier (retour-2027.js) pour toutes les pages, absent des pages du menu.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : page Cuisines refaite (studios.html, cuisines-2027.css), les deux cuisines face à face, puis un écran chacune. Adresse, tarifs, lien de devis et guide inchangés.

@@ -222,7 +222,7 @@ var la=[].slice.call(document.querySelectorAll('.gl-let a'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)la.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});
 secs.forEach(function(s){io.observe(s)});
 </script>
-<script src="/retour-2027.js?v=1"></script>
+<script src="/retour-2027.js?v=2"></script>
 
 <script id="acc">/* titres en capitales avec accents ou cedille, un peu plus d air entre les lignes pour que rien ne se touche */(function(){function run(){document.querySelectorAll("h1,h2,h3").forEach(function(e){var c=getComputedStyle(e);if(c.textTransform!=="uppercase")return;if(!/[àâäéèêëîïôöùûüçœ]/i.test(e.textContent))return;var fs=parseFloat(c.fontSize),lh=parseFloat(c.lineHeight);if(lh/fs<1.02)e.style.lineHeight="1.02"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();</script><!-- ===== flèches du site, uniquement le petit chevron, sans tige (commun à toutes les pages) ===== -->
 <style id="chv-css">svg.chv{position:static!important;display:inline-block!important;width:1em!important;height:1em!important;margin:0!important;vertical-align:-.15em;fill:none!important;stroke:currentColor!important;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:none!important;flex:none;overflow:visible}svg.chv path{fill:none!important;stroke:currentColor!important;stroke-width:2.6!important;stroke-dasharray:none!important}</style>

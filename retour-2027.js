@@ -28,7 +28,7 @@ function maj(){var f=null;try{f=JSON.parse(g(K))}catch(e){}
  var n=nom(f);b.lastChild.textContent=n;b.setAttribute('aria-label','Revenir à la page '+n);b._f=f;y0=scrollY;b.classList.remove('min');b.classList.add('in');
  /* la page a déjà son lien vers cette même page, en haut : il ramène lui aussi à l'endroit quitté, et la pastille attend le défilement */
  if(lien)lien.removeAttribute('data-back');lien=null;var ch=function(u){return u.replace(/index\.html$/,'')};
- [].forEach.call(document.querySelectorAll('main a[href]'),function(a){var r=a.getBoundingClientRect();if(!lien&&!hp&&ch(a.pathname)===ch(f.u)&&!a.hash&&/^Tou/.test(a.textContent.trim())&&r.height){lien=a;a.setAttribute('data-back','')}});gene()}
+ [].forEach.call(document.querySelectorAll('main a[href]'),function(a){var r=a.getBoundingClientRect();if(!lien&&ch(a.pathname)===ch(f.u)&&!a.hash&&/^(Tou|Le carnet)/.test(a.textContent.trim())&&r.height){lien=a;a.setAttribute('data-back','')}});gene()}
 /* cachée tant que ce lien se voit, et quand elle passerait sur un bouton ou sur le grand logo du bas */
 function gene(){var r=b.getBoundingClientRect(),l=lien&&lien.getBoundingClientRect(),g=document.querySelector('#foot img'),z=g&&g.getBoundingClientRect();
  b.classList.toggle('off',!!(l&&l.bottom>70&&l.top<innerHeight||z&&z.height&&z.top<r.bottom+12&&z.bottom>r.top||[].some.call(document.querySelectorAll('main a,main button,main input,main textarea,#foot a'),function(a){var q=a.getBoundingClientRect();return q.height&&q.height<90&&q.width<500&&q.left<r.right+6&&q.right>r.left-6&&q.top<r.bottom+6&&q.bottom>r.top-6})))}
