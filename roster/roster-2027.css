@@ -1,0 +1,36 @@
+/* Le roster 2027 (essai) : quinze portraits, le + ajoute au brief, la photo ouvre la page du talent. */
+.ro{--b:72px;min-height:calc(100vh - var(--b));min-height:calc(100svh - var(--b));padding:calc(var(--bar) + 18px) var(--m) 30px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.2vh,40px)}
+.ro-h{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.ro h1{font-size:clamp(32px,2.95vw,56px);line-height:1.05}
+.ro-h p{margin:0;font-size:clamp(15px,1.05vw,20px);font-weight:500;line-height:1.45;letter-spacing:-.02em;color:#5A6383}.ro-h p b{display:block;font-weight:700;color:#00363E}
+html.nuit .ro-h p{color:#b9cdc8}html.nuit .ro-h p b{color:#fff}
+/* la hauteur des photos suit l'écran, pour que les deux rangées tiennent ensemble */
+.ro-g{--h:clamp(150px,calc((100svh - var(--bar) - var(--b) - 48px - 2*clamp(32px,2.95vw,56px)*1.05 - clamp(18px,3.2vh,40px) - 2*36px - 22px)/2),calc(11.5vw*1.34));list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:22px clamp(12px,1vw,20px)}
+.ro-g li{position:relative;min-width:0}
+.ro-g a{display:block;text-decoration:none}
+.ro-g figure{margin:0;height:var(--h);overflow:hidden;background:#DCE7E0}
+.ro-g figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.ro-g a:hover img{transform:scale(1.04)}}
+.ro-l{display:flex;justify-content:space-between;align-items:baseline;gap:6px;height:36px;padding-top:9px;font-size:clamp(13px,.96vw,18px);font-weight:700;letter-spacing:-.035em;line-height:27px;white-space:nowrap}
+.ro-l span{overflow:hidden;text-overflow:ellipsis}.ro-l i{flex:none;font-style:normal;font-weight:600;font-size:.86em;color:#5A6383}html.nuit .ro-l i{color:#b9cdc8}
+.ro-p{position:absolute;right:0;top:0;width:52px;height:52px;padding:0;border:0;background:none;display:grid;place-items:center}
+.ro-p span{width:32px;height:32px;border-radius:50%;background:#fff;color:#00363E;display:grid;place-items:center;transition:background .2s,color .2s,transform .2s}
+.ro-p svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.ro-p .ok{display:none}
+.ro-p:hover span{transform:scale(1.1)}.ro-p[aria-pressed=true] span{background:#C6EE8B}.ro-p[aria-pressed=true] .ok{display:block}.ro-p[aria-pressed=true] .pl{display:none}
+.ro-p:focus-visible{outline:0}.ro-p:focus-visible span{outline:2px solid #00363E;outline-offset:2px}
+.ro-a a{height:var(--h);padding:clamp(12px,1vw,20px);background:#C6EE8B;color:#00363E;display:flex;flex-direction:column;justify-content:space-between;font-weight:800;font-size:clamp(15px,1.22vw,24px);line-height:1.1;letter-spacing:-.05em}
+.ro-a svg.ch{width:16px;height:16px}.ro-a a:hover svg.ch{transform:translateX(4px)}
+/* la sélection, posée en bas de l'écran dès qu'un talent est choisi */
+.ro-b{position:fixed;left:0;right:0;bottom:0;z-index:30;height:72px;padding:0 var(--m);display:flex;align-items:center;justify-content:space-between;gap:14px;background:#00363E;color:#fff;transform:translateY(101%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s}
+.ro-b.on{transform:none;visibility:visible}
+.ro-b>div{display:flex;align-items:center;gap:8px;min-width:0;font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.ro-b button{position:relative;flex:none;width:42px;height:42px;padding:0;border:0;background:#DCE7E0;overflow:hidden}.ro-b button img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ro-b button::after{content:"×";position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,54,62,.78);color:#fff;font-size:24px;font-weight:600;opacity:0}.ro-b button:hover::after,.ro-b button:focus-visible::after{opacity:1}
+.ro-b p{margin:0 0 0 8px}.ro-b .pill svg.ch{margin-left:10px}
+html.nuit .ro-b{background:#14243D}
+/* le petit bouton de retour passe au-dessus de la sélection */
+body.choix #hv-ret{bottom:88px}
+@media(max-width:1100px){.ro-g{grid-template-columns:repeat(4,minmax(0,1fr));--h:31vw}.ro-l{font-size:15px}.ro-a a{font-size:20px}.ro{justify-content:flex-start;padding-top:calc(var(--bar) + 30px);padding-bottom:50px}}
+@media(max-width:800px){.ro{--b:66px;padding-top:calc(var(--bar) + 18px);gap:20px}.ro-h{display:block}.ro h1{font-size:33px}.ro-h p{margin-top:8px;font-size:15px}
+.ro-b{height:66px}.ro-b>div{font-size:15px;gap:6px}.ro-b button{width:38px;height:38px}.ro-b button:nth-of-type(n+4){display:none}.ro-b p{margin-left:4px}.ro-b .pill{font-size:14px;padding:9px 16px}}
+@media(max-width:600px){.ro-g{grid-template-columns:1fr 1fr;gap:14px 12px;--h:51vw}}

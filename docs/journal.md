@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : nouvelle page roster, « Quinze talents. Faites votre casting. ». Le + ajoute au brief, la photo ouvre la page du talent, plus de petite fenêtre. Ordre tiré au sort à chaque visite. Barre du haut, boutons et bas de page communs dans `pages-2027.css`.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la boîte du brief se referme plus doucement et le scooter part plus tôt.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : après l’envoi du brief les mains s’en vont, la boîte se ferme et saute sur le scooter. Plus d’air sur l’accueil et autour du brief, rond et carton plus petits, mêmes marges à gauche et à droite.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : après l’envoi du brief la boîte se referme, un scooter l’emporte, puis le bloc devient une petite bande avec « Envoyer un autre message ». Sur l’accueil, une fois les pizzas parties, un carton fermé prend la place du rond.

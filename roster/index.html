@@ -5,11 +5,11 @@
 <script src="/consent.js?v=20261207f"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hiving Food, le roster</title>
-<meta name="description" content="Les 15 créateurs food accompagnés en exclusivité par Hiving Food, chefs, pâtissiers et cuisine maison. Composez votre commande et recevez une proposition.">
+<meta name="description" content="Les 15 créateurs food accompagnés en exclusivité par Hiving Food, chefs, pâtissiers et cuisine maison. Composez votre sélection et recevez une proposition.">
 <link rel="canonical" href="https://www.hivingfood.fr/roster/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hiving Food, le roster">
-<meta property="og:description" content="Les 15 créateurs food accompagnés en exclusivité par Hiving Food, chefs, pâtissiers et cuisine maison. Composez votre commande et recevez une proposition.">
+<meta property="og:description" content="Les 15 créateurs food accompagnés en exclusivité par Hiving Food, chefs, pâtissiers et cuisine maison. Composez votre sélection et recevez une proposition.">
 <meta property="og:url" content="https://www.hivingfood.fr/roster/">
 <meta property="og:image" content="https://www.hivingfood.fr/img/og-image.jpg">
 <meta property="og:locale" content="fr_FR">
@@ -17,245 +17,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/nuit.css?v=8">
 <script>try{if(localStorage.getItem("hv-theme")==="nuit")document.documentElement.classList.add("nuit")}catch(e){}</script>
-<style>
-:root{--deep:#00262C;--petrol:#00363E;--petrol2:#0B4650;--lime:#C6EE8B;--paper:#F6F3EC;--paper2:#EFEAE0;--mute:#5A6383;--line:rgba(0,54,62,.14)}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--petrol);font-family:Poppins,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-img{display:block}
-
-/* haut de page */
-.top{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(20px,3vw);background:rgba(246,243,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
-.top.sc{border-color:var(--line)}
-.logo{display:flex;align-items:center;gap:7px;text-decoration:none}
-.logo img{height:22px;width:auto}
-.logo img+img{height:19px}
-.top nav{display:flex;gap:22px;font-size:11px;font-weight:800;letter-spacing:.16em}
-.top nav a{text-decoration:none;opacity:.75}
-.top nav a.on{opacity:1;text-decoration:underline;text-underline-offset:5px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-size:11px;font-weight:800;letter-spacing:.18em;white-space:nowrap;text-decoration:none;color:var(--petrol)}
-.pill.lime{background:var(--lime);border-color:var(--lime)}
-.pill.dark{background:var(--petrol);border-color:var(--petrol);color:#fff}
-.pill:focus-visible,.chip:focus-visible,.add:focus-visible,.tk:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
-.tg{display:inline-block;padding:7px 15px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.18em;line-height:1.2;white-space:nowrap}
-.tg.lime{background:var(--lime)}
-.tg.navy{background:var(--petrol);color:#fff}
-.tg.out{border:1.5px solid rgba(0,54,62,.3);color:var(--mute);letter-spacing:.3em;padding:6px 15px}
-
-/* ouverture */
-.hero{max-width:1320px;margin:0 auto;padding:clamp(120px,16vh,170px) max(20px,3vw) 30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.hero h1{margin:18px 0 0;font-size:clamp(56px,9vw,140px);font-weight:800;letter-spacing:-.055em;line-height:.88;text-transform:uppercase}
-.hero .s{margin:14px 0 0;font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:-.02em}
-.hero .p{margin:8px 0 0;max-width:560px;font-size:15px;line-height:1.6;color:var(--mute)}
-.kpi{display:flex;gap:clamp(18px,3vw,44px)}
-.kpi div{display:flex;flex-direction:column;gap:2px}
-.kpi b{font-size:clamp(30px,3.4vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.kpi span{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--mute)}
-
-/* filtres */
-.bar{position:sticky;top:62px;z-index:30;background:rgba(246,243,236,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.bar-in{max-width:1320px;margin:0 auto;padding:12px max(20px,3vw);display:flex;justify-content:space-between;gap:12px;align-items:center}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1.5px solid rgba(0,54,62,.3);background:transparent;border-radius:999px;padding:8px 14px;font-size:11px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
-.chip i{font-style:normal;opacity:.5;margin-left:6px}
-.chip.on{background:var(--petrol);border-color:var(--petrol);color:#fff}
-.chip.on i{opacity:.7}
-.chip.sz.on{background:var(--lime);border-color:var(--lime);color:var(--petrol)}
-.sep{flex:none;width:1px;height:22px;background:var(--line);margin:0 4px}
-
-/* brigade + commande */
-.wrap{max-width:1320px;margin:0 auto;padding:30px max(20px,3vw) 80px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(24px,3vw,48px);align-items:start}
-.poste{padding-top:38px}
-.poste[hidden]{display:none}
-.ph{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1.5px dashed rgba(0,54,62,.3);margin-bottom:22px}
-.ph .no{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--mute)}
-.ph h2{margin:0;font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.03em}
-.ph p{margin:0;font-size:14px;font-style:italic;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px 18px}
-
-/* carte bon de commande, reprise de la page talents */
-.tk{position:relative;padding:12px 12px 14px;background:#fff;box-shadow:0 10px 24px rgba(0,54,62,.08);transform:rotate(var(--r,0deg));transition:transform .3s,box-shadow .3s;cursor:pointer;text-align:left;border:0;width:100%;
- -webkit-mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/12px 100%;mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/12px 100%}
-.tk:nth-child(3n){--r:-1.1deg}.tk:nth-child(3n+1){--r:.9deg}
-.tk:hover{transform:rotate(0) translateY(-6px);box-shadow:0 18px 34px rgba(0,54,62,.14)}
-.tk[hidden]{display:none}
-.tk-h{display:flex;justify-content:space-between;padding:4px 0 8px;border-bottom:1.5px dashed rgba(0,54,62,.3);font-size:8px;font-weight:800;letter-spacing:.14em;color:var(--mute)}
-.tk .im{position:relative;margin-top:10px;aspect-ratio:1/1.08;overflow:hidden;background:var(--paper)}
-.tk .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.tk:hover .im img{transform:scale(1.05)}
-.tk .ro{position:absolute;left:8px;bottom:8px;background:var(--petrol);color:#fff;font-size:8px;font-weight:800;letter-spacing:.14em;padding:4px 8px;border-radius:99px}
-.tk .ro{white-space:nowrap;max-width:calc(100% - 16px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:720px){.tk .ro{font-size:7px;letter-spacing:.06em;padding:4px 7px}}
-.tk b{display:block;margin-top:10px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tk .hd{font-size:11px;color:var(--mute);margin-top:1px}
-.tk-l{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;font-weight:600;color:var(--petrol2)}
-.tk-l strong{font-weight:800}
-.tk-f{display:flex;align-items:center;gap:10px;margin-top:10px}
-.tk-bar{flex:1;height:14px;background:repeating-linear-gradient(90deg,var(--petrol) 0 2px,transparent 2px 4px,var(--petrol) 4px 5px,transparent 5px 8px);opacity:.8}
-.add{flex:none;border:0;border-radius:999px;background:var(--lime);padding:7px 11px;font-size:9px;font-weight:800;letter-spacing:.14em;display:inline-flex;align-items:center;gap:5px;transition:background .2s,color .2s}
-.add::before{content:"+";font-size:13px;line-height:0}
-.tk.in .add{background:var(--petrol);color:#fff}
-.tk.in .add::before{content:"✓";font-size:11px}
-.tk .stamp{position:absolute;right:16px;top:44px;z-index:2;transform:rotate(-12deg) scale(.6);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;border:2px solid var(--petrol);background:var(--lime);font-size:10px;font-weight:800;letter-spacing:.2em;padding:4px 9px;border-radius:6px}
-.tk.in .stamp{opacity:1;transform:rotate(-12deg) scale(1)}
-
-/* le ticket de commande */
-.side{position:sticky;top:96px}
-.tick{position:relative;background:#fff;padding:20px 20px 26px;box-shadow:0 18px 40px rgba(0,54,62,.12)}
-.tick::before,.tick::after{content:"";position:absolute;left:0;right:0;height:10px}
-.tick::before{top:-9px;background:linear-gradient(-45deg,#fff 7px,transparent 0) 0 0/14px 10px,linear-gradient(45deg,#fff 7px,transparent 0) 0 0/14px 10px;background-repeat:repeat-x}
-.tick::after{bottom:-9px;background:linear-gradient(-135deg,#fff 7px,transparent 0) 0 0/14px 10px,linear-gradient(135deg,#fff 7px,transparent 0) 0 0/14px 10px;background-repeat:repeat-x}
-.tick .t1{display:flex;justify-content:space-between;align-items:center}
-.tick .t1 img{height:18px}
-.tick .t1 span{font-size:9px;font-weight:800;letter-spacing:.16em;color:var(--mute)}
-.tick h3{margin:14px 0 2px;font-size:22px;font-weight:800;letter-spacing:-.02em}
-.tick .t2{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mute);padding-bottom:12px;border-bottom:1.5px dashed rgba(0,54,62,.3)}
-.tick ul{list-style:none;margin:0;padding:6px 0;min-height:70px;max-height:42vh;overflow:auto}
-.tick li{display:grid;grid-template-columns:28px 1fr auto auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;animation:lin .35s cubic-bezier(.2,.7,.2,1)}
-@keyframes lin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
-.tick li img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:top}
-.tick li b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tick li small{font-size:11px;color:var(--mute);font-weight:600}
-.tick li button{border:0;background:none;padding:2px 4px;font-size:16px;line-height:1;color:var(--mute)}
-.tick .empty{padding:18px 0 6px;font-size:13px;line-height:1.5;color:var(--mute);font-style:italic}
-.tick .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1.5px dashed rgba(0,54,62,.3);font-size:10px;font-weight:800;letter-spacing:.16em}
-.tick .tot b{font-size:22px;letter-spacing:-.02em}
-.tick .go{width:100%;justify-content:center;margin-top:16px;padding:13px 16px}
-.tick .go[disabled]{opacity:.45;cursor:not-allowed}
-.tick .bars{height:22px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--petrol) 0 2px,transparent 2px 4px,var(--petrol) 4px 5px,transparent 5px 8px,var(--petrol) 8px 11px,transparent 11px 13px);opacity:.85}
-.ok .st{display:inline-block;transform:rotate(-8deg);border:2px solid var(--petrol);background:var(--lime);font-size:12px;font-weight:800;letter-spacing:.2em;padding:6px 12px;border-radius:6px}
-.ok p{font-size:13px;line-height:1.5;color:var(--mute);margin:14px 0 0}
-.side .hint{margin:22px 4px 0;font-size:12px;line-height:1.5;color:var(--mute)}
-.mob{display:none}
-
-/* fiche talent, meme construction que la page talent du roster kit média : texte à gauche, photo pleine hauteur à droite */
-.fiche{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,38,44,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
-.fiche.open{opacity:1;pointer-events:auto}
-.fc{position:relative;width:min(1180px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#F4F5F5;display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);transform:translateY(24px) scale(.98);transition:transform .4s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.3)}
-.fiche.open .fc{transform:none}
-.fc .pic{position:relative;min-height:560px;background:#fff}
-.fc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
-.fc .tx{padding:clamp(26px,3.6vw,54px);display:flex;flex-direction:column;justify-content:center;min-width:0}
-.fc .lg{height:22px;width:auto;align-self:flex-start}
-.fc .x{position:absolute;right:14px;top:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:var(--petrol);color:var(--lime);font-size:20px;line-height:1}
-.fc h3{margin:8px 0 0;font-size:clamp(36px,4.4vw,62px);font-weight:800;letter-spacing:-.04em;line-height:.98;text-transform:uppercase;overflow-wrap:anywhere}
-.fc .idl{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:12px}
-.fc .hd{font-size:16px;font-weight:600;color:var(--petrol)}
-.fc .idl .tg{padding:7px 14px;font-size:10px}
-.fc .idl .tg.out{border:1.5px solid var(--petrol);color:var(--petrol);letter-spacing:.18em;padding:6px 14px}
-.fc .pt{margin:20px 0 0;font-size:16px;font-weight:600;line-height:1.4;color:#3B4260;max-width:34em}
-.fc .nts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:24px}
-.fc .nts>div{background:#fff;border-radius:16px;padding:15px 16px 14px;min-width:0;box-shadow:0 2px 14px rgba(11,18,53,.05)}
-.fc .nts .nl{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.fc .nts svg{width:19px;height:19px;flex:none}
-.fc .nts b{display:block;margin-top:12px;font-size:clamp(24px,2.5vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
-.fc .nts small{display:block;margin-top:6px;font-size:11px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fc .sts{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;margin-top:24px}
-.fc .sts div{padding:0 16px;border-left:1px solid rgba(11,18,53,.15);min-width:0}
-.fc .sts div:first-child{padding-left:0;border-left:0}
-.fc .sts b{display:block;font-size:clamp(18px,1.8vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
-.fc .sts span{display:block;margin-top:6px;font-size:9px;font-weight:600;letter-spacing:.08em;line-height:1.35;color:var(--mute)}
-.fc .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
-.fc .acts .pill{padding:12px 18px}
-
-@media (max-width:1020px){
- .wrap{grid-template-columns:1fr}
- .side{display:none}
- .mob{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:45;justify-content:space-between;align-items:center;gap:12px;background:var(--petrol);color:#fff;border-radius:18px;padding:12px 12px 12px 18px;box-shadow:0 16px 40px rgba(0,38,44,.35);transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
- .mob.show{transform:none}
- .mob b{font-size:15px}
- .mob span{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;opacity:.7}
- .side.drawer{display:block;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:55;padding:18px 14px max(18px,env(safe-area-inset-bottom));background:rgba(0,38,44,.55);height:100%;overflow:auto}
- .side.drawer .tick{max-width:440px;margin:60px auto 0}
- .side.drawer .hint{display:none}
- .side .close{display:block}
-}
-.side .close{display:none;margin:12px auto 0;background:none;border:0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.18em}
-@media (max-width:720px){
- .top nav{display:none}
- .hero{grid-template-columns:1fr;padding-top:110px}
- .bar{top:58px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
- .tk{padding:9px 9px 11px}
- .tk b{font-size:13px}
- .tk .hd{font-size:10px}
- .add{padding:6px 8px;font-size:8px}
- .fc{grid-template-columns:1fr}
- .fc .pic{min-height:340px;order:-1}
- .fc .sts{grid-template-columns:1fr 1fr;gap:16px 0}
- .fc .sts div{padding:0 12px}
- .fc .sts div:nth-child(odd){padding-left:0;border-left:0}
- .wrap{padding-bottom:120px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-<style id="da-titres">
-h1,h2{text-transform:uppercase;letter-spacing:-.045em}
-h1 em,h2 em{font-style:normal;display:inline-block;padding:0 .14em;margin:.04em 0;background:var(--lime,#C6EE8B)!important;color:var(--petrol,#00363E);border-radius:.12em;transform:rotate(-1.5deg);line-height:1.02}
-</style>
-<script id="da-titres-js">
-addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('h1,h2').forEach(h=>{const cs=getComputedStyle(h),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.2;
-if(h.tagName=='H1'&&h.textContent.trim().length>42&&!h.closest('.home-txt')){h.style.fontSize=(fs*.8)+'px'}
-if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/fs<1.02&&getComputedStyle(h).whiteSpace!='nowrap'){h.style.lineHeight='1.04'}})});
-</script>
+<link rel="stylesheet" href="/pages-2027.css?v=1">
+<link rel="stylesheet" href="/roster/roster-2027.css?v=1">
 </head>
 <body>
 <header class="top" id="top">
- <a class="logo" href="../index.html" aria-label="Hiving Food"><img src="logo-hiving.png" alt="hiving"><img src="logo-food.png" alt="food"></a>
- <nav><a href="#roster-w" class="on">LE ROSTER</a><a href="../campagnes/index.html">LES CAMPAGNES</a><a href="../carnet/index.html">LE CARNET</a><a href="#" id="navCmd">MA COMMANDE</a></nav>
- <a class="pill lime" href="../index.html#fin">CONTACT</a>
+ <a class="logo" href="/index.html" aria-label="Hiving Food"><img src="/logo-hiving.png" alt="hiving"><img src="/logo-food.png" alt="food"></a>
+ <nav><a href="/roster/index.html" class="on" aria-current="page">Le roster</a><a href="/campagnes/index.html">Les campagnes</a><a href="/carnet/index.html">Le carnet</a></nav>
+ <a class="pill" href="/index.html#brief">Contact</a>
 </header>
 
-<section class="hero">
- <div>
-  <div class="tags"><span class="tg out">HIVING FOOD</span></div>
-  <h1>Le roster</h1>
-  <p class="s">Choisissez qui cuisine pour votre marque.</p>
-  <p class="p">Nos talents food en exclusivité. Ajoutez ceux qui vous plaisent à votre commande, elle part avec votre brief.</p>
- </div>
- <div class="kpi" id="kpi"></div>
-</section>
-
-
-<main class="wrap" id="roster-w">
- <div id="postes"><div class="grid" id="roster"></div></div>
- <aside class="side" id="side">
-  <div class="tick" id="tick">
-   <div class="t1"><img src="logo-hiving.png" alt="hiving"><span id="tno">COMMANDE N°001</span></div>
-   <h3>Votre commande</h3>
-   <div class="t2">TABLE · VOTRE MARQUE</div>
-   <div class="form">
-    <ul id="lines"></ul>
-    <div class="tot"><span>AUDIENCE CUMULÉE</span><b id="tot">0</b></div>
-    <a class="pill lime go" id="go" href="../index.html#brief" aria-disabled="true">PASSER AU BRIEF</a>
-   </div>
-   <div class="bars"></div>
-  </div>
-  <p class="hint">Votre sélection n'engage à rien. On vous conseille aussi si un autre talent colle mieux à votre marque.</p>
-  <button class="close" id="close">FERMER</button>
- </aside>
+<main class="ro">
+ <div class="ro-h"><h1>Quinze talents.<br>Faites votre casting.</h1><p><b>Ajoutez ceux qui vous plaisent,</b> votre sélection part avec votre brief.</p></div>
+ <ul class="ro-g" id="roster"></ul>
 </main>
 
-<button class="mob" id="mob" type="button"><div><span>MA COMMANDE</span><b id="mobN">0 talent</b></div><span class="pill lime">VOIR</span></button>
+<div class="ro-b" id="sel" role="region" aria-label="Votre sélection"><div id="selT"></div><a class="pill" href="/index.html#brief"><span id="selB">Lancer un brief</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div>
 
-<div class="fiche" id="fiche" aria-hidden="true">
- <div class="fc" role="dialog" aria-modal="true" aria-labelledby="fName">
-  <button class="x" id="fx" aria-label="Fermer">×</button>
-  <div class="tx">
-   <img class="lg" src="logo-hiving.png" alt="hiving">
-   <h3 id="fName"></h3>
-   <div class="idl"><span class="hd" id="fHd"></span><div class="tags" id="fTg"></div></div>
-   <p class="pt" id="fPt"></p>
-   <div class="nts" id="fNe"></div>
-   <div class="acts"><button class="pill lime" id="fAdd" type="button"></button><a class="pill" id="fL" href="#">VOIR SA PAGE →</a></div>
-  </div>
-  <div class="pic"><img id="fImg" alt=""></div>
- </div>
-</div>
-
+<footer class="f27" id="foot">
+<div class="f1">
+<div><span>4-10 rue Mozart, 92110 Clichy</span><a href="mailto:contact@hivingfood.fr">contact@hivingfood.fr</a><a href="tel:+33188479806">01 88 47 98 06</a></div>
+<div><a href="/roster/index.html">Talents</a><a href="/campagnes/index.html">Campagnes</a><a href="/studios.html">Cuisines</a><a href="https://hiving.me" target="_blank" rel="noopener">Hiving</a><a href="https://sense.contact" target="_blank" rel="noopener">Sënse</a></div>
+<div><a href="/carnet/index.html">Le carnet</a><a href="/expertises/index.html">Nos expertises</a><a href="/expertises/glossaire.html">Le glossaire</a></div>
+<div><a href="https://www.instagram.com/hivingfood/" target="_blank" rel="noopener">Instagram</a><a href="https://fr.linkedin.com/company/hivingfr" target="_blank" rel="noopener">LinkedIn</a><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Confidentialité</a><button type="button" data-hf-consent-open>Gérer mes cookies</button></div></div>
+<img class="f2" src="/grp/hiving-blanc-grand.webp" width="1600" height="516" alt="" loading="lazy">
+</footer>
 <script>
 var T=[
  {k:'qistoh',n:'Qistoh',h:'@qistoh',p:'chefs',r:'CHEF CUISINIER',pt:'Dix ans en cuisine aux côtés de Thierry Marx et Guy Martin, aujourd’hui au service d’une cuisine accessible à tous.',a:2420000.0,s:[["2,42 M", "AUDIENCE CUMULÉE"], ["22,05 M", "VUES INSTAGRAM / 30 J"], ["15 M", "VUES TIKTOK / 28 J"], ["25-44", "CŒUR D’AUDIENCE"]],ne:[["Instagram", "780 K", "@qistoh_"], ["TikTok", "742 K", "@qistoh"], ["YouTube", "309 K", "@qistoh7510"], ["Facebook", "588 K", "Qistoh"]],tg:["FOOD", "CHEF", "CREATEUR CULINAIRE"]},
@@ -275,63 +61,29 @@ var T=[
  {k:'aleratable',n:'Alex et Laura',h:'@aleratable',p:'duo',r:'CUISINE ET VOYAGE',pt:'Un duo de cuisiniers, deux visions, jamais d’accord sur ce qu’on mange.',a:152000.0,s:[["152 K", "AUDIENCE CUMULÉE"], ["1,64 M", "VUES INSTAGRAM / 30 J"], ["738 K", "VUES TIKTOK / 28 J"], ["25-44", "CŒUR D’AUDIENCE"]],ne:[["Instagram", "115 K", "@aleratable"], ["TikTok", "37,6 K", "@aleratable"]],tg:["FOOD", "DUELS", "VOYAGE"]}
 ];
 function fmt(a){return a>=1e6?(a/1e6).toFixed(2).replace(/0+$/,'').replace(/\.$/,'').replace('.',',')+' M':Math.round(a/1e3)+' K'}
-function pad(i){return (i<10?'0':'')+i}
-var byK={};T.forEach(function(t,i){t.i=i+1;byK[t.k]=t});
+var NOM={aleratable:'Alex et Laura',bash:'Cook With Bash'};
+var byK={};T.forEach(function(t){t.nom=NOM[t.k]||t.n;byK[t.k]=t});
+/* la sélection (hv-cmd) est relue par le formulaire de brief de l'accueil, elle part avec le message */
 var cmd=[];try{cmd=JSON.parse(localStorage.getItem('hv-cmd')||'[]').filter(function(k){return byK[k]})}catch(e){}
 function save(){try{localStorage.setItem('hv-cmd',JSON.stringify(cmd))}catch(e){}}
-
-/* chiffres du haut */
-var tot=T.reduce(function(s,t){return s+t.a},0);
-document.getElementById('kpi').innerHTML='<div><b>'+T.length+'</b><span>TALENTS</span></div><div><b>'+fmt(tot)+'</b><span>ABONNÉS CUMULÉS</span></div>';
-
-/* les postes et les bons */
-var ord=T.slice().sort(function(a,b){return b.a-a.a});
-document.getElementById('roster').innerHTML=ord.map(function(t,n){t.i=n+1;
-  return '<div class="tk" role="button" tabindex="0" data-k="'+t.k+'" aria-label="Voir la fiche de '+t.n+'"><div class="tk-h"><span>BON N°'+pad(t.i)+'</span><span>HIVING</span></div><div class="im"><img src="m/'+t.k+'.webp" alt="'+t.n+'" loading="lazy" decoding="async"><span class="ro">'+t.r+'</span></div><span class="stamp">PRIS</span><b>'+t.n+'</b><div class="hd">'+t.h+'</div><div class="tk-l"><span>'+(/ABONN/.test(t.s[0][1])?'Abonnés IG':'Audience')+'</span><strong>'+t.s[0][0]+'</strong></div><div class="tk-f"><div class="tk-bar"></div><button class="add" type="button" data-add="'+t.k+'">AJOUTER</button></div></div>'}).join('');
-
-/* la commande */
-var lines=document.getElementById('lines'),tick=document.getElementById('tick'),go=document.getElementById('go');
+/* ordre tiré au sort, personne n'est mis devant. Il reste le même pendant toute la visite, pour s'y retrouver en revenant */
+var ord=null;try{ord=JSON.parse(sessionStorage.getItem('hv-ordre'))}catch(e){}
+if(!ord||ord.length!==T.length||ord.some(function(k){return !byK[k]})){ord=T.map(function(t){return t.k});for(var i=ord.length-1;i>0;i--){var r=Math.floor(Math.random()*(i+1)),x=ord[i];ord[i]=ord[r];ord[r]=x}try{sessionStorage.setItem('hv-ordre',JSON.stringify(ord))}catch(e){}}
+var G=document.getElementById('roster'),S=document.getElementById('sel'),ST=document.getElementById('selT');
+G.innerHTML=ord.map(function(k,n){var t=byK[k];return '<li><a href="/talents/'+k+'.html" aria-label="Voir la page de '+t.nom+'"><figure><img src="/assets/accueil/'+k+'.webp" alt="'+t.nom+'"'+(n>7?' loading="lazy"':'')+' decoding="async"></figure><div class="ro-l"><span>'+t.nom+'</span><i>'+fmt(t.a)+'</i></div></a><button class="ro-p" type="button" data-k="'+k+'"><span><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span></button></li>'}).join('')
+ +'<li class="ro-a"><a href="/index.html#brief"><span>Vous hésitez&nbsp;?<br>On vous aide.</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></li>';
 function render(){
- document.querySelectorAll('.tk').forEach(function(c){var on=cmd.indexOf(c.dataset.k)>-1;c.classList.toggle('in',on);var b=c.querySelector('.add');b.textContent=on?'AJOUTÉ':'AJOUTER'});
- lines.innerHTML=cmd.length?cmd.map(function(k){var t=byK[k];return '<li><img src="m/'+k+'.webp" alt=""><b>'+t.n+'</b><small>'+t.s[0][0]+'</small><button data-rm="'+k+'" aria-label="Retirer '+t.n+'">×</button></li>'}).join(''):'<li class="empty" style="display:block;border:0;animation:none">Ajoutez des talents à votre commande, ils apparaissent ici.</li>';
- var s=cmd.reduce(function(s,k){return s+byK[k].a},0);document.getElementById('tot').textContent=cmd.length?fmt(s):'0';
- go.toggleAttribute('disabled',!cmd.length);go.setAttribute('aria-disabled',cmd.length?'false':'true');
- document.getElementById('mobN').textContent=cmd.length+' talent'+(cmd.length>1?'s':'')+(cmd.length?' · '+fmt(s):'');
- document.getElementById('mob').classList.toggle('show',cmd.length>0);
- var fk=document.getElementById('fiche').dataset.k;if(fk)setFAdd(fk);
-}
+ G.querySelectorAll('.ro-p').forEach(function(b){var on=cmd.indexOf(b.dataset.k)>-1;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Retirer ':'Ajouter ')+byK[b.dataset.k].nom)});
+ var n=cmd.length;if(n){ST.innerHTML=cmd.map(function(k){return '<button type="button" data-k="'+k+'" aria-label="Retirer '+byK[k].nom+'"><img src="/assets/accueil/'+k+'.webp" alt=""></button>'}).join('')+'<p aria-live="polite">'+n+(innerWidth<601?(n>1?' choisis':' choisi'):n>1?' talents choisis':' talent choisi')+'</p>';document.getElementById('selB').textContent=innerWidth<801||n<2?'Lancer un brief':'Lancer un brief avec eux'}
+ voir()}
 function toggle(k){var i=cmd.indexOf(k);if(i>-1)cmd.splice(i,1);else cmd.push(k);save();render()}
-document.getElementById('postes').addEventListener('click',function(e){var a=e.target.closest('[data-add]');if(a){e.stopPropagation();toggle(a.dataset.add);return}var c=e.target.closest('.tk');if(c)openF(c.dataset.k)});
-document.getElementById('postes').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var c=e.target.closest('.tk');if(c&&!e.target.closest('[data-add]')){e.preventDefault();openF(c.dataset.k)}});
-lines.addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b)toggle(b.dataset.rm)});
-/* la commande part avec le formulaire de brief de l'accueil, qui relit hv-cmd */
-go.addEventListener('click',function(e){if(!cmd.length)e.preventDefault()});
-
-/* la commande sur telephone */
-var side=document.getElementById('side');
-function openD(){side.classList.add('drawer');document.body.style.overflow='hidden'}
-function closeD(){side.classList.remove('drawer');document.body.style.overflow=''}
-document.getElementById('mob').addEventListener('click',openD);
-document.getElementById('close').addEventListener('click',closeD);
-side.addEventListener('click',function(e){if(e.target===side)closeD()});
-document.getElementById('navCmd').addEventListener('click',function(e){e.preventDefault();if(innerWidth<=1020)openD();else{tick.scrollIntoView({behavior:'smooth',block:'center'})}});
-
-/* la fiche talent */
-var F=document.getElementById('fiche'),last=null;
-function setFAdd(k){var on=cmd.indexOf(k)>-1,b=document.getElementById('fAdd');b.textContent=on?'✓ DANS LA COMMANDE':'+ AJOUTER À MA COMMANDE';b.classList.toggle('dark',on);b.classList.toggle('lime',!on)}
-var NI={Instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>',TikTok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.2a3.9 3.9 0 1 1-3.9-3.9"/><path d="M14 3c.5 2.7 2.3 4.5 5.2 4.7"/></svg>',YouTube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>',Facebook:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M13.6 21.4V14h2.3l.4-2.7h-2.7V9.6c0-.8.3-1.3 1.4-1.3h1.4V5.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2H8.7V14h2.3v7.4"/></svg>'};
-function openF(k){var t=byK[k];last=document.activeElement;F.dataset.k=k;
- document.getElementById('fImg').src='m/'+k+'.webp';document.getElementById('fL').href='../talents/'+k+'.html';document.getElementById('fImg').alt=t.n;
- document.getElementById('fName').textContent=t.n;document.getElementById('fHd').textContent=t.h;document.getElementById('fPt').textContent=t.pt;
- document.getElementById('fTg').innerHTML=t.tg.map(function(x,i){return '<span class="tg '+(i===0?'lime':i===1?'navy':'out')+'">'+x+'</span>'}).join('');
- document.getElementById('fNe').innerHTML=t.ne.map(function(n){return '<div><span class="nl">'+(NI[n[0]]||'')+n[0]+'</span><b>'+n[1]+'</b><small>'+n[2]+'</small></div>'}).join('');
- setFAdd(k);F.classList.add('open');F.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';document.getElementById('fx').focus()}
-function closeF(){F.classList.remove('open');F.setAttribute('aria-hidden','true');delete F.dataset.k;if(!side.classList.contains('drawer'))document.body.style.overflow='';if(last)last.focus()}
-document.getElementById('fx').addEventListener('click',closeF);
-F.addEventListener('click',function(e){if(e.target===F)closeF()});
-document.getElementById('fAdd').addEventListener('click',function(){toggle(F.dataset.k)});
-addEventListener('keydown',function(e){if(e.key==='Escape'){if(F.classList.contains('open'))closeF();else closeD()}});
-addEventListener('scroll',function(){document.getElementById('top').classList.toggle('sc',scrollY>10)},{passive:true});
+G.addEventListener('click',function(e){var b=e.target.closest('.ro-p');if(b)toggle(b.dataset.k)});
+ST.addEventListener('click',function(e){var b=e.target.closest('button');if(b)toggle(b.dataset.k)});
+/* la barre s'efface quand le bas de page est bien visible */
+var bas=false;function voir(){var on=cmd.length>0&&!bas;S.classList.toggle('on',on);document.body.classList.toggle('choix',on)}
+new IntersectionObserver(function(es){bas=es[es.length-1].isIntersecting;voir()},{rootMargin:'0px 0px -180px 0px'}).observe(document.getElementById('foot'));
+/* au retour d'une page talent, la sélection a pu changer */
+addEventListener('pageshow',function(e){if(e.persisted){try{cmd=JSON.parse(localStorage.getItem('hv-cmd')||'[]').filter(function(k){return byK[k]})}catch(x){}render()}});
 render();
 </script>
 <!-- ===== bouton « retourner où vous en étiez » (commun à toutes les pages) ===== -->
