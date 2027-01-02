@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : roster, la sélection devient une pizza sur une pelle, une part par talent. À six elle cuit, la pelle part et revient vide, une boîte se range à côté du texte. Images dans assets/roster/.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : mode nuit supprimé de toutes les pages, bouton compris. Accents remis dans les mentions légales et la confidentialité, aucun mot changé.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : les 15 pages talents, la page campagnes et les 28 campagnes reprennent celles du nouveau hiving.me. Un clic sur une campagne ouvre sa page, la vidéo joue dedans. Brief court sur chaque page talent, même envoi que l’accueil. Mentions légales, confidentialité et page introuvable dans le même style, textes légaux inchangés. Adresses, titres et descriptions inchangés.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : nouvelle page roster, « Quinze talents. Faites votre casting. ». Le + ajoute au brief, la photo ouvre la page du talent, plus de petite fenêtre. Ordre tiré au sort à chaque visite. Barre du haut, boutons et bas de page communs dans `pages-2027.css`.

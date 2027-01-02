@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pages-2027.css?v=2">
-<link rel="stylesheet" href="/roster/roster-2027.css?v=2">
+<link rel="stylesheet" href="/roster/roster-2027.css?v=3">
 <meta name="theme-color" content="#ffffff">
 </head>
 <body>
@@ -27,11 +27,12 @@
 </header>
 
 <main class="ro">
- <div class="ro-h"><h1>Quinze talents.<br>Faites votre casting.</h1><p><b>Ajoutez ceux qui vous plaisent,</b> votre sélection part avec votre brief.</p></div>
+ <div class="ro-h"><div class="ro-pz" aria-hidden="true"><div class="ro-pe"><img src="/assets/roster/pelle.webp" width="1100" height="863" alt=""><span><img src="/assets/roster/part-1.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-2.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-3.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-4.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-5.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-6.webp" width="1100" height="863" alt=""></span></div></div><h1>Quinze talents.<br>Faites votre pizza.</h1><p class="ro-i"><b>Ajoutez ceux qui vous plaisent,</b> votre sélection part avec votre brief.</p>
+ <div class="ro-c" id="choix"><p id="choixT" aria-live="polite"></p><span class="ro-bx" aria-hidden="true"></span><a class="pill" href="/index.html#brief">Lancer un brief</a></div></div>
  <ul class="ro-g" id="roster"></ul>
 </main>
 
-<div class="ro-b" id="sel" role="region" aria-label="Votre sélection"><div id="selT"></div><a class="pill" href="/index.html#brief"><span id="selB">Lancer un brief</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></div>
+<div class="ro-b" id="sel" role="region" aria-label="Votre sélection"><div class="ro-pz" aria-hidden="true"><div class="ro-pe"><img src="/assets/roster/pelle.webp" width="1100" height="863" alt=""><span><img src="/assets/roster/part-1.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-2.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-3.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-4.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-5.webp" width="1100" height="863" alt=""><img src="/assets/roster/part-6.webp" width="1100" height="863" alt=""></span></div></div><p id="selT" aria-live="polite"></p><span class="ro-bx" aria-hidden="true"></span><a class="pill" href="/index.html#brief">Lancer un brief</a></div>
 
 <footer class="f27" id="foot">
 <div class="f1">
@@ -68,16 +69,30 @@ function save(){try{localStorage.setItem('hv-cmd',JSON.stringify(cmd))}catch(e){
 /* ordre tiré au sort, personne n'est mis devant. Il reste le même pendant toute la visite, pour s'y retrouver en revenant */
 var ord=null;try{ord=JSON.parse(sessionStorage.getItem('hv-ordre'))}catch(e){}
 if(!ord||ord.length!==T.length||ord.some(function(k){return !byK[k]})){ord=T.map(function(t){return t.k});for(var i=ord.length-1;i>0;i--){var r=Math.floor(Math.random()*(i+1)),x=ord[i];ord[i]=ord[r];ord[r]=x}try{sessionStorage.setItem('hv-ordre',JSON.stringify(ord))}catch(e){}}
-var G=document.getElementById('roster'),S=document.getElementById('sel'),ST=document.getElementById('selT');
+var G=document.getElementById('roster'),S=document.getElementById('sel'),ST=document.getElementById('selT'),CT=document.getElementById('choixT');
+/* la pizza : une part par talent. À six elle finit de cuire, la pelle part avec et revient vide, et une boîte se range à côté du texte */
+var PZ=[].slice.call(document.querySelectorAll('.ro-pz')).map(function(z){return {pe:z.firstChild,pa:z.querySelector('span'),im:[].slice.call(z.querySelectorAll('span img'))}}),BX=[].slice.call(document.querySelectorAll('.ro-bx')),vu=-1,four=false,doux=matchMedia('(prefers-reduced-motion:reduce)').matches||!document.body.animate;
+function parts(r,anime){PZ.forEach(function(z){z.im.forEach(function(m,i){var on=i<r,av=m.classList.contains('on');m.classList.toggle('on',on);if(on&&!av&&anime&&!doux)m.animate([{transform:'translateY(-16%) scale(1.12)',opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.3,.9,.4,1)'})})})}
+function boites(q){BX.forEach(function(b){var av=b.children.length;if(av===q)return;b.innerHTML='';for(var i=0;i<q;i++){var m=document.createElement('img');m.src='/assets/roster/boite.webp';m.alt='';b.appendChild(m);if(i===q-1&&q>av&&vu>-1&&!doux)m.animate([{transform:'scale(.5)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'none'}],{duration:260,easing:'ease-out'})}})}
+function pizza(){var n=cmd.length,av=vu;if(four)return;vu=n;
+ if(av>-1&&n>av&&n%6===0&&!doux){four=true;parts(6,true);
+  PZ.forEach(function(z){z.pa.animate([{transform:'none',filter:'none'},{transform:'scale(1.05)',filter:'brightness(1.08) saturate(1.1)',offset:.45},{transform:'none',filter:'brightness(.79) saturate(1.35)'}],{duration:400,delay:180,easing:'ease-in-out',fill:'forwards'});
+   z.pe.animate([{transform:'none'},{transform:'translateX(-115%)'}],{duration:260,delay:620,easing:'cubic-bezier(.6,0,.9,.5)',fill:'forwards'})});
+  setTimeout(function(){four=false;vu=cmd.length;PZ.forEach(function(z){z.pa.getAnimations().concat(z.pe.getAnimations()).forEach(function(a){a.cancel()});z.pe.animate([{transform:'translateX(-115%)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.3,1)'})});PZ.forEach(function(z){z.im.forEach(function(m){m.style.transition='none';m.classList.remove('on')});z.pe.offsetWidth;z.im.forEach(function(m){m.style.transition=''})});parts(vu%6);boites(Math.floor(vu/6))},890);return}
+ parts(n%6,av>-1);boites(Math.floor(n/6))}
 G.innerHTML=ord.map(function(k,n){var t=byK[k];return '<li><a href="/talents/'+k+'.html" aria-label="Voir la page de '+t.nom+'"><figure><img src="/assets/accueil/'+k+'.webp" alt="'+t.nom+'"'+(n>7?' loading="lazy"':'')+' decoding="async"></figure><div class="ro-l"><span>'+t.nom+'</span><i>'+fmt(t.a)+'</i></div></a><button class="ro-p" type="button" data-k="'+k+'"><span><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span></button></li>'}).join('')
  +'<li class="ro-a"><a href="/index.html#brief"><span>Vous hésitez&nbsp;?<br>On vous aide.</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg></a></li>';
 function render(){
  G.querySelectorAll('.ro-p').forEach(function(b){var on=cmd.indexOf(b.dataset.k)>-1;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?'Retirer ':'Ajouter ')+byK[b.dataset.k].nom)});
- var n=cmd.length;if(n){ST.innerHTML=cmd.map(function(k){return '<button type="button" data-k="'+k+'" aria-label="Retirer '+byK[k].nom+'"><img src="/assets/accueil/'+k+'.webp" alt=""></button>'}).join('')+'<p aria-live="polite">'+n+(innerWidth<601?(n>1?' choisis':' choisi'):n>1?' talents choisis':' talent choisi')+'</p>';document.getElementById('selB').textContent=innerWidth<801||n<2?'Lancer un brief':'Lancer un brief avec eux'}
+ var n=cmd.length,t='<b>'+n+(n>1?' talents choisis':' talent choisi')+'</b>';
+ CT.innerHTML=t+cmd.map(function(k){return '<span>'+byK[k].nom+'</span>'}).join(', ');ST.innerHTML='<b>'+n+(n>1?' talents':' talent')+'</b>';
+ document.body.classList.toggle('plein',n>0);haut();pizza()
  voir()}
+/* la boîte rangée fait la hauteur du texte, du nombre de talents au dernier nom */
+function haut(){var x=CT.offsetHeight;if(x)CT.parentNode.style.setProperty('--hb',Math.min(100,Math.max(44,x-12))+'px')}
+addEventListener('resize',haut);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(haut);
 function toggle(k){var i=cmd.indexOf(k);if(i>-1)cmd.splice(i,1);else cmd.push(k);save();render()}
 G.addEventListener('click',function(e){var b=e.target.closest('.ro-p');if(b)toggle(b.dataset.k)});
-ST.addEventListener('click',function(e){var b=e.target.closest('button');if(b)toggle(b.dataset.k)});
 /* la barre s'efface quand le bas de page est bien visible */
 var bas=false;function voir(){var on=cmd.length>0&&!bas;S.classList.toggle('on',on);document.body.classList.toggle('choix',on)}
 new IntersectionObserver(function(es){bas=es[es.length-1].isIntersecting;voir()},{rootMargin:'0px 0px -180px 0px'}).observe(document.getElementById('foot'));
