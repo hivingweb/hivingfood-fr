@@ -59,7 +59,26 @@
     var film = s.querySelector('video'), cmd = document.getElementById('bfCmd'), fini = false;
     s.querySelector('.bx-f').appendChild(f); if (cmd) s.appendChild(cmd);
     if (calme || innerWidth > 500 && innerWidth < 1000 || location.hash === '#brief') return;
-    function montre() { if (fini) return; fini = true; s.classList.remove('va'); s.classList.add('la', 'part'); }
+    // pendant l'animation la page se cale sur la boîte et on ne peut pas descendre. Remonter reste possible, et tout se relâche au plus tard après 3,2 s
+    var tenu = false, geste = 0, doigt = 0;
+    function cote() { var b = document.getElementById('top'); return Math.round(s.getBoundingClientRect().top + scrollY - (b ? b.offsetHeight : 80)); }
+    function stoppe(e) { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); }
+    function molette(e) { if (e.deltaY > 0 && !e.ctrlKey) stoppe(e); }
+    function pose(e) { doigt = e.touches[0].clientY; }
+    function glisse(e) { if (e.touches.length === 1 && e.touches[0].clientY < doigt) stoppe(e); }
+    function touche(e) { if (/^(ArrowDown|PageDown|End| )$/.test(e.key) && !(e.key === ' ' && e.shiftKey) && !e.target.closest('input,textarea,select,button,a')) stoppe(e); }
+    function borne() { var y = cote(); if (!window.hvLenis && scrollY > y + 1) scrollTo({ top: y, behavior: 'instant' }); }
+    function ecoute(quoi) { var o = { capture: true, passive: false }; [['wheel', molette], ['touchstart', pose], ['touchmove', glisse], ['keydown', touche], ['scroll', borne]].forEach(function (x) { window[quoi](x[0], x[1], o); }); }
+    function tiens() {
+      // un lien qui ne fait que passer devant la boîte n'est pas retenu
+      if (tenu || performance.now() - geste > 1500) return; tenu = true; ecoute('addEventListener');
+      if (window.hvLenis) hvLenis.scrollTo(cote(), { duration: .6 }); else scrollTo({ top: cote(), behavior: 'smooth' });
+      setTimeout(relache, 3200);
+    }
+    function relache() { if (!tenu) return; tenu = false; ecoute('removeEventListener'); }
+    ['wheel', 'touchmove', 'keydown'].forEach(function (x) { addEventListener(x, function () { geste = performance.now(); }, { passive: true, capture: true }); });
+    addEventListener('click', function () { geste = -1e4; }, true);
+    function montre() { if (fini) return; fini = true; relache(); s.classList.remove('va'); s.classList.add('la', 'part'); }
     s.classList.add('va'); var tel = innerWidth <= 500;
     // le film se charge un peu avant d'arriver dessus, ou tout de suite si on y saute d'un coup
     function charge() { if (film.src) return; s.querySelector('img').loading = 'eager'; film.muted = true; film.preload = 'auto'; film.src = 'assets/brief/' + (tel ? 'boite-telephone' : 'boite-ordi') + '.mp4?v=1'; }
@@ -72,7 +91,7 @@
       var e = E[E.length - 1], plein = Math.min(s.offsetHeight, innerHeight - 80), h = e.intersectionRect.height; if (h >= plein * (tel ? .68 : .8)) part();
     }, { threshold: [0, .1, .2, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75, .8, .85, .9, .95, 1] }); vu.observe(s);
     function part() {
-      if (parti) return; parti = true; vu.disconnect(); s.classList.add('part');
+      if (parti) return; parti = true; vu.disconnect(); s.classList.add('part'); tiens();
       charge(); var essais = 0;
       // si le navigateur refuse de lancer le film, on réessaie deux fois avant de montrer la boîte ouverte
       (function lance() { if (fini) return; var j = film.play(); if (j && j.catch) j.catch(function () { if (++essais < 3) setTimeout(lance, 250); else montre(); }); })();
