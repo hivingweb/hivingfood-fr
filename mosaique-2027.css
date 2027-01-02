@@ -63,13 +63,14 @@ html.nuit .mz-t .mz-b:not(.n) svg.ch{color:#00363E}
 html.nuit .mz-bas{background:#fff;color:#00363E!important}
 .mz-br{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.01em}
 .mz-br svg.ch{transition:transform .2s}
-.mz-k{position:relative;overflow:hidden;will-change:clip-path}
+.ph{position:absolute;inset:0;overflow:hidden}
+.mz-k{position:relative;will-change:clip-path}
 .mz-k[data-c=h]{grid-area:h}.mz-k[data-c=t]{grid-area:t}.mz-k[data-c=g]{grid-area:g}.mz-k[data-c=b]{grid-area:b}.mz-k[data-c=r]{grid-area:r;background:#00363E}.mz-k[data-c=v]{display:none;background:#DCE7E0}
 .mz-k img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;scale:var(--z,1);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .mz-k[data-c=h] img{object-position:50% 24%}.mz-k[data-c=t] img{object-position:50% 30%}.mz-k[data-c=g] img{object-position:40% 60%}.mz-k[data-c=b] img{object-position:88% 50%}
-.mz-k b{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:.42em;padding:.5em .75em .5em;background:#fff;color:#00363E;font-weight:800;font-size:clamp(17px,1.4vw,26px);letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
+.mz-k b{position:absolute;left:-1px;bottom:-1px;border:solid #fff;border-width:0 0 1px 1px;display:flex;align-items:center;gap:.42em;padding:.5em .75em .5em;background:#fff;color:#00363E;font-weight:800;font-size:clamp(17px,1.4vw,26px);letter-spacing:-.045em;line-height:1.1;white-space:nowrap}
 .mz-k b svg.ch{width:.5em;height:.5em;transition:transform .25s}
-.mz-k[data-c=r] b{background:none;color:#fff}.mz-k[data-c=v] b{background:none}
+.mz-k[data-c=r] b{background:none;border-color:transparent;color:#fff}.mz-k[data-c=v] b{background:none;border-color:transparent}
 .mz-logo{position:absolute;inset:0;margin:auto;height:34%;fill:#fff;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.mz-k:hover img,.mz-k:hover .mz-logo{transform:scale(1.05)}.mz-k:hover b svg.ch,.mz-br:hover svg.ch{transform:translateX(5px)}}
 /* écran étroit ou debout : le titre en haut, six cases dessous */
