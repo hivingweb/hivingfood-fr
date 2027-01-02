@@ -82,6 +82,75 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 .ph2 .v{display:flex;align-items:center;justify-content:center;background:#00363E}.ph2 .v svg{width:46%;fill:#C6EE8B}
 @media(max-width:800px){.ph2{padding:46px 20px 44px}.ph2 h2{font-size:8.7vw;line-height:1.08}.ph2 .o{display:block}.ph2 .o+.o{margin-top:0}.ph2 .o>span{display:inline}.ph2 em{vertical-align:middle;margin:-.08em 0 0 .06em}.ph2 em i{width:.9em;height:.9em}.ph2 .p{display:none}.ph2 em+span:before{content:"\A";white-space:pre}}
 
+/* le brief dans la boîte : la dernière part et la feuille à remplir. Tout est placé en --u, l'unité du décor 3D, pour que le formulaire reste posé sur la feuille à toutes les tailles */
+.bx{--u:max(.88px,min(100vw/1130,(100vh - 81px)/703));position:relative;z-index:7;overflow:hidden;min-height:max(calc(100vh - 81px),703*var(--u));scroll-margin-top:81px;background:#00363E;color:#fff;font-family:Poppins,sans-serif}
+.bx *{box-sizing:border-box}
+.bx-s,.bx-f,.bx-t{position:absolute;left:50%;top:50%}
+.bx-s{width:calc(2000*var(--u));height:calc(1000*var(--u));transform:translate(-50%,-50%)}
+.bx-s img,.bx-s video{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
+.bx-s video{opacity:0}
+.bx.va .bx-s img{opacity:0}.bx.va .bx-s video{opacity:1}
+.bx-t{z-index:2;width:min(100vw,1100*var(--u));margin-top:calc(-325*var(--u));transform:translateX(-50%);text-align:center}
+.bx-t h2{margin:0;font-weight:800;font-size:calc(54*var(--u));line-height:1;letter-spacing:-.055em!important;text-transform:none;color:#fff}.bx-t br{display:none}
+.bx-t p{margin:calc(9*var(--u)) 0 0;font-weight:500;font-size:calc(17*var(--u));line-height:1.45;color:#b9cdc8}.bx-t b{font-weight:700;color:#fff}
+.bx-f{z-index:3;width:calc(474*var(--u));height:calc(304*var(--u));margin:calc(-16*var(--u)) 0 0 calc(-92*var(--u));transition:opacity .45s}
+.bx.va:not(.ouvre) .bx-f,.bx.va:not(.ouvre) .bf-cmd{opacity:0;visibility:hidden}
+/* les talents choisis sur le roster s'écrivent dans le couvercle */
+.bx .bf-cmd{position:absolute;z-index:3;left:50%;top:50%;width:calc(760*var(--u));margin:calc(-118*var(--u)) 0 0;transform:translate(-50%,-50%);padding:0;border-radius:0;background:none;text-align:center;color:#00363E;font-weight:500;font-size:calc(16*var(--u));line-height:1.4;letter-spacing:-.01em;transition:opacity .45s}
+.bx .bf-cmd b{display:inline;font-size:1em;letter-spacing:-.02em}
+.bx .bf{position:static;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;color:#00363E}
+.bx .bf form{height:100%;display:flex;flex-direction:column}
+.bx .bf-k{display:flex;justify-content:space-between;align-items:baseline;font-weight:800!important;font-size:calc(26*var(--u))!important;line-height:1.1;letter-spacing:-.055em!important;color:#00363E}.bx .bf-k small{font-weight:600;font-size:calc(13*var(--u));letter-spacing:-.02em;color:#5A6383}
+.bx .bf-bar{gap:calc(6*var(--u));margin:calc(7*var(--u)) 0 calc(11*var(--u))}.bx .bf-bar i{height:calc(3*var(--u));border-radius:0}.bx .bf-bar i.on{background:#00363E!important}
+.bx .bf-st{flex:none}.bx .bf-st.on{display:grid;grid-template-columns:1fr 1fr;gap:calc(9*var(--u)) calc(8*var(--u))}.bx .bf form h3{display:none}.bx .bf.sent form{display:none}
+.bx .bf-k,.bx .bf-l,.bx .bf-act .pill,.bx .bf-ok .st,.bx .bf-cmd b{text-transform:none!important}.bx .bf-k::first-letter,.bx .bf-l::first-letter,.bx .pill::first-letter{text-transform:none!important}
+.bx .bf-f{margin:0;grid-column:1/-1;min-width:0}.bx .bf-st[data-s="2"] .bf-f:not(:nth-child(3)),.bx .bf-st[data-s="3"] .bf-f:nth-child(n+3){grid-column:auto}.bx .bf-st[data-s="2"] .bf-f:nth-child(3){order:3}
+.bx .bf-l{margin:0 0 calc(6*var(--u));font-weight:600;font-size:calc(13.5*var(--u));line-height:1.35;letter-spacing:-.02em;color:#00363E}
+.bx .bf-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(7*var(--u))}.bx .bf-chips label{display:grid;grid-column:span 3}.bx .bf-st[data-s="1"] .bf-chips label:last-child{grid-column:1/-1}
+.bx .bf-st[data-s="2"] .bf-chips label{grid-column:span 2}.bx .bf-st[data-s="2"] .bf-chips label:nth-child(n+4){grid-column:span 3}
+.bx .bf-chips span{display:grid;place-items:center;padding:0 2px;height:calc(41*var(--u));border:0;border-radius:0;background:#F3E1C6;font-weight:700;font-size:calc(13.5*var(--u));letter-spacing:-.045em;white-space:nowrap;color:#00363E}
+.bx .bf-st[data-s="2"] .bf-chips span{height:calc(34*var(--u))}
+.bx .bf-chips input:checked+span{background:#00363E;color:#fff}@media(hover:hover){.bx .bf-chips label:hover input:not(:checked)+span{background:#EBD2AC}}
+.bx .bf input[type=text],.bx .bf input[type=email],.bx .bf select,.bx .bf textarea{display:block;height:calc(38*var(--u));padding:0 calc(11*var(--u));border:1.5px solid rgba(0,54,62,.22);border-radius:0;background:#fffdf8!important;color:#00363E!important;color-scheme:light;font-weight:500;font-size:calc(14*var(--u));letter-spacing:-.02em}
+.bx .bf textarea{height:calc(68*var(--u));min-height:0;padding-top:calc(8*var(--u));line-height:1.4;resize:none}
+.bx .bf input:focus,.bx .bf select:focus,.bx .bf textarea:focus{border-color:#00363E}.bx .bf .bad{border-color:#B3261E!important}
+.bx .bf-hp{width:1px!important}
+.bx .bf-msg{position:absolute;right:calc(48*var(--u));top:calc(13*var(--u));transform:translateY(-50%);width:calc(285*var(--u));min-height:0;margin:0;text-align:right;font-weight:600;font-size:calc(12*var(--u));line-height:1.25;letter-spacing:-.02em;color:#B3261E}.bx .bf-msg.info{color:#5A6383}
+.bx .bf-act{margin-top:calc(14*var(--u));gap:calc(8*var(--u))}
+.bx .bf-act .pill{display:flex;align-items:center;justify-content:center;gap:.32em;height:calc(44*var(--u));padding:0 calc(22*var(--u));border-radius:99px;font-weight:700;font-size:calc(14.5*var(--u));letter-spacing:-.02em!important}.bx .bf-act .pill[hidden]{display:none}
+.bx .bf-act .dark{flex:1;background:#00363E!important;border-color:#00363E!important;color:#fff!important}.bx .bf-act .ghost{background:none!important;border:1.5px solid rgba(0,54,62,.3)!important;color:#00363E!important}
+.bx svg.ch{width:.6em;height:.6em;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.bx .bf-ok{padding:calc(62*var(--u)) 0 0;color:#00363E}.bx .bf-ok .st{transform:none;border:0;border-radius:0;padding:.35em .7em;letter-spacing:-.02em;font-weight:700;font-size:calc(14*var(--u))}.bx .bf-ok h3{margin:calc(12*var(--u)) 0 calc(6*var(--u));font-size:calc(30*var(--u));letter-spacing:-.055em}.bx .bf-ok p{font-size:calc(15*var(--u));color:#5A6383}
+.bx :focus-visible{outline:2px solid #00363E;outline-offset:2px}
+/* téléphone et tablette : la boîte passe en hauteur, la part puis la feuille */
+@media(max-width:999px){
+.bx{--u:min(100vw/390,1.35px);min-height:0;height:calc(1085*var(--u));scroll-margin-top:74px}
+.bx-s{width:calc(750*var(--u));height:100%}
+.bx-t{width:calc(330*var(--u));margin-top:calc(-516*var(--u))}.bx-t h2{font-size:calc(36*var(--u))}.bx-t br{display:inline}.bx-t p{margin-top:calc(8*var(--u));font-size:calc(15*var(--u));line-height:1.4}
+.bx-f{width:calc(208*var(--u));height:calc(384*var(--u));margin:calc(112*var(--u)) 0 0 calc(-99*var(--u))}.bx .bf-act .dark span{display:none}
+.bx .bf{scroll-margin-top:96px}
+.bx .bf-cmd{width:calc(240*var(--u));margin-top:calc(-215*var(--u));font-size:calc(14*var(--u))}
+.bx .bf-k{font-size:calc(23*var(--u))!important}.bx .bf-bar{margin-bottom:calc(9*var(--u))}
+.bx .bf-st.on{gap:calc(8*var(--u)) calc(6*var(--u))}
+.bx .bf-st[data-s] .bf-f:nth-child(n):nth-child(n){grid-column:1/-1;order:0}
+.bx .bf-l{margin-bottom:calc(4*var(--u));font-size:calc(13*var(--u))}
+.bx .bf-chips{gap:calc(6*var(--u))}.bx .bf-st[data-s="1"] .bf-chips label:nth-child(n){grid-column:1/-1}.bx .bf-st[data-s="2"] .bf-chips label:nth-child(n){grid-column:span 3}.bx .bf-st[data-s="2"] .bf-chips label:last-child{grid-column:1/-1}
+.bx .bf-chips span{height:calc(37*var(--u));font-size:calc(12.5*var(--u))}.bx .bf-st[data-s="2"] .bf-chips span{height:calc(32*var(--u));font-size:calc(11.5*var(--u))}
+.bx .bf input[type=text],.bx .bf input[type=email],.bx .bf select,.bx .bf textarea{height:calc(36*var(--u));font-size:16px;padding-left:9px;padding-right:9px}.bx .bf textarea{height:calc(76*var(--u))}
+.bx .bf-msg{position:static;transform:none;width:auto;text-align:left;margin-top:calc(6*var(--u))}.bx .bf-msg:empty{display:none}
+.bx .bf-act{margin-top:calc(10*var(--u))}.bx .bf-act .pill{height:calc(42*var(--u));padding:0 calc(14*var(--u));font-size:calc(14*var(--u));white-space:nowrap}
+.bx .bf-ok{padding-top:calc(90*var(--u))}.bx .bf-ok h3{font-size:calc(25*var(--u));line-height:1.05}
+}
+@media(max-width:500px){.bx-s{width:calc(390*var(--u))}}
+
+/* les questions, juste en dessous, calées sur les mêmes bords que le reste */
+body #faq.fq{padding:clamp(48px,7vh,76px) 40px!important}
+html:not(.nuit) body #faq.fq{background:#fff}body #faq .fq-in{max-width:none!important;width:100%!important;padding:0!important}body #faq .fq-hd .tg{display:none}body #faq .fq-hd h2{margin:0;font-size:clamp(30px,2.8vw,54px);line-height:1.02;letter-spacing:-.055em!important;white-space:nowrap}body #faq .fq-hd p{margin-top:14px}
+body #faq .fq-q span:nth-child(2){text-wrap:balance}
+@media(max-width:800px){body #faq.fq{padding:46px 20px!important}body #faq .fq-in{gap:24px}body #faq .fq-hd h2{font-size:clamp(28px,7.9vw,56px)}}
+/* le formulaire n'est plus dans le bas de page, il n'y reste que les coordonnées */
+#fin{display:none!important}.foot .foot-hero{display:block!important}.foot{padding-top:64px!important}.foot .fin-contact{margin:0}
+
 /* les anciennes pages du burger, plus bas, feraient doublon */
 #p-studio,#p-brief,#p-talents,#p-idee,#p-fraicheur,#p-diffusion,#p-resultats{display:none!important}
 

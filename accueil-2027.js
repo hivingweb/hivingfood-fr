@@ -37,18 +37,37 @@
   })();
 
   // les liens vers les anciennes pages du burger mènent aux nouveaux blocs
-  addEventListener('load', function () { var V = { brief: 'methode', idee: 'methode', fraicheur: 'methode', diffusion: 'methode', talents: 'talents', studio: 'cuisines', resultats: 'campagnes' }; [].forEach.call(document.querySelectorAll('a[href^="#p-"]'), function (a) { var v = V[a.getAttribute('href').slice(3)]; if (v) a.setAttribute('href', '#' + v); }); });
+  addEventListener('load', function () { var V = { brief: 'votre-brief', idee: 'methode', fraicheur: 'methode', diffusion: 'methode', talents: 'talents', studio: 'cuisines', resultats: 'campagnes' }; [].forEach.call(document.querySelectorAll('a[href^="#p-"]'), function (a) { var v = V[a.getAttribute('href').slice(3)]; if (v) a.setAttribute('href', '#' + v); }); });
 
   // quand on s'arrête entre deux blocs, la page se pose doucement sur le plus proche (ordinateur seulement, et un coup de molette reprend la main)
   (function () {
-    var B = document.querySelectorAll('.ac'), barre = document.getElementById('top'), t = 0, appui = false; if (calme || !B.length || !matchMedia('(hover:hover) and (min-width:801px)').matches) return;
+    var B = document.querySelectorAll('.ac, .bx'), barre = document.getElementById('top'), t = 0, appui = false; if (calme || !B.length || !matchMedia('(hover:hover) and (min-width:801px)').matches) return;
     function pose() {
       var l = window.hvLenis, T = barre ? barre.offsetHeight : 84, H = innerHeight - T, mieux = null, lequel = 0; if (!l || appui || document.body.style.overflow === 'hidden') return;
       [].forEach.call(B, function (b, i) { var d = b.getBoundingClientRect().top - T; if (b.offsetHeight < H * 1.08 && (mieux === null || Math.abs(d) < Math.abs(mieux))) { mieux = d; lequel = i; } });
-      if (mieux !== null && Math.abs(mieux) > 2 && Math.abs(mieux) < H * (lequel === 0 && mieux > 0 || lequel === B.length - 1 && mieux < 0 ? .3 : .52)) l.scrollTo(scrollY + mieux, { duration: .75 });
+      if (mieux !== null && Math.abs(mieux) > 2 && Math.abs(mieux) < H * (lequel === 0 && mieux > 0 || lequel === B.length - 2 && mieux < 0 || lequel === B.length - 1 ? .3 : .52)) l.scrollTo(scrollY + mieux, { duration: .75 });
     }
     addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(pose, 170); }, { passive: true });
     addEventListener('pointerdown', function () { appui = true; }); addEventListener('pointerup', function () { appui = false; });
+  })();
+
+  // le brief : le vrai formulaire se pose sur la feuille, la boîte arrive et s'ouvre quand on la voit, une seule fois
+  (function () {
+    var s = document.querySelector('.bx'), f = document.getElementById('brief'); if (!s || !f) return;
+    var film = s.querySelector('video'), cmd = document.getElementById('bfCmd'), fini = false;
+    s.querySelector('.bx-f').appendChild(f); if (cmd) s.appendChild(cmd);
+    if (calme || innerWidth > 500 && innerWidth < 1000 || location.hash === '#brief') return;
+    function montre() { if (fini) return; fini = true; s.classList.remove('va'); s.classList.add('la'); }
+    s.classList.add('va'); var tel = innerWidth <= 500;
+    var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); film.preload = 'auto'; film.src = 'assets/brief/' + (tel ? 'boite-telephone' : 'boite-ordi') + '.mp4?v=1'; film.muted = true; s.querySelector('img').loading = 'eager'; }, { rootMargin: '150% 0px' }); pres.observe(s);
+    // le formulaire s'écrit sur la feuille dès que le couvercle est ouvert, et la photo nette remplace le film à la fin
+    function suit() { if (fini) return; if (film.currentTime > 1.55) s.classList.add('ouvre'); requestAnimationFrame(suit); }
+    film.addEventListener('ended', montre); film.addEventListener('error', montre);
+    var vu = new IntersectionObserver(function (E) {
+      if (!E[E.length - 1].isIntersecting) return; vu.disconnect();
+      var j = film.play(); if (j && j.catch) j.catch(montre); requestAnimationFrame(suit); setTimeout(function () { if (film.currentTime < .05) montre(); }, 2500); setTimeout(montre, 7000);
+    }, { threshold: tel ? .32 : .5 }); vu.observe(s);
+    matchMedia('(max-width:999px)').addEventListener('change', montre); matchMedia('(max-width:500px)').addEventListener('change', montre);
   })();
 
   // les campagnes

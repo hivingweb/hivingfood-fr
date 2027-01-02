@@ -858,6 +858,11 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 <section class="ph2" id="methode" aria-label="La méthode">
   <h2><span class="o"><span>Vous avez l’idée,</span> <em aria-hidden="true"><i><img src="campagnes/p/dorian-krups.webp" alt="" loading="lazy" decoding="async" style="object-position:30% 38%"></i></em> <span>on a le talent,</span> <em aria-hidden="true"><i><img src="assets/accueil/andji.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 15%;transform:scale(1.5);transform-origin:50% 18%"></i><i><img src="assets/accueil/dorian.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 8%;transform:scale(1.5);transform-origin:50% 14%"></i></em></span> <span class="o"><span>on tourne</span> <em aria-hidden="true"><i><img src="assets/mosaique/methode.webp" alt="" loading="lazy" decoding="async" style="object-position:70% 50%;transform:scale(1.15);transform-origin:70% 50%"></i><i><img src="img/studio-famille/1.webp" alt="" loading="lazy" decoding="async" style="object-position:45% 60%;transform:scale(1.2);transform-origin:45% 75%"></i></em> <span>et ça parle de vous.</span> <em aria-hidden="true"><i class="p"><img src="campagnes/p/chefologue-amour-boeuf.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%;transform:scale(1.7);transform-origin:50% 28%"></i><i class="v"><svg viewBox="0 7.18 41.2 41.2"><path d="M20.6,48.37C9.24,48.37,0,39.13,0,27.78S9.24,7.18,20.6,7.18s20.6,9.24,20.6,20.6-9.24,20.6-20.6,20.6ZM20.6,10.11c-9.74,0-17.67,7.93-17.67,17.67s7.93,17.67,17.67,17.67,17.67-7.93,17.67-17.67-7.93-17.67-17.67-17.67Z"/><path d="M37.83,16.58v5.09l-5.41-.02c-.6,0-1.14.33-1.35.89l-4.73,12.52c-.92,2.36-3.2,3.92-5.74,3.92h0c-2.54,0-4.81-1.55-5.74-3.92l-4.73-12.52c-.22-.56-.76-.93-1.35-.92l-5.41.02v-5.06l7.87.03c1.86,0,3.51,1.19,4.1,2.96l3.46,10.3c.26.77.98,1.29,1.8,1.29h0c.82,0,1.54-.52,1.8-1.29l3.46-10.33c.59-1.77,2.24-2.92,4.1-2.92l7.87-.03Z"/></svg></i></em></span></h2>
 </section>
+<section class="bx" id="votre-brief" aria-labelledby="bxT">
+  <div class="bx-t"><h2 id="bxT">On vous a gardé <br>une part.</h2><p><b>Racontez-nous votre projet.</b> On revient vers vous sous 48h avec une première idée et un devis clair.</p></div>
+  <div class="bx-s"><picture><source media="(max-width:500px)" srcset="assets/brief/boite-telephone.webp"><source media="(max-width:999px)" srcset="assets/brief/boite-tablette.webp"><img src="assets/brief/boite-ordi.webp" width="2000" height="1000" alt="Deux mains vous tendent une boîte à pizza ouverte, avec la dernière part et votre brief à remplir" loading="lazy"></picture><video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="bx-f"></div>
+</section>
 
 <div class="scroll" id="recette" hidden style="height:268vh">
   <div class="stage" id="stage">
@@ -1672,7 +1677,7 @@ left.innerHTML='<div class="fin-tags"><span class="tg lime">À VOUS DE JOUER</sp
  +'<div class="fin-cta"><a class="pill lime" href="#p-brief">LANCER UN BRIEF</a><a class="pill" href="#p-talents">VOIR LES TALENTS</a></div>';
 /* les liens vers la table menent maintenant au bas de page */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#table"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
- var y=left.getBoundingClientRect().top+scrollY-110;if(window.hvLenis)hvLenis.scrollTo(y);else scrollTo({top:y,behavior:'smooth'})},true);
+ var bx=document.querySelector('.bx'),y=(bx||left).getBoundingClientRect().top+scrollY-(bx?document.getElementById('top').offsetHeight:110);if(window.hvLenis)hvLenis.scrollTo(y);else scrollTo({top:y,behavior:'smooth'})},true);
 /* au-dessus du bas de page vert, la barre du haut garde son fond clair pour rester lisible */
 /* au-dessus du bas de page vert, la barre du haut garde un fond clair fixe (une classe sur body, sans se battre avec le script de la maquette) */
 function bar(){document.body.classList.toggle('at-foot',foot.getBoundingClientRect().top<80)}
@@ -1739,27 +1744,28 @@ hero.insertAdjacentHTML('beforeend','<div class="fin-contact"><b>Agence Hiving</
 var TYPES=['Campagne influence','Production de contenus / studio','Événementiel','Talents / créateurs food','Autre'];
 var BUDGETS=['Moins de 5 000 € HT','5 000 à 15 000 € HT','15 000 à 50 000 € HT','Plus de 50 000 € HT','À définir'];
 var ECH=['Dès que possible','Sous 1 mois','1 à 3 mois','Plus de 3 mois','Pas encore fixée'];
-function chips(name,list){return '<div class="bf-chips" role="radiogroup">'+list.map(function(v){return '<label><input type="radio" name="'+name+'" value="'+v+'"><span>'+v+'</span></label>'}).join('')+'</div>'}
+function chips(name,list){return '<div class="bf-chips" role="radiogroup">'+list.map(function(v){return '<label><input type="radio" name="'+name+'" value="'+v+'"><span>'+v.replace(' HT','')+'</span></label>'}).join('')+'</div>'}
+var CH=' <svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>';
 var box=document.createElement('div');box.className='bf';box.id='brief';
 /* talents choisis sur le roster (hv-cmd), ils partent avec le message */
 var NOMS={qistoh:'Qistoh',drice:'Dricecook',bash:'Cook With Bash',kilian:'Kilian',julios:'Julios',chefologue:'Le Chefologue',dorian:'Dorian',salur:'Vincent Salur',timos:'Timos',chester:'Chester Foodies',andji:'Andji',flo:'By Flo',abellini:'Abellini',swiss:'Swiss Fit Cook',aleratable:'Alex et Laura'};
 function choisis(){try{return JSON.parse(localStorage.getItem('hv-cmd')||'[]').filter(function(k){return NOMS[k]}).map(function(k){return NOMS[k]})}catch(e){return[]}}
 box.innerHTML='<form novalidate>'
  +'<div class="bf-cmd" id="bfCmd" hidden></div>'
- +'<div class="bf-k" id="bfK">BRIEF EN 3 ÉTAPES · ÉTAPE 1 / 3</div><div class="bf-bar"><i class="on"></i><i></i><i></i></div>'
- +'<div class="bf-st on" data-s="1"><h3>Votre demande</h3><div class="bf-f"><span class="bf-l">TYPE DE DEMANDE *</span>'+chips('type',TYPES)+'</div></div>'
+ +'<div class="bf-k" id="bfK">Votre brief <small>1 / 3</small></div><div class="bf-bar"><i class="on"></i><i></i><i></i></div>'
+ +'<div class="bf-st on" data-s="1"><h3>Votre demande</h3><div class="bf-f"><span class="bf-l">Type de demande *</span>'+chips('type',TYPES)+'</div></div>'
  +'<div class="bf-st" data-s="2"><h3>Votre marque et votre cadre</h3>'
-  +'<div class="bf-f"><label class="bf-l" for="bfCo">MARQUE / SOCIÉTÉ *</label><input type="text" id="bfCo" name="company" autocomplete="organization"></div>'
-  +'<div class="bf-f"><span class="bf-l">BUDGET INDICATIF (HT) *</span>'+chips('budget',BUDGETS)+'</div>'
-  +'<div class="bf-f"><label class="bf-l" for="bfDl">ÉCHÉANCE *</label><select id="bfDl" name="deadline"><option value="">Choisir…</option>'+ECH.map(function(v){return '<option>'+v+'</option>'}).join('')+'</select></div></div>'
+  +'<div class="bf-f"><label class="bf-l" for="bfCo">Votre marque *</label><input type="text" id="bfCo" name="company" autocomplete="organization"></div>'
+  +'<div class="bf-f"><span class="bf-l">Budget indicatif HT *</span>'+chips('budget',BUDGETS)+'</div>'
+  +'<div class="bf-f"><label class="bf-l" for="bfDl">Échéance *</label><select id="bfDl" name="deadline"><option value="">Choisir…</option>'+ECH.map(function(v){return '<option>'+v+'</option>'}).join('')+'</select></div></div>'
  +'<div class="bf-st" data-s="3"><h3>Votre projet</h3>'
-  +'<div class="bf-f"><label class="bf-l" for="bfMs">VOTRE MESSAGE *</label><textarea id="bfMs" name="message" placeholder="Produit, cible, objectifs, formats envisagés…"></textarea></div>'
-  +'<div class="bf-f"><label class="bf-l" for="bfEm">E-MAIL *</label><input type="email" id="bfEm" name="email" autocomplete="email" placeholder="votre@email.com"></div>'
-  +'<div class="bf-f"><label class="bf-l" for="bfNm">NOM (FACULTATIF)</label><input type="text" id="bfNm" name="name" autocomplete="name"></div></div>'
+  +'<div class="bf-f"><label class="bf-l" for="bfMs">Votre projet *</label><textarea id="bfMs" name="message" placeholder="Produit, cible, objectifs, formats envisagés…"></textarea></div>'
+  +'<div class="bf-f"><label class="bf-l" for="bfEm">E-mail *</label><input type="email" id="bfEm" name="email" autocomplete="email" placeholder="votre@email.com"></div>'
+  +'<div class="bf-f"><label class="bf-l" for="bfNm">Nom, facultatif</label><input type="text" id="bfNm" name="name" autocomplete="name"></div></div>'
  +'<label class="bf-hp" aria-hidden="true">Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label>'
  +'<p class="bf-msg" id="bfMsg" role="status" aria-live="polite"></p>'
- +'<div class="bf-act"><button type="button" class="pill ghost" id="bfBack" style="visibility:hidden">← RETOUR</button><button type="submit" class="pill dark" id="bfGo">SUIVANT →</button></div>'
- +'</form><div class="bf-ok"><span class="st">BRIEF ENVOYÉ</span><h3>Merci, c’est en cuisine.</h3><p id="bfOkP">On revient vers vous sous 48h avec un premier retour et un devis clair.</p></div>';
+ +'<div class="bf-act"><button type="button" class="pill ghost" id="bfBack" hidden>Retour</button><button type="submit" class="pill dark" id="bfGo">Suivant'+CH+'</button></div>'
+ +'</form><div class="bf-ok"><span class="st">Brief envoyé</span><h3>Merci, c’est en cuisine.</h3><p id="bfOkP">On revient vers vous sous 48h avec un premier retour et un devis clair.</p></div>';
 hero.appendChild(box);
 var f=box.querySelector('form'),step=1,msg=document.getElementById('bfMsg'),go=document.getElementById('bfGo'),back=document.getElementById('bfBack');
 function val(n){var e=f.elements[n];if(!e)return'';if(e.length&&!e.tagName){var c=[].filter.call(e,function(x){return x.checked})[0];return c?c.value:''}return (e.value||'').trim()}
@@ -1767,18 +1773,18 @@ function mark(el,bad){if(el&&el.classList)el.classList.toggle('bad',bad)}
 function check(s){var er='';
  if(s===1&&!val('type'))er='Choisissez un type de demande.';
  if(s===2){mark(f.elements.company,!val('company'));mark(f.elements.deadline,!val('deadline'));
-  if(!val('company'))er='Indiquez votre marque ou votre société.';else if(!val('budget'))er='Choisissez un budget indicatif.';else if(!val('deadline'))er='Choisissez une échéance.'}
+  if(!val('company'))er='Indiquez votre marque.';else if(!val('budget'))er='Choisissez un budget indicatif.';else if(!val('deadline'))er='Choisissez une échéance.'}
  if(s===3){var okM=val('message').length>=10,okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'));mark(f.elements.message,!okM);mark(f.elements.email,!okE);
-  if(!okM)er='Décrivez votre projet en quelques mots (10 caractères minimum).';else if(!okE)er='Adresse e-mail invalide.'}
+  if(!okM)er='Décrivez votre projet en quelques mots.';else if(!okE)er='Adresse e-mail invalide.'}
  msg.className='bf-msg';msg.textContent=er;return !er}
 function show(s){step=s;[].forEach.call(box.querySelectorAll('.bf-st'),function(x){x.classList.toggle('on',+x.dataset.s===s)});
  [].forEach.call(box.querySelectorAll('.bf-bar i'),function(x,i){x.classList.toggle('on',i<s)});
- document.getElementById('bfK').textContent='BRIEF EN 3 ÉTAPES · ÉTAPE '+s+' / 3';back.style.visibility=s>1?'visible':'hidden';go.textContent=s<3?'SUIVANT →':'ENVOYER MON BRIEF →';msg.textContent=''}
-function commande(){var l=choisis(),c=document.getElementById('bfCmd');c.hidden=!l.length;c.innerHTML=l.length?'<b>'+(l.length>1?'VOS TALENTS':'VOTRE TALENT')+'</b>'+l.join(', ')+'. <a href="roster/index.html">Modifier</a>':'';
+ document.getElementById('bfK').innerHTML='Votre brief <small>'+s+' / 3</small>';back.hidden=s<2;go.innerHTML=(s<3?'Suivant':'Envoyer<span>mon brief</span>')+CH;msg.textContent=''}
+function commande(){var l=choisis(),c=document.getElementById('bfCmd');c.hidden=!l.length;c.innerHTML=l.length?'<b>'+(l.length>1?'Vos talents':'Votre talent')+'</b> '+l.join(', ')+'. <a href="roster/index.html">Modifier</a>':'';
  if(l.length&&!val('type')){var t=[].filter.call(f.elements.type,function(x){return x.value===TYPES[3]})[0];if(t)t.checked=true}}
 commande();addEventListener('pageshow',commande);
 /* arrivée depuis le roster : le formulaire est créé par ce script et la page s'allonge au chargement, on se recale dessus */
-if(location.hash==='#brief'){var va=function(){box.scrollIntoView({behavior:'instant',block:'start'})};va();addEventListener('load',function(){va();setTimeout(va,250)})}
+if(location.hash==='#brief'){var va=function(){(innerWidth<1000?box:box.closest('.bx')||box).scrollIntoView({behavior:'instant',block:'start'})};va();addEventListener('load',function(){va();setTimeout(va,250)})}
 back.addEventListener('click',function(){show(step-1)});
 f.addEventListener('change',function(){if(msg.textContent)check(step)});
 f.addEventListener('submit',function(e){e.preventDefault();if(!check(step))return;if(step<3){show(step+1);return}
@@ -2157,8 +2163,8 @@ addEventListener('scroll',plus,{passive:true});addEventListener('resize',plus);a
 </script>
 <link rel="stylesheet" href="/da-2027.css?v=1">
 <link rel="stylesheet" href="/mosaique-2027.css?v=29">
-<link rel="stylesheet" href="/accueil-2027.css?v=24">
-<script src="/accueil-2027.js?v=15" defer></script>
+<link rel="stylesheet" href="/accueil-2027.css?v=25">
+<script src="/accueil-2027.js?v=16" defer></script>
 <script src="/mosaique-2027.js?v=27"></script>
 <script src="/nuit.js?v=3"></script>
 </body></html>

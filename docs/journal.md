@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : le brief est dans une boîte à pizza en 3D sur fond bleu pétrole, « On vous a gardé une part. ». Deux bras apportent la boîte fermée, elle s'ouvre sur la dernière part et sur une feuille où se remplit le vrai formulaire (mêmes champs, même envoi vers /api/brief). Les talents choisis sur le roster s'écrivent dans le couvercle. Les questions passent juste en dessous, le bas de page ne garde que les coordonnées.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la page des résultats du burger est masquée, pas assez de vrais chiffres de campagnes pour un bloc utile. La case « Ce que ça donne » du sommaire devient « Le carnet ».
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la méthode devient une phrase en bande compacte vert clair, « Vous avez l’idée, on a le talent, on tourne et ça parle de vous. », sur le modèle de hiving.me. Les pages du burger brief, talents, idée, fraîcheur et diffusion sont masquées, leurs liens mènent aux nouveaux blocs. Reste la page des résultats.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : l'accueil reprend le rythme de couleurs de hiving.me, talents sur vert gris, campagnes en bleu pétrole avec bouton vert clair, cuisines sur blanc avec le nom des studios surligné.
