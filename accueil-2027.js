@@ -1,6 +1,6 @@
 /* Accueil 2027, la suite (essai). Voir accueil-2027.css.
-   Les talents se font glisser (doigt, souris ou flèches). Les campagnes tournent en rond autour de la vidéo du milieu,
-   seule à être chargée et lue, et seulement quand on la voit. */
+   Les talents se font glisser (doigt, souris ou flèches). Les campagnes défilent toutes seules, à la même taille,
+   et seules les vidéos à l'écran sont chargées et lues. */
 (function () {
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -21,40 +21,52 @@
   // les campagnes
   (function () {
     var s = document.querySelector('.ac-ca'); if (!s) return;
-    var v = s.querySelector('.ac-v'), K = [].slice.call(s.querySelectorAll('.ac-k')), n = K.length, cur = 0, vu = false, libre = true, minuteur = 0, glisse = 0, x0 = null, y0 = 0;
-    var place = function (i) { return ((i - cur + n + Math.floor(n / 2)) % n) - Math.floor(n / 2); };
-    function pose() {
-      var w = K[0].offsetWidth, e = innerWidth <= 800 ? 10 : Math.max(16, innerWidth * .0167), p = .66;
-      K.forEach(function (k, i) {
-        var d = place(i), a = Math.abs(d), x = d ? (d < 0 ? -1 : 1) * (w / 2 + e + w * p / 2 + (a - 1) * (w * p + e)) : 0, saute = k.d !== undefined && Math.abs(k.d - d) > n / 2;
-        k.classList.toggle('saute', saute || k.d === undefined); k.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0) scale(' + (d ? p : 1) + ')'; k.d = d; k.classList.toggle('on', !d); k.tabIndex = d ? -1 : 0;
-      });
-    }
-    // la photo reste affichée le temps que l'image arrive, certaines vidéos commencent par du noir
+    var v = s.querySelector('.ac-v'), K = [].slice.call(s.querySelectorAll('.ac-k')), n = K.length;
+    var pas = 0, larg = 0, marge = 0, ou = 0, but = null, elan = 0, vit = 0, vu = false, survol = false, avant = 0, tour = 0;
+    var tient = false, x0 = 0, xd = 0, td = 0, glisse = 0;
+    function mesure() { var w = K[0].offsetWidth, p = w + (innerWidth <= 800 ? 12 : Math.max(18, innerWidth * .0139)); if (pas) { ou *= p / pas; if (but !== null) but *= p / pas; } larg = w; pas = p; marge = innerWidth <= 800 ? 20 : 40; pose(); }
+    function pose() { var L = n * pas; K.forEach(function (k, i) { k.x = (((i * pas - ou + marge + pas) % L) + L) % L - pas; k.style.transform = 'translate3d(' + k.x.toFixed(2) + 'px,0,0)'; }); }
+    // seules les vidéos à l'écran tournent, et la photo reste le temps que l'image arrive (certaines commencent par du noir)
     function lecture() {
-      clearTimeout(minuteur);
-      K.forEach(function (k, i) {
-        var f = k.querySelector('video'); if (i !== cur || !vu) { if (!f.paused) f.pause(); if (i !== cur) k.classList.remove('joue'); return; }
-        if (calme) return; if (!f.src) { f.src = f.dataset.src; f.muted = true; f.addEventListener('timeupdate', function () { if (K[cur] === k && f.currentTime > .7) k.classList.add('joue'); }); }
-        var j = f.play(); if (j && j.catch) j.catch(function () {});
+      K.forEach(function (k) {
+        var f = k.querySelector('video'), voit = vu && !calme && !document.hidden && k.x > -larg * .9 && k.x < innerWidth - larg * .1;
+        if (!voit) { if (!f.paused) f.pause(); return; }
+        if (!f.src) { f.src = f.dataset.src; f.muted = true; f.addEventListener('timeupdate', function () { if (f.currentTime > .7) k.classList.add('joue'); }); }
+        if (f.paused) { var j = f.play(); if (j && j.catch) j.catch(function () {}); }
       });
-      if (vu && libre && !calme) minuteur = setTimeout(function () { va(cur + 1); }, 7000); // la ronde s'arrête dès qu'on choisit soi-même
     }
-    function va(i) { cur = (i + n) % n; pose(); lecture(); }
-    function choisit(i) { libre = false; va(i); }
-    K.forEach(function (k, i) { k.addEventListener('click', function (e) { if (glisse > 8) { e.preventDefault(); glisse = 0; return; } if (i !== cur) { e.preventDefault(); choisit(i); } }); });
-    [].forEach.call(s.querySelectorAll('.ac-f'), function (b) { b.addEventListener('click', function () { choisit(cur + +b.dataset.s); }); });
-    var debut = function (x, y) { x0 = x; y0 = y; glisse = 0; }, fin = function (x, y) { if (x0 === null) return; var d = x - x0, h = Math.abs(y - y0); x0 = null; glisse = Math.abs(d); if (glisse > 40 && glisse > h) choisit(cur + (d < 0 ? 1 : -1)); setTimeout(function () { glisse = 0; }, 60); };
-    v.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && !e.button) debut(e.clientX, e.clientY); });
-    addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') fin(e.clientX, e.clientY); });
-    v.addEventListener('touchstart', function (e) { debut(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    v.addEventListener('touchend', function (e) { var t = e.changedTouches[0]; fin(t.clientX, t.clientY); });
-    v.addEventListener('touchcancel', function () { x0 = null; });
+    function image(t) {
+      tour = 0; if (!vu || document.hidden) return;
+      var dt = Math.min(.05, (t - (avant || t)) / 1000); avant = t;
+      var cible = calme || survol || tient || but !== null ? 0 : innerWidth <= 800 ? 34 : 52; vit += (cible - vit) * Math.min(1, dt * 4);
+      if (!tient) {
+        if (but !== null) { var r = but - ou; ou += r * Math.min(1, dt * 7); if (Math.abs(r) < .5) { ou = but; but = null; } }
+        else { ou += (vit + elan) * dt; elan *= Math.exp(-dt * 3.2); if (Math.abs(elan) < 4) elan = 0; }
+      }
+      pose(); if (!(image.c = ((image.c || 0) + 1) % 12)) lecture(); tour = requestAnimationFrame(image);
+    }
+    function marche() { lecture(); if (vu && !document.hidden && !tour) { avant = 0; tour = requestAnimationFrame(image); } }
+    [].forEach.call(s.querySelectorAll('.ac-f'), function (b) { b.addEventListener('click', function () { elan = 0; but = (Math.round((but === null ? ou : but) / pas) + +b.dataset.s) * pas; }); });
+    // on attrape la bande à la souris ou au doigt, elle garde un peu d'élan
+    function prend(x) { tient = true; x0 = xd = x; td = performance.now(); glisse = 0; elan = 0; but = null; vit = 0; }
+    function tire(x) { if (!tient) return; var t = performance.now(), d = xd - x; glisse = Math.max(glisse, Math.abs(x - x0)); if (glisse > 5) { v.classList.add('tire'); ou += d; elan = elan * .6 + d / Math.max(8, t - td) * 1000 * .4; } xd = x; td = t; }
+    function lache() { if (!tient) return; tient = false; if (performance.now() - td > 90 || glisse <= 5) elan = 0; elan = Math.max(-2600, Math.min(2600, elan)); v.classList.remove('tire'); setTimeout(function () { glisse = 0; }, 60); }
+    v.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && !e.button) prend(e.clientX); });
+    addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') tire(e.clientX); });
+    addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') lache(); });
+    v.addEventListener('touchstart', function (e) { prend(e.touches[0].clientX); }, { passive: true });
+    v.addEventListener('touchmove', function (e) { tire(e.touches[0].clientX); }, { passive: true });
+    v.addEventListener('touchend', lache); v.addEventListener('touchcancel', lache);
+    v.addEventListener('click', function (e) { if (glisse > 8) { e.preventDefault(); glisse = 0; } }, true);
     v.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    new IntersectionObserver(function (E) { vu = E[E.length - 1].isIntersecting; lecture(); }, { threshold: .35 }).observe(v);
+    // la bande s'arrête sous la souris, pour choisir tranquillement
+    v.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') survol = true; });
+    v.addEventListener('pointerleave', function () { survol = false; });
+    // au clavier, la vidéo choisie vient se ranger à gauche
+    K.forEach(function (k, i) { k.addEventListener('focus', function () { if (!k.matches(':focus-visible')) return; s.scrollLeft = 0; survol = true; var L = n * pas; but = ou + ((i * pas - ou) % L + L * 1.5) % L - L / 2; }); k.addEventListener('blur', function () { survol = false; }); });
+    new IntersectionObserver(function (E) { vu = E[E.length - 1].isIntersecting; marche(); }, { threshold: .15 }).observe(v);
     // toutes les photos se chargent à l'approche du bloc, sinon celles qui attendent hors de l'écran arrivent vides
     var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); K.forEach(function (k) { k.querySelector('img').loading = 'eager'; }); }, { rootMargin: '120% 0px' }); pres.observe(s);
-    document.addEventListener('visibilitychange', function () { if (document.hidden) { clearTimeout(minuteur); K[cur].querySelector('video').pause(); } else lecture(); });
-    addEventListener('resize', pose); addEventListener('load', pose); pose(); requestAnimationFrame(function () { K.forEach(function (k) { k.classList.remove('saute'); }); });
+    document.addEventListener('visibilitychange', marche); addEventListener('resize', mesure); addEventListener('load', mesure); mesure();
   })();
 })();
