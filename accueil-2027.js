@@ -36,6 +36,9 @@
     var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); [].forEach.call(r.querySelectorAll('img'), function (i) { i.loading = 'eager'; }); }, { rootMargin: '150% 0px' }); pres.observe(r);
   })();
 
+  // les liens vers l'ancienne page du studio mènent au nouveau bloc des cuisines
+  addEventListener('load', function () { [].forEach.call(document.querySelectorAll('a[href="#p-studio"]'), function (a) { a.setAttribute('href', '#cuisines'); }); });
+
   // quand on s'arrête entre deux blocs, la page se pose doucement sur le plus proche (ordinateur seulement, et un coup de molette reprend la main)
   (function () {
     var B = document.querySelectorAll('.ac'), barre = document.getElementById('top'), t = 0, appui = false; if (calme || !B.length || !matchMedia('(hover:hover) and (min-width:801px)').matches) return;

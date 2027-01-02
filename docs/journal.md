@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : nouveau bloc « Deux cuisines, une adresse. » après les campagnes de l'accueil, Studio Pro et Studio Famille côte à côte, vers la page studios. L'ancienne page du studio dans le parcours du burger est masquée, ses liens mènent au nouveau bloc.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : sommaire et talents de l'accueil, plus de filet de photo visible sous les étiquettes blanches, quel que soit le zoom.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : talents et campagnes de l'accueil, le texte se rapproche des photos et des vidéos, même petit écart partout, l'ensemble centré dans l'écran.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : sur l'accueil, les talents puis les campagnes prennent chacun exactement un écran, avec des écarts égaux, et sur ordinateur la page se pose sur le bloc le plus proche quand on s'arrête entre deux. Tous les gros titres réduits (premier écran, sommaire, talents, campagnes).
