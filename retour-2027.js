@@ -39,9 +39,9 @@ function rest(){var y=g(RK);if(y==null)return;s(RK,null);y=+y;[30,250,700,1400].
 addEventListener('hashchange',function(){setTimeout(function(){rest();maj()},20)});
 addEventListener('pageshow',function(){rest();maj();ton()});
 
-/* blanc sur un fond foncé, bleu pétrole ailleurs */
+/* blanc sur un fond foncé ou une photo, bleu pétrole ailleurs */
 function ton(){if(!b.classList.contains('in'))return;var r=b.getBoundingClientRect(),l=document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2),d=false;
- for(var i=0;i<l.length;i++){if(b.contains(l[i]))continue;var m=getComputedStyle(l[i]).backgroundColor.match(/[\d.]+/g)||[];if(m.length>2&&(m.length<4||+m[3]>.5)){d=(.299*m[0]+.587*m[1]+.114*m[2])/255<.45;break}}
+ for(var i=0;i<l.length;i++){if(b.contains(l[i]))continue;if(/^(IMG|VIDEO)$/.test(l[i].tagName)){d=true;break}var m=getComputedStyle(l[i]).backgroundColor.match(/[\d.]+/g)||[];if(m.length>2&&(m.length<4||+m[3]>.5)){d=(.299*m[0]+.587*m[1]+.114*m[2])/255<.45;break}}
  b.classList.toggle('lt',d)}
 var q=0;function dv(){if(q)return;q=setTimeout(function(){q=0;if(Math.abs(scrollY-y0)>160)b.classList.add('min');gene();ton()},150)}
 addEventListener('scroll',dv,{passive:true});addEventListener('resize',dv);
