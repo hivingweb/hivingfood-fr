@@ -95,6 +95,14 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 .bx-t p{margin:calc(9*var(--u)) 0 0;font-weight:500;font-size:calc(17*var(--u));line-height:1.45;color:#b9cdc8}.bx-t b{font-weight:700;color:#fff}
 .bx-f{z-index:3;width:calc(474*var(--u));height:calc(304*var(--u));margin:calc(-16*var(--u)) 0 0 calc(-92*var(--u));transition:opacity .45s}
 .bx.va:not(.ouvre) .bx-f,.bx.va:not(.ouvre) .bf-cmd{opacity:0;visibility:hidden}
+/* tant que le bloc n'est pas en place, l'écran vert invite à descendre. Ensuite le titre prend sa place et la boîte arrive */
+.bx-a{display:none;position:absolute;z-index:2;left:0;right:0;top:50%;margin-top:calc(-325*var(--u));text-align:center;color:#fff;text-decoration:none}
+.bx.va .bx-a{display:block;transition:opacity .3s,transform .45s,visibility .45s}.bx.va .bx-t{transition:opacity .45s .12s}
+.bx.va:not(.part) .bx-t{opacity:0}.bx.va.part .bx-a{opacity:0;visibility:hidden;transform:translateY(calc(-26*var(--u)))}
+.bx-a strong{display:block;font-weight:800;font-size:calc(54*var(--u));line-height:1;letter-spacing:-.055em}.bx-a br{display:none}
+.bx-a span{display:block;margin-top:calc(9*var(--u));font-weight:500;font-size:calc(17*var(--u));line-height:1.45;color:#b9cdc8}
+.bx-a i{display:flex;align-items:center;justify-content:center;width:calc(52*var(--u));height:calc(52*var(--u));margin:calc(22*var(--u)) auto 0;border-radius:50%;background:#C6EE8B;color:#00363E;font-size:calc(30*var(--u));animation:bx-bas 1.5s ease-in-out infinite}
+@keyframes bx-bas{50%{transform:translateY(calc(9*var(--u)))}}
 /* les talents choisis sur le roster s'écrivent dans le couvercle */
 .bx .bf-cmd{position:absolute;z-index:3;left:50%;top:50%;width:calc(760*var(--u));margin:calc(-118*var(--u)) 0 0;transform:translate(-50%,-50%);padding:0;border-radius:0;background:none;text-align:center;color:#00363E;font-weight:500;font-size:calc(16*var(--u));line-height:1.4;letter-spacing:-.01em;transition:opacity .45s}
 .bx .bf-cmd b{display:inline;font-size:1em;letter-spacing:-.02em}
@@ -126,7 +134,7 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 @media(max-width:999px){
 .bx{--u:min(100vw/390,1.35px);min-height:0;height:calc(1085*var(--u));scroll-margin-top:74px}
 .bx-s{width:calc(750*var(--u));height:100%}
-.bx-t{width:calc(330*var(--u));margin-top:calc(-516*var(--u))}.bx-t h2{font-size:calc(36*var(--u))}.bx-t br{display:inline}.bx-t p{margin-top:calc(8*var(--u));font-size:calc(15*var(--u));line-height:1.4}
+.bx-t{width:calc(330*var(--u));margin-top:calc(-516*var(--u))}.bx-t h2{font-size:calc(36*var(--u))}.bx-a{margin-top:calc(-516*var(--u))}.bx-a strong{font-size:calc(36*var(--u))}.bx-a span{font-size:calc(15*var(--u))}.bx-t br,.bx-a br{display:inline}.bx-t p{margin-top:calc(8*var(--u));font-size:calc(15*var(--u));line-height:1.4}
 .bx-f{width:calc(208*var(--u));height:calc(384*var(--u));margin:calc(112*var(--u)) 0 0 calc(-99*var(--u))}.bx .bf-act .dark span{display:none}
 .bx .bf{scroll-margin-top:96px}
 .bx .bf-cmd{width:calc(240*var(--u));margin-top:calc(-215*var(--u));font-size:calc(14*var(--u))}

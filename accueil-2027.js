@@ -41,11 +41,13 @@
 
   // quand on s'arrête entre deux blocs, la page se pose doucement sur le plus proche (ordinateur seulement, et un coup de molette reprend la main)
   (function () {
-    var B = document.querySelectorAll('.ac, .bx'), barre = document.getElementById('top'), t = 0, appui = false; if (calme || !B.length || !matchMedia('(hover:hover) and (min-width:801px)').matches) return;
+    var B = document.querySelectorAll('.ac'), barre = document.getElementById('top'), t = 0, appui = false; if (calme || !B.length || !matchMedia('(hover:hover) and (min-width:801px)').matches) return;
     function pose() {
       var l = window.hvLenis, T = barre ? barre.offsetHeight : 84, H = innerHeight - T, mieux = null, lequel = 0; if (!l || appui || document.body.style.overflow === 'hidden') return;
+      // un défilement est encore en cours (lien, molette) : on attend qu'il arrive avant de caler la page
+      if (l.isScrolling === 'smooth') { clearTimeout(t); t = setTimeout(pose, 120); return; }
       [].forEach.call(B, function (b, i) { var d = b.getBoundingClientRect().top - T; if (b.offsetHeight < H * 1.08 && (mieux === null || Math.abs(d) < Math.abs(mieux))) { mieux = d; lequel = i; } });
-      if (mieux !== null && Math.abs(mieux) > 2 && Math.abs(mieux) < H * (lequel === 0 && mieux > 0 || lequel === B.length - 2 && mieux < 0 || lequel === B.length - 1 ? .3 : .52)) l.scrollTo(scrollY + mieux, { duration: .75 });
+      if (mieux !== null && Math.abs(mieux) > 2 && Math.abs(mieux) < H * (lequel === 0 && mieux > 0 || lequel === B.length - 1 && mieux < 0 ? .3 : .52)) l.scrollTo(scrollY + mieux, { duration: .75 });
     }
     addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(pose, 170); }, { passive: true });
     addEventListener('pointerdown', function () { appui = true; }); addEventListener('pointerup', function () { appui = false; });
@@ -57,7 +59,7 @@
     var film = s.querySelector('video'), cmd = document.getElementById('bfCmd'), fini = false;
     s.querySelector('.bx-f').appendChild(f); if (cmd) s.appendChild(cmd);
     if (calme || innerWidth > 500 && innerWidth < 1000 || location.hash === '#brief') return;
-    function montre() { if (fini) return; fini = true; s.classList.remove('va'); s.classList.add('la'); }
+    function montre() { if (fini) return; fini = true; s.classList.remove('va'); s.classList.add('la', 'part'); }
     s.classList.add('va'); var tel = innerWidth <= 500;
     // le film se charge un peu avant d'arriver dessus, ou tout de suite si on y saute d'un coup
     function charge() { if (film.src) return; s.querySelector('img').loading = 'eager'; film.muted = true; film.preload = 'auto'; film.src = 'assets/brief/' + (tel ? 'boite-telephone' : 'boite-ordi') + '.mp4?v=1'; }
@@ -65,13 +67,17 @@
     // le formulaire s'écrit sur la feuille dès que le couvercle est ouvert, et la photo nette remplace le film à la fin
     function suit() { if (fini) return; if (film.currentTime > 1.55) s.classList.add('ouvre'); requestAnimationFrame(suit); }
     film.addEventListener('ended', montre); film.addEventListener('error', montre);
-    var vu = new IntersectionObserver(function (E) {
-      if (!E[E.length - 1].isIntersecting) return; vu.disconnect();
+    var parti = false, vu = new IntersectionObserver(function (E) {
+      // la boîte attend que son bloc soit presque en place. Avant, l'écran vert invite à descendre, sans bloquer la page
+      var e = E[E.length - 1], plein = Math.min(s.offsetHeight, innerHeight - 80), h = e.intersectionRect.height; if (h >= plein * (tel ? .68 : .8)) part();
+    }, { threshold: [0, .1, .2, .3, .35, .4, .45, .5, .55, .6, .65, .7, .75, .8, .85, .9, .95, 1] }); vu.observe(s);
+    function part() {
+      if (parti) return; parti = true; vu.disconnect(); s.classList.add('part');
       charge(); var essais = 0;
       // si le navigateur refuse de lancer le film, on réessaie deux fois avant de montrer la boîte ouverte
       (function lance() { if (fini) return; var j = film.play(); if (j && j.catch) j.catch(function () { if (++essais < 3) setTimeout(lance, 250); else montre(); }); })();
       requestAnimationFrame(suit); setTimeout(function () { if (film.currentTime < .05) montre(); }, 4000); setTimeout(montre, 8000);
-    }, { threshold: tel ? .32 : .5 }); vu.observe(s);
+    }
     matchMedia('(max-width:999px)').addEventListener('change', montre); matchMedia('(max-width:500px)').addEventListener('change', montre);
   })();
 
