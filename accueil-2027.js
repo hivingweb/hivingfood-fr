@@ -37,7 +37,7 @@
   })();
 
   // les liens vers les anciennes pages du burger mènent aux nouveaux blocs
-  addEventListener('load', function () { var V = { brief: 'methode', idee: 'methode', fraicheur: 'methode', diffusion: 'methode', talents: 'talents', studio: 'cuisines' }; [].forEach.call(document.querySelectorAll('a[href^="#p-"]'), function (a) { var v = V[a.getAttribute('href').slice(3)]; if (v) a.setAttribute('href', '#' + v); }); });
+  addEventListener('load', function () { var V = { brief: 'methode', idee: 'methode', fraicheur: 'methode', diffusion: 'methode', talents: 'talents', studio: 'cuisines', resultats: 'campagnes' }; [].forEach.call(document.querySelectorAll('a[href^="#p-"]'), function (a) { var v = V[a.getAttribute('href').slice(3)]; if (v) a.setAttribute('href', '#' + v); }); });
 
   // quand on s'arrête entre deux blocs, la page se pose doucement sur le plus proche (ordinateur seulement, et un coup de molette reprend la main)
   (function () {

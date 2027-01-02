@@ -83,7 +83,7 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 @media(max-width:800px){.ph2{padding:46px 20px 44px}.ph2 h2{font-size:8.7vw;line-height:1.08}.ph2 .o{display:block}.ph2 .o+.o{margin-top:0}.ph2 .o>span{display:inline}.ph2 em{vertical-align:middle;margin:-.08em 0 0 .06em}.ph2 em i{width:.9em;height:.9em}.ph2 .p{display:none}.ph2 em+span:before{content:"\A";white-space:pre}}
 
 /* les anciennes pages du burger, plus bas, feraient doublon */
-#p-studio,#p-brief,#p-talents,#p-idee,#p-fraicheur,#p-diffusion{display:none!important}
+#p-studio,#p-brief,#p-talents,#p-idee,#p-fraicheur,#p-diffusion,#p-resultats{display:none!important}
 
 /* tablette : les boutons passent sous le texte */
 @media(max-width:1100px){
