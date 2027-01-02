@@ -38,21 +38,22 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#fff;--
 
 /* les campagnes : une bande de vidéos toutes à la même taille, qui défile toute seule */
 .ac-ca{padding-bottom:clamp(40px,7vh,84px)}
-.ac-v{position:relative;--h:clamp(300px,min(100vh - 490px,25vw),640px);--w:calc(var(--h)*.5625);height:calc(var(--h) + 46px);touch-action:pan-y;user-select:none;cursor:grab}
+.ac-v{position:relative;--h:clamp(300px,min(100vh - 490px,25vw),640px);--w:calc(var(--h)*.5625);height:var(--h);touch-action:pan-y;user-select:none;cursor:grab}
 .ac-v.tire,.ac-v.tire .ac-k{cursor:grabbing}
 .ac-k{position:absolute;left:0;top:0;width:var(--w);will-change:transform}
 .ac-k figure{position:relative;margin:0;height:var(--h);overflow:hidden;background:#0a4b55}
 .ac-k img,.ac-k video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ac-k video{opacity:0;transition:opacity .4s}
 .ac-k.joue video{opacity:1}
-.ac-k figure:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,54,62,0) 66%,rgba(0,54,62,.72))}
-.ac-k b{display:flex;align-items:center;gap:.45em;margin-top:12px;font-weight:700;font-size:clamp(15px,1.2vw,21px);letter-spacing:-.03em;line-height:1.3;white-space:nowrap}
+.ac-k figure:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,54,62,0) 52%,rgba(0,54,62,.84))}
+.ac-k span{position:absolute;z-index:1;left:16px;right:10px;bottom:14px}
+.ac-k b{display:flex;align-items:center;gap:.45em;margin-top:9px;font-weight:600;font-size:clamp(14px,1.05vw,19px);letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
 
 /* le logo de la marque, en blanc sur sa vidéo */
-.ac-m{position:absolute;z-index:1;left:16px;bottom:16px;--t:clamp(36px,3vw,62px);height:calc(var(--t)*var(--k));aspect-ratio:var(--r);background:#fff;-webkit-mask:var(--l) left center/contain no-repeat;mask:var(--l) left center/contain no-repeat}
+.ac-m{display:block;--t:clamp(36px,3vw,62px);height:calc(var(--t)*var(--k));aspect-ratio:var(--r);background:#fff;-webkit-mask:var(--l) left center/contain no-repeat;mask:var(--l) left center/contain no-repeat}
 
 /* toutes les marques, sur une ligne qui défile doucement */
-.ac-q{display:flex;overflow:hidden;margin-top:clamp(26px,4.4vh,50px)}
+.ac-q{display:flex;overflow:hidden;margin-top:clamp(32px,5.4vh,64px)}
 .ac-q div{--g:clamp(44px,5vw,110px);display:flex;flex:none;align-items:center;gap:var(--g);padding-right:var(--g);height:clamp(40px,3.1vw,68px);animation:ac-file 170s linear infinite}
 .ac-q:hover div{animation-play-state:paused}
 .ac-q i{flex:none;display:block;height:calc(100%*var(--k));aspect-ratio:var(--r);background:#fff;opacity:.9;-webkit-mask:var(--l) center/contain no-repeat;mask:var(--l) center/contain no-repeat}
