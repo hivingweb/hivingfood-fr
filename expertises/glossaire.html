@@ -14,213 +14,55 @@
 <meta property="og:image" content="https://www.hivingfood.fr/img/og-image.jpg">
 <meta property="og:locale" content="fr_FR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-:root{--petrol:#00363E;--petrol2:#0B4650;--lime:#C6EE8B;--paper:#F6F3EC;--paper2:#EFEAE0;--kraft:#C9A578;--mute:#5A6383;--line:rgba(0,54,62,.14)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-html,body{margin:0;background:var(--paper);color:var(--petrol);font-family:Poppins,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-.mono{font-family:Poppins,sans-serif;font-weight:600}
-a:focus-visible,button:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
-.top{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(20px,3vw);background:rgba(246,243,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:7px;text-decoration:none}
-.logo img{height:22px;width:auto;display:block}
-.logo img+img{height:19px}
-.top nav{display:flex;gap:22px;font-size:11px;font-weight:800;letter-spacing:.16em}
-.top nav a{text-decoration:none;opacity:.75}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:2px solid currentColor;background:transparent;font-size:11px;font-weight:800;letter-spacing:.18em;white-space:nowrap;text-decoration:none;color:var(--petrol)}
-.pill.lime{background:var(--lime);border-color:var(--lime)}
-.tg{display:inline-block;padding:7px 15px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.18em;line-height:1.2;white-space:nowrap}
-.tg.lime{background:var(--lime)}.tg.navy{background:var(--petrol);color:#fff}
-.tg.out{border:1.5px solid rgba(0,54,62,.3);color:var(--mute);letter-spacing:.3em;padding:6px 15px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,3vw)}
-
-.hero{padding:clamp(100px,13vh,124px) 0 34px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:32px;align-items:center;border-bottom:1.5px dashed rgba(0,54,62,.3)}
-.crumb{font-size:11px;letter-spacing:.1em;color:var(--mute)}
-.crumb a{text-decoration:none}
-.crumb a:hover{text-decoration:underline}
-.hero h1{margin:18px 0 0;font-size:clamp(38px,5.2vw,74px);font-weight:800;letter-spacing:-.045em;line-height:.98}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 0)}
-.hero .upd{margin-top:16px;font-size:11px;letter-spacing:.1em;color:var(--mute)}
-.plate{position:relative;aspect-ratio:1;border-radius:50%;background:var(--paper2)}
-.plate img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;mix-blend-mode:multiply}
-.plate .tg{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%)}
-
-.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(30px,5vw,80px);padding:44px 0 20px;align-items:start}
-.toc{position:sticky;top:96px}
-.toc b{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--mute);margin-bottom:12px}
-.toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
-.toc li{counter-increment:t}
-.toc ol a{display:grid;grid-template-columns:28px 1fr;gap:4px;padding:8px 0;font-size:13px;font-weight:600;line-height:1.35;text-decoration:none;border-bottom:1px solid var(--line);opacity:.6;transition:opacity .2s}
-.toc ol a::before{content:counter(t,decimal-leading-zero);font-family:Poppins,sans-serif;font-weight:600;font-size:10px;padding-top:2px}
-.toc a:hover,.toc a.on{opacity:1}
-.toc a.on{color:var(--petrol)}
-.toc .cta{margin-top:22px;width:100%;justify-content:center}
-
-.c{max-width:740px}
-.c .lead p:first-child{font-size:clamp(19px,1.7vw,22px);line-height:1.55;font-weight:600;letter-spacing:-.01em}
-.c p{margin:14px 0 0;font-size:17px;line-height:1.75;color:#173f45}
-.c h2{margin:54px 0 0;font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.c h3{margin:30px 0 0;font-size:20px;font-weight:800;letter-spacing:-.02em}
-.c a.in{font-weight:600;text-decoration:none;background:linear-gradient(transparent 70%,var(--lime) 0)}
-.bul{list-style:none;margin:18px 0 0;padding:0;counter-reset:b;border-top:1.5px dashed rgba(0,54,62,.28)}
-.bul li{counter-increment:b;position:relative;padding:16px 0 16px 58px;border-bottom:1.5px dashed rgba(0,54,62,.28);font-size:16px;line-height:1.6;color:#173f45}
-.bul li::before{content:counter(b,decimal-leading-zero);position:absolute;left:0;top:50%;transform:translateY(-50%);font-family:Poppins,sans-serif;font-weight:600;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--petrol);background:var(--lime);border-radius:6px;padding:4px 8px}
-.bul li b{display:block;font-weight:800;color:var(--petrol);font-size:17px;margin-bottom:2px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
-.trio div{background:var(--petrol);color:#fff;border-radius:18px;padding:20px 18px}
-.trio b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
-.trio span{display:block;margin-top:8px;font-size:14px;line-height:1.55;color:rgba(255,255,255,.8)}
-.trio small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--lime);margin-bottom:10px}
-.law{margin-top:22px;background:var(--paper2);border-radius:20px;padding:22px 22px 8px;border:1.5px solid rgba(0,54,62,.12)}
-.law .k{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:var(--petrol);color:var(--lime);font-size:10px;font-weight:800;letter-spacing:.2em;line-height:1}
-.law ol{margin:14px 0 0;padding:0;list-style:none}
-.law li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.6}
-.law li span{display:inline-block;margin-right:8px;font-family:Poppins,sans-serif;font-weight:600;font-size:10px;font-weight:700;background:var(--lime);border-radius:6px;padding:3px 7px;vertical-align:2px}
-.steps{list-style:none;margin:22px 0 0;padding:0;position:relative}
-.steps::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--petrol) 0 6px,transparent 6px 12px);opacity:.35}
-.steps li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:12px 0}
-.steps li i{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--petrol);color:var(--lime);font-style:normal;font-family:Poppins,sans-serif;font-weight:600;font-size:13px;font-weight:700}
-.steps li p{margin:8px 0 0;font-size:16px}
-.steps li b{font-weight:800}
-.faq{margin-top:20px;border-top:1.5px solid rgba(0,54,62,.18)}
-.fi{border-bottom:1.5px solid rgba(0,54,62,.18)}
-.fq{width:100%;display:grid;grid-template-columns:1fr 34px;align-items:center;gap:12px;padding:18px 0;background:none;border:0;text-align:left;font:700 17px/1.35 Poppins,sans-serif;color:var(--petrol)}
-.fq .pl{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(0,54,62,.3);display:grid;place-items:center;font-size:19px;font-weight:400;transition:transform .35s,background .25s,border-color .25s}
-.fi.open .pl{transform:rotate(45deg);background:var(--lime);border-color:var(--lime)}
-.fa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
-.fi.open .fa{grid-template-rows:1fr}
-.fa>div{overflow:hidden}
-.fa p{margin:0;padding:0 40px 20px 0;font-size:16px}
-.end{margin:56px 0 0;background:var(--petrol);color:#fff;border-radius:26px;padding:clamp(28px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap}
-.end p{margin:12px 0 0;max-width:520px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;font-weight:600;color:#fff}
-.end .tg.out{border-color:rgba(255,255,255,.35);color:#cfdadb}
-.more{margin-top:70px}
-.more h2{margin:0 0 18px;font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.03em}
-.mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.mrow a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;background:#fff;border-radius:16px;text-decoration:none;font-weight:700;box-shadow:0 6px 18px rgba(0,54,62,.05);transition:transform .3s,background .25s}
-.mrow a:hover{transform:translateY(-3px);background:var(--lime)}
-.mrow a span{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mute)}
-.mrow a.here{background:var(--petrol);color:#fff}
-.mrow a.here span{color:var(--lime)}
-.foot{margin-top:60px;padding:26px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
-.foot a{text-decoration:none}
-@media (max-width:960px){
- .top nav{display:none}
- .hero{grid-template-columns:1fr}.plate{width:200px;justify-self:start}
- .layout{grid-template-columns:1fr}.toc{position:static}.toc ol{display:none}.toc .cta{display:none}.toc b{display:none}
- .trio,.mrow{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
-
-.rule{margin-top:24px;background:var(--petrol);border-radius:20px;padding:22px 24px}
-.rule span{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--petrol);background:var(--lime);border-radius:999px;padding:7px 13px;line-height:1}
-.c .rule p{margin:14px 0 0;color:#fff;font-size:18px;font-weight:600;line-height:1.55}
-.rule b{color:var(--lime)}.rule a.in{color:#fff}
-.cases,.tal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-.cases a,.tal a{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:18px;padding:20px 20px 18px;text-decoration:none;box-shadow:0 6px 18px rgba(0,54,62,.05);transition:transform .3s,box-shadow .3s}
-.cases a:hover,.tal a:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,54,62,.1)}
-.cases small,.tal small{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mute)}
-.cases b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
-.tal b{font-size:21px;font-weight:800;letter-spacing:-.02em}
-.cases span,.tal span{font-size:14px;line-height:1.55;color:#173f45}
-.cases em,.tal em{margin-top:auto;padding-top:8px;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.16em}
-.cases a:first-child{background:var(--lime)}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.duo div{background:var(--paper2);border:1.5px solid rgba(0,54,62,.12);border-radius:18px;padding:18px 20px}
-.duo small{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--petrol);background:var(--lime);border-radius:999px;padding:6px 11px;line-height:1}
-.c .duo p{margin:12px 0 0;font-size:15px;line-height:1.6}
-.chk{list-style:none;margin:16px 0 0;padding:0}
-.chk li{position:relative;padding:11px 0 11px 42px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;color:#173f45}
-.chk li::before{position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:800}
-.chk.yes li::before{content:"✓";background:var(--lime);color:var(--petrol)}
-.chk.no li::before{content:"✕";background:var(--petrol);color:var(--lime)}
-.src{list-style:none;margin:16px 0 0;padding:0;counter-reset:s}
-.src li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
-.src li::before{content:counter(s,decimal-leading-zero);font-family:Poppins,sans-serif;font-weight:600;font-size:10px;font-weight:700;color:var(--mute);padding-top:3px}
-.src a.in{background:none;font-weight:600}.src a.in::after{content:" ↗";color:var(--mute)}
-.c p.small{font-size:11px;letter-spacing:.06em;color:var(--mute);line-height:1.6}
-.gloss-link{margin-top:14px}
-.plate img{inset:29%!important;width:42%!important;height:42%!important;mix-blend-mode:normal!important}
-.mrow a{justify-content:flex-start!important}.mrow a span{margin-left:auto}
-.mrow a .mi{width:22px;height:22px;flex:none}.mrow a.here .mi{filter:brightness(0) invert(1)}
-.bul li.il b{display:inline;font-size:16px}
-@media (max-width:960px){.cases,.tal,.duo{grid-template-columns:1fr}}
-
-.gl-intro{max-width:760px;margin:34px 0 0;font-size:clamp(19px,1.7vw,22px);line-height:1.55;font-weight:600;letter-spacing:-.01em}
-.gl-bar{position:sticky;top:70px;z-index:20;margin:30px 0 0;padding:12px 0;background:rgba(246,243,236,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1.5px dashed rgba(0,54,62,.25);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.gl-let{display:flex;flex-wrap:wrap;gap:6px}
-.gl-let a{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;text-decoration:none;font-weight:800;font-size:13px;background:#fff;box-shadow:0 3px 10px rgba(0,54,62,.05);transition:background .2s}
-.gl-let a:hover,.gl-let a.on{background:var(--lime)}
-.gl-search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 16px;min-width:260px;box-shadow:0 3px 10px rgba(0,54,62,.06)}
-.gl-search input{border:0;outline:0;background:none;font:600 14px Poppins,sans-serif;color:var(--petrol);width:100%}
-.gl-search svg{width:16px;height:16px;flex:none}
-.gl-sec{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:34px 0;border-bottom:1.5px dashed rgba(0,54,62,.22);scroll-margin-top:140px}
-.gl-l{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--petrol);position:sticky;top:150px;align-self:start}
-.gl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.term{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 6px 18px rgba(0,54,62,.05);scroll-margin-top:150px;transition:box-shadow .3s}
-.term:target{box-shadow:0 0 0 3px var(--lime),0 10px 24px rgba(0,54,62,.1)}
-.term h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
-.term p{margin:8px 0 0;font-size:15px;line-height:1.6;color:#173f45}
-.term a.in{font-weight:600;text-decoration:none;background:linear-gradient(transparent 70%,var(--lime) 0)}
-.gl-none{display:none;padding:40px 0;text-align:center;color:var(--mute);font-weight:600}
-.gl-more{margin-top:56px}.gl-more h2{margin:0 0 18px;font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.03em}
-@media (max-width:960px){.gl-sec{grid-template-columns:1fr;gap:12px}.gl-l{position:static;font-size:52px}.gl-grid{grid-template-columns:1fr}.gl-search{margin-left:0;min-width:0;width:100%}.gl-bar{top:60px}}
-</style>
-<style id="da-titres">
-h1,h2{text-transform:uppercase;letter-spacing:-.045em}
-h1 em,h2 em{font-style:normal;display:inline-block;padding:0 .14em;margin:.04em 0;background:var(--lime,#C6EE8B)!important;color:var(--petrol,#00363E);border-radius:.12em;transform:rotate(-1.5deg);line-height:1.02}
-</style>
-<script id="da-titres-js">
-addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('h1,h2').forEach(h=>{const cs=getComputedStyle(h),fs=parseFloat(cs.fontSize),lh=parseFloat(cs.lineHeight)||fs*1.2;
-if(h.tagName=='H1'&&h.textContent.trim().length>42&&!h.closest('.home-txt')){h.style.fontSize=(fs*.8)+'px'}
-if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/fs<1.02&&getComputedStyle(h).whiteSpace!='nowrap'){h.style.lineHeight='1.04'}})});
-</script>
-<meta name="theme-color" content="#F6F3EC">
-<style>@media (max-width:720px){.top{gap:8px}.plate,.an-ico,.feat .ing,.art-ing{display:none!important}}</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pages-2027.css?v=2">
+<link rel="stylesheet" href="/expertises-2027.css?v=1">
 <link rel="stylesheet" href="/menu-2027.css?v=2">
+<meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <header class="top">
- <a class="logo" href="../index.html" aria-label="Hiving Food"><img src="logo-hiving.png" alt="hiving"><img src="logo-food.png" alt="food"></a>
- <nav aria-label="Menu principal"><a href="../roster/index.html">Talents</a><a href="../campagnes/index.html">Campagnes</a><a href="/studios.html">Cuisines</a><a href="../carnet/index.html">Carnet</a></nav>
+ <a class="logo" href="/index.html" aria-label="Hiving Food"><img src="logo-hiving.png" alt="hiving"><img src="logo-food.png" alt="food"></a>
+ <nav aria-label="Menu principal"><a href="/roster/index.html">Talents</a><a href="/campagnes/index.html">Campagnes</a><a href="/studios.html">Cuisines</a><a href="/carnet/index.html">Carnet</a></nav>
  <a class="bt27" href="/index.html#brief">Lancer un brief<svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a>
 </header>
 
-<div class="wrap">
- <section class="hero">
-  <div>
-   <nav class="crumb mono" aria-label="Fil d’Ariane"><a href="../index.html">ACCUEIL</a> › <a href="../index.html">L’AGENCE</a> › GLOSSAIRE</nav>
-   <h1>Glossaire de l’influence <em>food</em></h1>
-   <div class="upd mono">MIS À JOUR LE 9 NOVEMBRE 2026 · PAR L’ÉQUIPE HIVING FOOD · 40 TERMES</div>
-  </div>
-  <div class="plate"><img src="ico/dico.svg" alt=""><span class="tg navy">GLOSSAIRE</span></div>
- </section>
- <p class="gl-intro">Brief, UGC, droits d’usage, allégations, Spark Ads, le marketing d’influence a son vocabulaire, et la food y ajoute le sien. Voici 40 termes expliqués simplement, pour que vous prépariez votre prochaine campagne en parlant la même langue que votre agence et vos créateurs.</p>
- <div class="gl-bar"><nav class="gl-let" aria-label="Lettres"><a href="#lettre-a">A</a><a href="#lettre-b">B</a><a href="#lettre-c">C</a><a href="#lettre-d">D</a><a href="#lettre-e">E</a><a href="#lettre-f">F</a><a href="#lettre-g">G</a><a href="#lettre-h">H</a><a href="#lettre-i">I</a><a href="#lettre-l">L</a><a href="#lettre-m">M</a><a href="#lettre-p">P</a><a href="#lettre-r">R</a><a href="#lettre-s">S</a><a href="#lettre-t">T</a><a href="#lettre-u">U</a></nav><label class="gl-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Chercher un terme" aria-label="Chercher un terme"></label></div>
- <div id="gl"><section class="gl-sec" id="lettre-a"><div class="gl-l">A</div><div class="gl-grid"><article class="term" id="accord-mets-et-vins"><h3>Accord mets et vins</h3><p>Format où un créateur explique pourquoi un plat appelle une boisson, en décrivant arômes et structure. Pour l’alcool, il reste dans le cadre de la loi Évin, voir notre page <a class="in" href="vins-spiritueux.html">influence vins et spiritueux</a>.</p></article><article class="term" id="allegation-de-sante"><h3>Allégation de santé</h3><p>Message qui affirme, suggère ou implique une relation entre un aliment, ou l’un de ses composants, et la santé. Elle est interdite sauf si elle est autorisée par l’Union européenne, voir <a class="in" href="nutrition-sport.html">influence nutrition et compléments alimentaires</a>.</p></article><article class="term" id="allegation-nutritionnelle"><h3>Allégation nutritionnelle</h3><p>Message qui affirme, suggère ou implique qu’un aliment possède des propriétés nutritionnelles bénéfiques particulières, par exemple sa teneur en protéines ou en fibres. Elle est encadrée par le règlement (CE) n° 1924/2006.</p></article><article class="term" id="ambassadeur-de-marque"><h3>Ambassadeur de marque</h3><p>Créateur associé à une marque sur la durée, avec plusieurs prises de parole sur une période donnée plutôt qu’une publication isolée.</p></article><article class="term" id="asmr-culinaire"><h3>ASMR culinaire</h3><p>Vidéo centrée sur les sons de la cuisine, croûte qui craque, friture, couteau sur la planche. Un format très efficace pour donner faim sans beaucoup de mots.</p></article><article class="term" id="audience"><h3>Audience</h3><p>Ensemble des personnes qui suivent un créateur ou voient ses contenus. On l’analyse par pays, âge et centres d’intérêt pour vérifier qu’elle correspond à votre cible.</p></article><article class="term" id="avantage-en-nature"><h3>Avantage en nature</h3><p>Produit, service ou invitation offert au créateur en contrepartie d’un contenu. C’est une forme de rémunération, il entre dans le champ de l’influence commerciale et doit figurer au contrat.</p></article></div></section><section class="gl-sec" id="lettre-b"><div class="gl-l">B</div><div class="gl-grid"><article class="term" id="brand-content"><h3>Brand content</h3><p>Contenu produit par ou pour une marque qui raconte un univers, un savoir-faire ou des valeurs, plutôt que de vanter directement un produit.</p></article><article class="term" id="brief"><h3>Brief</h3><p>Document qui pose l’objectif de la campagne, la cible, le message, les contraintes et le budget. Notre <a class="in" href="../carnet/index.html#brief-campagne-influence-food-template">modèle de brief</a> vous aide à le rédiger.</p></article></div></section><section class="gl-sec" id="lettre-c"><div class="gl-l">C</div><div class="gl-grid"><article class="term" id="casting"><h3>Casting</h3><p>Sélection des créateurs les plus adaptés à une campagne, selon leur univers, leur ton, leur audience et leur crédibilité sur le sujet.</p></article><article class="term" id="code-promo"><h3>Code promo</h3><p>Code de réduction propre à un créateur. Il donne un avantage à sa communauté et permet de mesurer les ventes liées à ses contenus.</p></article><article class="term" id="collaboration-commerciale"><h3>Collaboration commerciale</h3><p>Mention qui signale qu’un contenu est rémunéré, au même titre que « publicité ». La loi du 9 juin 2023 impose d’indiquer l’intention commerciale de façon claire, lisible et compréhensible.</p></article><article class="term" id="contenu-organique"><h3>Contenu organique</h3><p>Publication diffusée sur le compte du créateur sans achat d’espace publicitaire. Sa portée dépend de l’algorithme et de l’intérêt de la communauté.</p></article><article class="term" id="contrat-d-influence-commerciale"><h3>Contrat d’influence commerciale</h3><p>Contrat écrit entre l’annonceur et le créateur, exigé par la loi du 9 juin 2023. Il précise notamment la mission, la rémunération et les avantages en nature.</p></article><article class="term" id="cout-par-mille-cpm"><h3>Coût par mille (CPM)</h3><p>Prix payé pour mille impressions d’un contenu. Il sert à comparer le coût de visibilité de l’influence avec celui de la publicité classique.</p></article><article class="term" id="cout-par-vue-cpv"><h3>Coût par vue (CPV)</h3><p>Prix payé pour une vue de vidéo. Il permet de comparer des contenus vidéo entre eux, quelle que soit la plateforme.</p></article><article class="term" id="createur-de-contenu"><h3>Créateur de contenu</h3><p>Personne qui conçoit, tourne et publie ses propres contenus sur les réseaux sociaux. Dans la food, ce sont des chefs, des pâtissiers ou des passionnés de cuisine, découvrez nos <a class="in" href="../roster/index.html">talents</a>.</p></article></div></section><section class="gl-sec" id="lettre-d"><div class="gl-l">D</div><div class="gl-grid"><article class="term" id="droits-d-usage"><h3>Droits d’usage</h3><p>Autorisation donnée par le créateur à la marque de réutiliser ses contenus (site, réseaux de la marque, publicité) pour une durée, des supports et des territoires définis au contrat.</p></article></div></section><section class="gl-sec" id="lettre-e"><div class="gl-l">E</div><div class="gl-grid"><article class="term" id="exclusivite"><h3>Exclusivité</h3><p>Engagement d’un créateur à ne pas travailler avec des marques concurrentes pendant une période donnée, ou à travailler avec une seule agence.</p></article></div></section><section class="gl-sec" id="lettre-f"><div class="gl-l">F</div><div class="gl-grid"><article class="term" id="food-styling"><h3>Food styling</h3><p>Art de mettre en scène un plat pour l’image, dressage, lumière, accessoires. Il fait la différence entre une assiette correcte et une assiette qui donne envie.</p></article><article class="term" id="format-vertical"><h3>Format vertical</h3><p>Vidéo tournée en hauteur, pensée pour être regardée sur téléphone, Reels, TikTok, Shorts. C’est le format roi de l’influence food.</p></article></div></section><section class="gl-sec" id="lettre-g"><div class="gl-l">G</div><div class="gl-grid"><article class="term" id="gifting"><h3>Gifting</h3><p>Envoi gratuit d’un produit à des créateurs, sans obligation de publication. S’il y a une contrepartie attendue, on entre dans l’influence commerciale.</p></article></div></section><section class="gl-sec" id="lettre-h"><div class="gl-l">H</div><div class="gl-grid"><article class="term" id="hook"><h3>Hook</h3><p>Accroche des premières secondes d’une vidéo, qui donne envie de regarder la suite. En food, c’est souvent le résultat final montré d’emblée.</p></article></div></section><section class="gl-sec" id="lettre-i"><div class="gl-l">I</div><div class="gl-grid"><article class="term" id="impressions"><h3>Impressions</h3><p>Nombre de fois où un contenu a été affiché à l’écran, y compris plusieurs fois pour une même personne.</p></article><article class="term" id="influence-commerciale"><h3>Influence commerciale</h3><p>Définie par la loi du 9 juin 2023 comme le fait de mobiliser sa notoriété auprès de son audience, à titre onéreux, pour promouvoir des biens, des services ou une cause.</p></article><article class="term" id="interactions"><h3>Interactions</h3><p>Total des réactions à un contenu, mentions j’aime, commentaires, partages, enregistrements.</p></article></div></section><section class="gl-sec" id="lettre-l"><div class="gl-l">L</div><div class="gl-grid"><article class="term" id="live"><h3>Live</h3><p>Diffusion en direct sur un réseau social. En food, il prend la forme d’une recette en direct, d’un marché commenté ou d’une dégustation avec questions du public.</p></article><article class="term" id="loi-evin"><h3>Loi Évin</h3><p>Ensemble des règles du code de la santé publique qui encadrent la publicité pour l’alcool. Elle s’applique aussi aux créateurs, voir <a class="in" href="vins-spiritueux.html">influence vins et spiritueux</a>.</p></article></div></section><section class="gl-sec" id="lettre-m"><div class="gl-l">M</div><div class="gl-grid"><article class="term" id="marketplace-d-influenceurs"><h3>Marketplace d’influenceurs</h3><p>Plateforme qui met en relation des marques et une large base de créateurs, sans exclusivité ni accompagnement créatif poussé.</p></article><article class="term" id="micro-influenceur"><h3>Micro-influenceur</h3><p>Créateur à l’audience plus restreinte mais souvent très engagée et spécialisée. Utile pour une cible de niche ou une campagne locale.</p></article></div></section><section class="gl-sec" id="lettre-p"><div class="gl-l">P</div><div class="gl-grid"><article class="term" id="placement-de-produit"><h3>Placement de produit</h3><p>Présence d’un produit dans un contenu, contre rémunération ou avantage. Il doit être signalé comme une collaboration commerciale.</p></article><article class="term" id="portee"><h3>Portée</h3><p>Nombre de personnes différentes qui ont vu un contenu. À ne pas confondre avec les impressions, qui comptent chaque affichage.</p></article></div></section><section class="gl-sec" id="lettre-r"><div class="gl-l">R</div><div class="gl-grid"><article class="term" id="reel"><h3>Reel</h3><p>Vidéo courte au format vertical sur Instagram et Facebook. Avec TikTok, c’est le format le plus utilisé pour les recettes.</p></article><article class="term" id="reporting"><h3>Reporting</h3><p>Bilan d’une campagne qui compare les résultats aux indicateurs fixés au départ et en tire des recommandations pour la suite.</p></article><article class="term" id="roster"><h3>Roster</h3><p>Liste des créateurs qu’une agence représente ou avec lesquels elle travaille régulièrement. Voir <a class="in" href="../roster/index.html">notre roster</a>.</p></article></div></section><section class="gl-sec" id="lettre-s"><div class="gl-l">S</div><div class="gl-grid"><article class="term" id="spark-ads"><h3>Spark Ads</h3><p>Format publicitaire de TikTok qui permet à une marque de sponsoriser une vidéo déjà publiée, la sienne ou celle d’un créateur avec son autorisation. Notre guide, <a class="in" href="../carnet/index.html">Spark Ads pour la food</a>.</p></article><article class="term" id="studio-cuisine"><h3>Studio cuisine</h3><p>Plateau équipé pour tourner des recettes dans de bonnes conditions de lumière et de son. Nos <a class="in" href="../index.html">deux plateaux</a> sont à Clichy.</p></article></div></section><section class="gl-sec" id="lettre-t"><div class="gl-l">T</div><div class="gl-grid"><article class="term" id="taux-d-engagement"><h3>Taux d’engagement</h3><p>Rapport entre les interactions et l’audience ou la portée d’un contenu. Il indique à quel point la communauté réagit, au-delà du simple nombre de vues.</p></article></div></section><section class="gl-sec" id="lettre-u"><div class="gl-l">U</div><div class="gl-grid"><article class="term" id="ugc"><h3>UGC</h3><p>Pour « user generated content », contenu au style spontané, tourné comme par un utilisateur. Les marques l’utilisent souvent sur leurs propres comptes ou en publicité, avec des droits d’usage.</p></article><article class="term" id="unboxing"><h3>Unboxing</h3><p>Vidéo de déballage d’un produit, qui montre l’emballage, la découverte et la première impression.</p></article></div></section></div>
- <p class="gl-none" id="none">Aucun terme ne correspond. Écrivez-nous, on l’ajoute.</p>
- <section class="gl-more"><h2>Pour aller plus loin</h2><div class="mrow"><a href="../carnet/index.html#guide-marketing-influence-food-2026">Le marketing d’influence food, expliqué<span>→</span></a><a href="../carnet/index.html#comment-choisir-agence-influence-food">Choisir son agence d’influence food<span>→</span></a><a href="../carnet/index.html#tarifs-campagne-influence-food-2026">Les tarifs d’une campagne food<span>→</span></a><a href="gastronomie.html">Notre agence d’influenceurs gastronomie<span>→</span></a></div></section>
- <div class="end"><div><span class="tg out">À VOUS DE JOUER</span><p>Un terme vous manque ou vous voulez lancer votre campagne ? Parlez-nous de votre projet, on vous répond en langage clair.</p></div><a class="pill lime" href="../index.html#fin">PARLER DE VOTRE PROJET</a></div>
- <section class="more"><h2>Nos expertises</h2><div class="mrow" id="mrow"></div></section>
-<footer class="foot"><span>© 2026 Hiving. Tous droits réservés.</span><span><a href="/mentions-legales.html">Mentions légales</a> · <a href="/politique-confidentialite.html">Politique de confidentialité</a></span></footer>
-</div>
+<main class="ex">
+<section class="zgo"><div><a class="zcb" href="/expertises/index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5l6.5 6.5L7 16.5"/></svg>Toutes nos expertises</a><h1>Glossaire de <br>l’influence <mark>food</mark></h1></div><div><p>Brief, UGC, droits d’usage, allégations, Spark Ads, le marketing d’influence a son vocabulaire, et la food y ajoute le sien. Voici 40 termes expliqués simplement, pour que vous prépariez votre prochaine campagne en parlant la même langue que votre agence et vos créateurs.</p><small>Mis à jour le 9 novembre 2026</small></div></section>
+<div class="zgb"><nav aria-label="Lettres"><a href="#lettre-a">A</a><a href="#lettre-b">B</a><a href="#lettre-c">C</a><a href="#lettre-d">D</a><a href="#lettre-e">E</a><a href="#lettre-f">F</a><a href="#lettre-g">G</a><a href="#lettre-h">H</a><a href="#lettre-i">I</a><a href="#lettre-l">L</a><a href="#lettre-m">M</a><a href="#lettre-p">P</a><a href="#lettre-r">R</a><a href="#lettre-s">S</a><a href="#lettre-t">T</a><a href="#lettre-u">U</a></nav><label><span class="vh">Chercher un terme</span><input id="q" type="search" placeholder="Chercher un terme" autocomplete="off"></label></div>
+<div class="zgl"><section id="lettre-a"><div class="zgn" aria-hidden="true">A</div><div class="zgt"><article id="accord-mets-et-vins"><h2>Accord mets et vins</h2><p>Format où un créateur explique pourquoi un plat appelle une boisson, en décrivant arômes et structure. Pour l’alcool, il reste dans le cadre de la loi Évin, voir notre page <a class="in" href="/expertises/vins-spiritueux.html">influence vins et spiritueux</a>.</p></article><article id="allegation-de-sante"><h2>Allégation de santé</h2><p>Message qui affirme, suggère ou implique une relation entre un aliment, ou l’un de ses composants, et la santé. Elle est interdite sauf si elle est autorisée par l’Union européenne, voir <a class="in" href="/expertises/nutrition-sport.html">influence nutrition et compléments alimentaires</a>.</p></article><article id="allegation-nutritionnelle"><h2>Allégation nutritionnelle</h2><p>Message qui affirme, suggère ou implique qu’un aliment possède des propriétés nutritionnelles bénéfiques particulières, par exemple sa teneur en protéines ou en fibres. Elle est encadrée par le règlement (CE) n° 1924/2006.</p></article><article id="ambassadeur-de-marque"><h2>Ambassadeur de marque</h2><p>Créateur associé à une marque sur la durée, avec plusieurs prises de parole sur une période donnée plutôt qu’une publication isolée.</p></article><article id="asmr-culinaire"><h2>ASMR culinaire</h2><p>Vidéo centrée sur les sons de la cuisine, croûte qui craque, friture, couteau sur la planche. Un format très efficace pour donner faim sans beaucoup de mots.</p></article><article id="audience"><h2>Audience</h2><p>Ensemble des personnes qui suivent un créateur ou voient ses contenus. On l’analyse par pays, âge et centres d’intérêt pour vérifier qu’elle correspond à votre cible.</p></article><article id="avantage-en-nature"><h2>Avantage en nature</h2><p>Produit, service ou invitation offert au créateur en contrepartie d’un contenu. C’est une forme de rémunération, il entre dans le champ de l’influence commerciale et doit figurer au contrat.</p></article></div></section>
+<section id="lettre-b"><div class="zgn" aria-hidden="true">B</div><div class="zgt"><article id="brand-content"><h2>Brand content</h2><p>Contenu produit par ou pour une marque qui raconte un univers, un savoir-faire ou des valeurs, plutôt que de vanter directement un produit.</p></article><article id="brief"><h2>Brief</h2><p>Document qui pose l’objectif de la campagne, la cible, le message, les contraintes et le budget. Notre <a class="in" href="/carnet/index.html#brief-campagne-influence-food-template">modèle de brief</a> vous aide à le rédiger.</p></article></div></section>
+<section id="lettre-c"><div class="zgn" aria-hidden="true">C</div><div class="zgt"><article id="casting"><h2>Casting</h2><p>Sélection des créateurs les plus adaptés à une campagne, selon leur univers, leur ton, leur audience et leur crédibilité sur le sujet.</p></article><article id="code-promo"><h2>Code promo</h2><p>Code de réduction propre à un créateur. Il donne un avantage à sa communauté et permet de mesurer les ventes liées à ses contenus.</p></article><article id="collaboration-commerciale"><h2>Collaboration commerciale</h2><p>Mention qui signale qu’un contenu est rémunéré, au même titre que « publicité ». La loi du 9 juin 2023 impose d’indiquer l’intention commerciale de façon claire, lisible et compréhensible.</p></article><article id="contenu-organique"><h2>Contenu organique</h2><p>Publication diffusée sur le compte du créateur sans achat d’espace publicitaire. Sa portée dépend de l’algorithme et de l’intérêt de la communauté.</p></article><article id="contrat-d-influence-commerciale"><h2>Contrat d’influence commerciale</h2><p>Contrat écrit entre l’annonceur et le créateur, exigé par la loi du 9 juin 2023. Il précise notamment la mission, la rémunération et les avantages en nature.</p></article><article id="cout-par-mille-cpm"><h2>Coût par mille (CPM)</h2><p>Prix payé pour mille impressions d’un contenu. Il sert à comparer le coût de visibilité de l’influence avec celui de la publicité classique.</p></article><article id="cout-par-vue-cpv"><h2>Coût par vue (CPV)</h2><p>Prix payé pour une vue de vidéo. Il permet de comparer des contenus vidéo entre eux, quelle que soit la plateforme.</p></article><article id="createur-de-contenu"><h2>Créateur de contenu</h2><p>Personne qui conçoit, tourne et publie ses propres contenus sur les réseaux sociaux. Dans la food, ce sont des chefs, des pâtissiers ou des passionnés de cuisine, découvrez nos <a class="in" href="/roster/index.html">talents</a>.</p></article></div></section>
+<section id="lettre-d"><div class="zgn" aria-hidden="true">D</div><div class="zgt"><article id="droits-d-usage"><h2>Droits d’usage</h2><p>Autorisation donnée par le créateur à la marque de réutiliser ses contenus (site, réseaux de la marque, publicité) pour une durée, des supports et des territoires définis au contrat.</p></article></div></section>
+<section id="lettre-e"><div class="zgn" aria-hidden="true">E</div><div class="zgt"><article id="exclusivite"><h2>Exclusivité</h2><p>Engagement d’un créateur à ne pas travailler avec des marques concurrentes pendant une période donnée, ou à travailler avec une seule agence.</p></article></div></section>
+<section id="lettre-f"><div class="zgn" aria-hidden="true">F</div><div class="zgt"><article id="food-styling"><h2>Food styling</h2><p>Art de mettre en scène un plat pour l’image, dressage, lumière, accessoires. Il fait la différence entre une assiette correcte et une assiette qui donne envie.</p></article><article id="format-vertical"><h2>Format vertical</h2><p>Vidéo tournée en hauteur, pensée pour être regardée sur téléphone, Reels, TikTok, Shorts. C’est le format roi de l’influence food.</p></article></div></section>
+<section id="lettre-g"><div class="zgn" aria-hidden="true">G</div><div class="zgt"><article id="gifting"><h2>Gifting</h2><p>Envoi gratuit d’un produit à des créateurs, sans obligation de publication. S’il y a une contrepartie attendue, on entre dans l’influence commerciale.</p></article></div></section>
+<section id="lettre-h"><div class="zgn" aria-hidden="true">H</div><div class="zgt"><article id="hook"><h2>Hook</h2><p>Accroche des premières secondes d’une vidéo, qui donne envie de regarder la suite. En food, c’est souvent le résultat final montré d’emblée.</p></article></div></section>
+<section id="lettre-i"><div class="zgn" aria-hidden="true">I</div><div class="zgt"><article id="impressions"><h2>Impressions</h2><p>Nombre de fois où un contenu a été affiché à l’écran, y compris plusieurs fois pour une même personne.</p></article><article id="influence-commerciale"><h2>Influence commerciale</h2><p>Définie par la loi du 9 juin 2023 comme le fait de mobiliser sa notoriété auprès de son audience, à titre onéreux, pour promouvoir des biens, des services ou une cause.</p></article><article id="interactions"><h2>Interactions</h2><p>Total des réactions à un contenu, mentions j’aime, commentaires, partages, enregistrements.</p></article></div></section>
+<section id="lettre-l"><div class="zgn" aria-hidden="true">L</div><div class="zgt"><article id="live"><h2>Live</h2><p>Diffusion en direct sur un réseau social. En food, il prend la forme d’une recette en direct, d’un marché commenté ou d’une dégustation avec questions du public.</p></article><article id="loi-evin"><h2>Loi Évin</h2><p>Ensemble des règles du code de la santé publique qui encadrent la publicité pour l’alcool. Elle s’applique aussi aux créateurs, voir <a class="in" href="/expertises/vins-spiritueux.html">influence vins et spiritueux</a>.</p></article></div></section>
+<section id="lettre-m"><div class="zgn" aria-hidden="true">M</div><div class="zgt"><article id="marketplace-d-influenceurs"><h2>Marketplace d’influenceurs</h2><p>Plateforme qui met en relation des marques et une large base de créateurs, sans exclusivité ni accompagnement créatif poussé.</p></article><article id="micro-influenceur"><h2>Micro-influenceur</h2><p>Créateur à l’audience plus restreinte mais souvent très engagée et spécialisée. Utile pour une cible de niche ou une campagne locale.</p></article></div></section>
+<section id="lettre-p"><div class="zgn" aria-hidden="true">P</div><div class="zgt"><article id="placement-de-produit"><h2>Placement de produit</h2><p>Présence d’un produit dans un contenu, contre rémunération ou avantage. Il doit être signalé comme une collaboration commerciale.</p></article><article id="portee"><h2>Portée</h2><p>Nombre de personnes différentes qui ont vu un contenu. À ne pas confondre avec les impressions, qui comptent chaque affichage.</p></article></div></section>
+<section id="lettre-r"><div class="zgn" aria-hidden="true">R</div><div class="zgt"><article id="reel"><h2>Reel</h2><p>Vidéo courte au format vertical sur Instagram et Facebook. Avec TikTok, c’est le format le plus utilisé pour les recettes.</p></article><article id="reporting"><h2>Reporting</h2><p>Bilan d’une campagne qui compare les résultats aux indicateurs fixés au départ et en tire des recommandations pour la suite.</p></article><article id="roster"><h2>Roster</h2><p>Liste des créateurs qu’une agence représente ou avec lesquels elle travaille régulièrement. Voir <a class="in" href="/roster/index.html">notre roster</a>.</p></article></div></section>
+<section id="lettre-s"><div class="zgn" aria-hidden="true">S</div><div class="zgt"><article id="spark-ads"><h2>Spark Ads</h2><p>Format publicitaire de TikTok qui permet à une marque de sponsoriser une vidéo déjà publiée, la sienne ou celle d’un créateur avec son autorisation. Notre guide, <a class="in" href="/carnet/index.html">Spark Ads pour la food</a>.</p></article><article id="studio-cuisine"><h2>Studio cuisine</h2><p>Plateau équipé pour tourner des recettes dans de bonnes conditions de lumière et de son. Nos <a class="in" href="/index.html">deux plateaux</a> sont à Clichy.</p></article></div></section>
+<section id="lettre-t"><div class="zgn" aria-hidden="true">T</div><div class="zgt"><article id="taux-d-engagement"><h2>Taux d’engagement</h2><p>Rapport entre les interactions et l’audience ou la portée d’un contenu. Il indique à quel point la communauté réagit, au-delà du simple nombre de vues.</p></article></div></section>
+<section id="lettre-u"><div class="zgn" aria-hidden="true">U</div><div class="zgt"><article id="ugc"><h2>UGC</h2><p>Pour « user generated content », contenu au style spontané, tourné comme par un utilisateur. Les marques l’utilisent souvent sur leurs propres comptes ou en publicité, avec des droits d’usage.</p></article><article id="unboxing"><h2>Unboxing</h2><p>Vidéo de déballage d’un produit, qui montre l’emballage, la découverte et la première impression.</p></article></div></section><p class="zg0" id="none" hidden>Aucun terme ne correspond. Écrivez-nous, on l’ajoute.</p></div>
+<section class="zxm zx-h"><h2>Pour aller plus loin</h2><nav class="zxn" aria-label="Pour aller plus loin"><a href="/carnet/index.html#guide-marketing-influence-food-2026"><b>Le marketing d’influence food, expliqué</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/carnet/index.html#comment-choisir-agence-influence-food"><b>Choisir son agence d’influence food</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/carnet/index.html#tarifs-campagne-influence-food-2026"><b>Les tarifs d’une campagne food</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/expertises/gastronomie.html"><b>Notre agence d’influenceurs gastronomie</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a></nav></section>
+<section class="zxm zx-w"><h2>Nos expertises</h2><nav class="zxn" aria-label="Nos expertises"><a href="/expertises/gastronomie.html"><b>Influence gastronomie</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/expertises/restaurant.html"><b>Influence restaurant</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/expertises/grande-distribution.html"><b>Influence grande distribution</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/expertises/vins-spiritueux.html"><b>Vins et spiritueux</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/expertises/nutrition-sport.html"><b>Nutrition et sport</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/expertises/patisserie-boulangerie.html"><b>Pâtisserie et boulangerie</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a><a href="/carnet/index.html"><b>Le carnet</b><svg class="cv" viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a></nav></section>
+<section class="ex-f"><h2>Votre marque<br>au menu.</h2><div><p>Un terme vous manque ou vous voulez lancer votre campagne ? Parlez-nous de votre projet, on vous répond en langage clair.</p><a class="bq" href="/index.html#brief">Lancer un brief<svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a></div></section>
+</main>
 
+<footer class="f27" id="foot">
+<div class="f1">
+<div><span>4-10 rue Mozart, 92110 Clichy</span><a href="mailto:contact@hivingfood.fr">contact@hivingfood.fr</a><a href="tel:+33188479806">01 88 47 98 06</a></div>
+<div><a href="/roster/index.html">Talents</a><a href="/campagnes/index.html">Campagnes</a><a href="/studios.html">Cuisines</a><a href="https://hiving.me" target="_blank" rel="noopener">Hiving</a><a href="https://sense.contact" target="_blank" rel="noopener">Sënse</a></div>
+<div><a href="/carnet/index.html">Le carnet</a><a href="/expertises/index.html">Nos expertises</a><a href="/expertises/glossaire.html">Le glossaire</a></div>
+<div><a href="https://www.instagram.com/hivingfood/" target="_blank" rel="noopener">Instagram</a><a href="https://fr.linkedin.com/company/hivingfr" target="_blank" rel="noopener">LinkedIn</a><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Confidentialité</a><button type="button" data-hf-consent-open>Gérer mes cookies</button></div></div>
+<img class="f2" src="/grp/hiving-blanc-grand.webp" width="1600" height="516" alt="" loading="lazy">
+</footer>
 <script>
-var EXP=[["Influence gastronomie", "gastronomie.html", "toque"], ["Influence restaurant", "restaurant.html", "couverts"], ["Influence grande distribution", "grande-distribution.html", "caddie"], ["Vins et spiritueux", "vins-spiritueux.html", "vin"], ["Nutrition et sport", "nutrition-sport.html", "haltere"], ["Pâtisserie et boulangerie", "patisserie-boulangerie.html", "croissant"]];
-var HERE=location.pathname.split("/").pop()||"x";
-document.getElementById('mrow').innerHTML=EXP.map(function(e){var h=e[1]===HERE||(HERE.indexOf('.html')<0&&e[1]==='restaurant.html');return '<a href="'+e[1]+'"'+(h?' class="here" aria-current="page"':'')+'><img class="mi" src="ico/'+e[2]+'.svg" alt="">'+e[0]+'<span>'+(h?'ICI':'→')+'</span></a>'}).join('');
-var q=document.getElementById('q'),terms=[].slice.call(document.querySelectorAll('.term')),secs=[].slice.call(document.querySelectorAll('.gl-sec'));
+(function(){var q=document.getElementById('q'),T=[].slice.call(document.querySelectorAll('.zgt article')),S=[].slice.call(document.querySelectorAll('.zgl section'));
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-q.addEventListener('input',function(){var v=norm(q.value.trim()),any=false;
- terms.forEach(function(t){var ok=!v||norm(t.textContent).indexOf(v)>-1;t.hidden=!ok});
- secs.forEach(function(s){var vis=s.querySelectorAll('.term:not([hidden])').length;s.hidden=!vis;if(vis)any=true});
- document.getElementById('none').style.display=any?'none':'block'});
-var la=[].slice.call(document.querySelectorAll('.gl-let a'));
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)la.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-30% 0px -60% 0px'});
-secs.forEach(function(s){io.observe(s)});
+q.addEventListener('input',function(){var v=norm(q.value.trim()),any=false;T.forEach(function(t){t.hidden=!!v&&norm(t.textContent).indexOf(v)<0});S.forEach(function(s){s.hidden=!s.querySelector('article:not([hidden])');if(!s.hidden)any=true});document.getElementById('none').hidden=any})})();
 </script>
 <script src="/retour-2027.js?v=3"></script>
 

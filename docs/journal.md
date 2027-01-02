@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Essai 2027 · Les expertises (page d'ensemble et six métiers) et le glossaire reprennent la mise en page de hiving.me, avec les textes et photos food. Textes et adresses inchangés, une faute corrigée (« on vérifie »). Branche modif/food-2027, pas en ligne.
 - 2027-01-02 · Essai 2027 · Sur les talents, la pelle n'arrive qu'au premier choix. Sur le carnet, un bouton au bout de chaque ligne et « Lire l'article » sous la photo. Un article rouvert juste après un retour s'affiche bien en haut. Branche modif/food-2027, pas en ligne.
 - 2027-01-02 · Essai 2027 · Hiving Food existe depuis 2025 et non 2022, corrigé partout (carnet, article top 10 des agences, anciennes pages). Demandé par Victor. Branche modif/food-2027, pas en ligne.
 - 2027-01-02 · Essai 2027 · Le carnet est refait comme la carte d'un restaurant, avec les dix articles dans le nouveau style. Textes des articles et adresses inchangés. Inscription à la newsletter, filtres et liste « Les essentiels » retirés de la page. Branche modif/food-2027, pas en ligne.
