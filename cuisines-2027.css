@@ -1,0 +1,38 @@
+/* La page Cuisines 2027 (essai) : les deux cuisines face à face, puis un écran pour chacune, puis la réservation. */
+.cui{padding-top:var(--bar);letter-spacing:-.02em}
+.cui section{position:relative;min-height:max(560px,calc(100svh - var(--bar)));padding:40px var(--m);scroll-margin-top:var(--bar)}
+.cui figure{position:relative;margin:0;min-width:0;min-height:0;overflow:hidden}.cui figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cui h1{font-size:clamp(40px,3.2vw,62px);line-height:1}.cui h2{line-height:1}
+.cui p{margin:0;font-size:clamp(15px,1.05vw,20px);font-weight:500;line-height:1.45;color:#5A6383}.cui p b{display:block;font-weight:700;color:#00363E}
+.bq{display:inline-flex;align-items:center;gap:11px;width:fit-content;height:48px;padding:0 20px 0 22px;border-radius:99px;background:#00363E;color:#fff;font-weight:700;font-size:16px;letter-spacing:-.03em;white-space:nowrap;text-decoration:none}
+.bq svg{width:8px;height:14px;flex:none;color:#C6EE8B;transition:transform .2s}.bq:hover svg{transform:translateX(3px)}.bq.l{background:#C6EE8B;color:#00363E}.bq.l svg{color:#00363E}
+
+/* les deux, face à face */
+.cui .cu-a{display:flex;flex-direction:column;height:max(560px,calc(100svh - var(--bar)));padding-top:24px;padding-bottom:36px}
+.cu-t{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:28px}
+.cu-d{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px}.cu-d article{display:flex;flex-direction:column;min-height:0}.cu-d figure{flex:1}.cu-d figure a{position:absolute;inset:0;z-index:1}.cu-d figure a:focus-visible{outline-offset:-5px;outline-color:#C6EE8B}
+.cu-l{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px}.cu-l h2{font-size:clamp(26px,1.9vw,36px)}.cu-l p{margin-top:6px;font-size:clamp(14px,.98vw,18px)}.cu-l p b{display:inline}
+
+/* un écran par cuisine */
+.cui .cu-k{display:grid;grid-template-columns:.95fr 1.75fr .8fr;gap:20px;height:max(560px,calc(100svh - var(--bar)))}
+.cu-k.pe{background:#00363E;color:#fff}.cu-k.gv{background:#DCE7E0}.cu-k.pe p{color:#b9cdc8}.cu-k.pe p b{color:#fff}
+.cu-x{display:flex;flex-direction:column;min-width:0;padding-right:16px}.cu-x h2{font-size:clamp(42px,4vw,78px);line-height:.95}.cu-x p{margin-top:20px}
+.cu-x dl{display:grid;gap:16px;margin:auto 0 28px}.cu-x dl div{display:flex;flex-direction:column-reverse}.cu-x dd{margin:0;font-size:clamp(34px,2.6vw,50px);font-weight:800;letter-spacing:-.06em;line-height:1}.cu-x dt{margin-top:5px;font-size:15px;font-weight:500}
+.cu-p{display:grid;grid-template-rows:1fr 1fr;gap:20px;min-height:0}
+
+/* la réservation */
+.cui .cu-f{min-height:0;display:grid;grid-template-columns:1.1fr 2fr auto;gap:28px 60px;align-items:center;padding-top:64px;padding-bottom:60px;background:#C6EE8B}
+.cu-f h2{font-size:clamp(34px,2.9vw,56px);line-height:1.02}.cu-f ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0;padding:0;list-style:none}.cu-f li b{display:block;font-size:clamp(19px,1.3vw,24px);font-weight:800;letter-spacing:-.04em}.cu-f li span{display:block;margin-top:4px;font-size:clamp(15px,1vw,18px);font-weight:500;line-height:1.4}
+.cui .cu-f p{grid-column:1/-1;font-size:15px;color:#00363E}
+
+/* tablette tenue droite, les photos restent larges */
+@media(min-width:801px) and (max-width:1100px) and (orientation:portrait){.cui .cu-a,.cui .cu-k{height:auto;min-height:0}.cu-d figure{flex:none;height:36vw}.cui .cu-k{grid-template-columns:1fr}.cu-x{display:grid;grid-template-columns:1fr auto;gap:0 30px;align-items:end;padding:0 0 10px}.cu-x p{grid-column:1}.cu-x dl{grid-column:2;grid-row:1/3;grid-template-columns:auto auto;gap:34px;margin:0}.cu-x .bq{margin-top:20px}.cu-k>figure{height:50vw}.cu-p{grid-template-rows:none;grid-template-columns:1fr 1fr;height:30vw}}
+.cui h1{white-space:nowrap}
+@media(max-width:1000px){.cu-l p span{display:block}.cu-l .bq{height:42px;padding:0 15px;font-size:14px}.cui .cu-f{grid-template-columns:1fr}}
+@media(max-width:800px){.cui section,.cui .cu-a,.cui .cu-k{height:auto;min-height:0;padding-top:42px;padding-bottom:42px}.cui .cu-a{padding-top:18px}
+.cui h1{font-size:min(9.6vw,42px)}.cu-t{display:block;padding-bottom:20px}.cu-t p{margin-top:10px}
+.cu-d{grid-template-columns:1fr;gap:32px}.cu-d figure{flex:none;height:64vw}.cu-l{padding-top:14px}
+.cui .cu-k{grid-template-columns:1fr;gap:12px}.cu-x{padding:0 0 12px}.cu-x h2{font-size:42px}.cu-x p{margin-top:12px}.cu-x dl{grid-template-columns:auto auto;justify-content:start;gap:32px;margin:22px 0}.cu-x dd{font-size:34px}
+.cu-k>figure{height:68vw}.cu-p{grid-template-rows:none;grid-template-columns:1fr 1fr;gap:12px;height:34vw}
+.cu-f ol{grid-template-columns:1fr;gap:16px}}
+@media(min-width:1001px) and (max-width:1300px){.cu-l p span{display:block}}
