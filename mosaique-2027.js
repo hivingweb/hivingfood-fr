@@ -19,14 +19,8 @@
     ['tomate', .88, -2.08, .16, 20, .28], ['basilic', -.96, .95, .15, 205, .55], ['fraise', .74, -1.22, .2, 30, .85], ['tomate', -.3, -1.2, .25, -14, 1],
     ['basilic', -.87, -.98, .27, -30, 1], ['citron', .84, .96, .24, 14, 1], ['piment', .5, 1.19, .2, -20, .9]];
   var grains = [];
-  // le sommaire : une mosaïque, et des aliments posés par rapport aux cases : [nom, case, x, y dans la case, taille, rotation, opacité]
-  // jamais sur les photos, seulement dans le blanc autour du titre. Un seul gros, les autres s'effacent en s'éloignant
-  // la taille est comptée en centièmes de la largeur (ordinateur) ou de la largeur d'une case double (téléphone)
-  var cases = [].slice.call(mz.querySelectorAll('.mz-k')), bas = q('.mz-bas'), vol = q('.mz-vol'), plats = [], k;
-  var VOL = [
-    ['cerises', 'x', .855, .57, 6, -12, 1], ['macaron', 'x', .94, .2, 4.2, 14, .7], ['cookie', 'x', .735, .84, 3.8, 10, .6], ['donut', 'x', .605, .69, 2.6, -16, .35]];
-  var VOLTEL = [
-    ['cerises', 'x', .875, .33, 10.5, -12, 1], ['macaron', 'x', .955, .1, 5.4, 14, .5], ['cookie', 'x', .735, .17, 5.6, 10, .55]];
+  // le sommaire : une mosaïque, sans aliments autour (ils restent sur le premier écran)
+  var cases = [].slice.call(mz.querySelectorAll('.mz-k')), bas = q('.mz-bas'), k;
   for (k in PARTS) PARTS[k].el = q('[data-p="' + k + '"]');
 
   var c = function (a, b, t) { return Math.max(0, Math.min(1, (t - a) / (b - a))); }, m = function (a, b, x) { return a + (b - a) * x; },
@@ -40,7 +34,7 @@
     else { D = Math.round(Math.min(W * .352, (H - T) * .74)); cx = W - 40 - D / 2; cy = T + (H - T) / 2; }
     u = D / 940; pz.style.left = cx - D / 2 + 'px'; pz.style.top = cy - D / 2 + 'px'; pz.style.width = pz.style.height = D + 'px';
     vv.style.left = pz.style.left; vv.style.top = pz.style.top; vv.style.width = vv.style.height = D + 'px';
-    garnit(); haut = mz.getBoundingClientRect().top + scrollY; seme(); chutes();
+    haut = mz.getBoundingClientRect().top + scrollY; seme();
   }
 
   // chaque ingrédient est posé à sa place, sauf s'il toucherait un texte ou la barre du haut
@@ -69,18 +63,6 @@
   }
   // le blanc s'ouvre en rond depuis le milieu de l'écran, comme une assiette
   function blanc(h) { menu.style.clipPath = h >= 1 ? 'none' : 'circle(' + (Math.hypot(W, H) / 2 * 1.02 * io(h)).toFixed(1) + 'px at ' + W / 2 + 'px ' + (H / 2 - T) + 'px)'; }
-
-  // les aliments du sommaire, accrochés à leur case pour tomber juste sur tous les écrans
-  function garnit() {
-    var haute = getComputedStyle(cases[5]).display !== 'none', L = haute ? VOLTEL : VOL, u3 = haute ? Math.min(W, H * .62) : Math.min(W, H * 1.75);
-    while (vol.children.length > L.length) vol.lastChild.remove();
-    while (vol.children.length < L.length) vol.appendChild(document.createElement('span')).appendChild(new Image()).alt = '';
-    plats = L.map(function (P, i) {
-      var b = P[1] === 'x' ? tete : q('.mz-k[data-c=' + P[1] + ']'), s2 = vol.children[i], im = s2.firstChild, a = 'assets/mosaique/plat-' + P[0] + '.webp', z = P[4] / 100 * u3;
-      if (im.getAttribute('src') !== a) im.src = a; im.style.animationDelay = -(i * 1.3 % 5) + 's'; im.style.animationDuration = 4.2 + i % 3 * 1.1 + 's'; s2.style.width = s2.style.height = z + 'px';
-      return { el: s2, x: b.offsetLeft + P[2] * b.offsetWidth, y: b.offsetTop + P[3] * b.offsetHeight, z: z, a: P[5], o: P[6], cote: haute, n: i };
-    });
-  }
 
   // où on en est : 0 la pizza, 1 le film, 2 le vert puis le blanc, 3 le sommaire. g : le vert, h : le blanc, s : le sommaire
   var etape = 0, g = 0, h = 0, s = 0, pa = 0, arrive = 9, t0 = null, depuis = 0, pret = false, avant = 0, attend = 0, tourne = false, sans = false, dep = 0, FILM = 2.1, QUITTE = .75;
@@ -118,7 +100,7 @@
     return attend > 0 || etape === 1 || etape === 2 || (veut ? g < 1 || h < 1 || s < 1 || pa < 1 : g > 0 || h > 0 || pa > 0 || s > 0);
   }
   function boucle(n) { if (avance(n)) requestAnimationFrame(boucle); else tourne = false; }
-  function reveille() { tombe(); if (!tourne) { tourne = true; requestAnimationFrame(function (n) { avant = n - 16; boucle(n); }); } }
+  function reveille() { if (!tourne) { tourne = true; requestAnimationFrame(function (n) { avant = n - 16; boucle(n); }); } }
 
   function dessine() {
     var k;
@@ -130,27 +112,10 @@
     champ.style.visibility = pz.style.visibility = txt.style.visibility = g >= 1 ? 'hidden' : '';
     vert.style.visibility = g > 0 && h < 1 ? 'visible' : 'hidden'; if (g > 0) quartier(g);
 
-    // le blanc s'ouvre sur le sommaire : les cases se dévoilent une à une, les aliments jaillissent d'en bas, ou du côté sur téléphone pour ne pas passer sur les photos
+    // le blanc s'ouvre sur le sommaire : les cases se dévoilent une à une
     menu.style.visibility = h > 0 ? 'visible' : 'hidden'; if (!h) return; blanc(h);
     var w0 = out(c(0, .35, s)); tete.style.opacity = w0; tete.style.transform = 'translateY(' + (1 - w0) * 50 + 'px)';
     cases.forEach(function (b, i) { var p = io(c(i * .06, .42 + i * .06, s)), r = (1 - p) * 100 + '%', o = [0, 0, 0, 0]; o[i % 2 ? 0 : 2] = r; b.style.clipPath = p >= 1 ? 'none' : 'inset(' + o.join(' ') + ')'; b.style.setProperty('--z', m(1.25, 1, p)); });
-    // puis, en descendant, ils partent un peu plus vite que la page
-    var fuite = Math.max(0, ou() - (mz.offsetHeight - H) / H) * H;
-    plats.forEach(function (P) {
-      var d = .22 + P.n * .035, e = out(c(d, d + .5, s)), x = m(P.cote ? W * 1.15 : W / 2 + (P.x - W / 2) * .55, P.x, e), y = m(P.cote ? P.y : H * 1.1, P.y, e) - fuite * .03;
-      P.el.style.transform = 'translate3d(' + (x - P.z / 2) + 'px,' + (y - P.z / 2) + 'px,0) rotate(' + (P.a + (1 - e) * (P.n % 2 ? 160 : -160)) + 'deg)'; P.el.style.opacity = P.o * c(0, .15, e);
-    });
-  }
-
-  // plus bas dans la page, un ingrédient tombe entre deux blocs en tournant sur lui-même : [bloc, nom, place ordi, place téléphone]
-  var CHUTES = calme ? [] : [['p-brief', 'tomate', .62, .6], ['p-idee', 'basilic', .6, .62]].map(function (L) { var e = document.createElement('i'); e.className = 'mz-chute'; e.setAttribute('aria-hidden', 'true'); document.body.appendChild(e); return { b: L[0], n: L[1], x: L[2], t: L[3], e: e, y: 0 }; });
-  function chutes() { CHUTES.forEach(function (C) { var b = document.getElementById(C.b); C.ok = !!b && b.offsetHeight > 0; if (C.ok) { C.y = b.getBoundingClientRect().top + scrollY; C.e.style.left = W * (tel ? C.t : C.x) + 'px'; } }); tombe(); }
-  function tombe() {
-    CHUTES.forEach(function (C) {
-      var a = (scrollY + H - C.y) / H, on = C.ok && a > -.3 && a < 1.5; C.e.style.display = on ? 'block' : 'none'; if (!on) return;
-      if (!C.i) { C.i = 1; C.e.style.backgroundImage = 'url(assets/mosaique/chute-' + C.n + '.webp)'; }
-      var f = ((Math.round((a - .62) * 22) % 24) + 24) % 24; C.e.style.backgroundPosition = f / 23 * 100 + '% 0'; C.e.style.transform = 'translate3d(0,' + (C.y + (a - .62) * H * .38) + 'px,0)';
-    });
   }
 
   function tout() { mesure(); dessine(); reveille(); }
@@ -171,6 +136,6 @@
   // « Descendez » emmène juste après le sommaire
   bas.addEventListener('click', function (e) { e.preventDefault(); scrollTo({ top: haut + mz.offsetHeight - T, behavior: calme ? 'auto' : 'smooth' }); });
   tout();
-  addEventListener('scroll', reveille, { passive: true }); addEventListener('resize', tout); addEventListener('load', function () { tout(); setTimeout(chutes, 1500); }); charge();
+  addEventListener('scroll', reveille, { passive: true }); addEventListener('resize', tout); addEventListener('load', function () { tout(); }); charge();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(tout);
 })();

@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : les aliments qui flottent restent seulement sur le premier écran de l'accueil, autour de la pizza. Enlevés du sommaire, des talents et du bas de page.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la mosaïque des talents de l'accueil tient entre les deux mêmes bords que le reste de la page, sans glisser ni couper personne. Sept talents tirés au hasard parmi les quinze à chaque visite, et un carré vert « Tous les talents » vers le roster.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : transition de l'accueil réparée. La redirection des vidéos vers le Blob (`vercel.json`) attrapait aussi `assets/mosaique/partage-*.mp4`, qui n'y est pas, donc le film de la pizza ne partait jamais. Le dossier `assets/` est exclu de cette redirection. Film chargé dès l'ouverture, parts animées sans film s'il manque, rythme qui suit la vitesse de défilement, scène raccourcie.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : sur l'accueil, les 15 talents passent en mosaïque de grands et petits portraits, prénom sur la photo, à faire glisser (remplace les portraits décalés). En mode nuit, la barre du haut est opaque.

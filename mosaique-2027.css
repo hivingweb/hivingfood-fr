@@ -71,10 +71,6 @@ html.nuit .mz-bas{background:#fff;color:#00363E!important}
 .mz-k[data-c=r] b{background:none;color:#fff}.mz-k[data-c=v] b{background:none}
 .mz-logo{position:absolute;inset:0;margin:auto;height:34%;fill:#fff;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover){.mz-k:hover img,.mz-k:hover .mz-logo{transform:scale(1.05)}.mz-k:hover b svg.ch,.mz-br:hover svg.ch{transform:translateX(5px)}}
-.mz-vol{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
-.mz-vol span{position:absolute;left:0;top:0;will-change:transform}
-.mz-vol img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;animation:mz-flotte 5s ease-in-out infinite alternate}
-@media(prefers-reduced-motion:reduce){.mz-bas svg.ch,.mz-vol img{animation:none}}
 /* écran étroit ou debout : le titre en haut, six cases dessous */
 @media(max-width:1000px),(max-aspect-ratio:1/1){
 .mz-m{grid-template:auto 1.25fr 1fr 1fr/1fr 1fr;grid-template-areas:"x x" "h t" "g b" "r v"}
@@ -87,8 +83,7 @@ html.nuit .mz-bas{background:#fff;color:#00363E!important}
 .mz-k b{font-size:clamp(18px,min(5vw,3.4vh),34px)}
 }
 
-/* l'ingrédient qui tombe entre deux blocs : 24 images côte à côte */
-.mz-chute{position:absolute;top:0;z-index:6;display:none;width:clamp(58px,7.4vw,120px);aspect-ratio:1;background-size:2400% 100%;background-repeat:no-repeat;pointer-events:none;will-change:transform}
+@media(prefers-reduced-motion:reduce){.mz-bas svg.ch{animation:none}}
 
 /* la barre du haut reste posée sur du plein et s'aligne sur le titre */
 html:not(.nuit) body .top{background:#fff!important}
