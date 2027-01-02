@@ -59,13 +59,18 @@
     if (calme || innerWidth > 500 && innerWidth < 1000 || location.hash === '#brief') return;
     function montre() { if (fini) return; fini = true; s.classList.remove('va'); s.classList.add('la'); }
     s.classList.add('va'); var tel = innerWidth <= 500;
-    var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); film.preload = 'auto'; film.src = 'assets/brief/' + (tel ? 'boite-telephone' : 'boite-ordi') + '.mp4?v=1'; film.muted = true; s.querySelector('img').loading = 'eager'; }, { rootMargin: '150% 0px' }); pres.observe(s);
+    // le film se charge un peu avant d'arriver dessus, ou tout de suite si on y saute d'un coup
+    function charge() { if (film.src) return; s.querySelector('img').loading = 'eager'; film.muted = true; film.preload = 'auto'; film.src = 'assets/brief/' + (tel ? 'boite-telephone' : 'boite-ordi') + '.mp4?v=1'; }
+    var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); charge(); }, { rootMargin: '300% 0px' }); pres.observe(s);
     // le formulaire s'écrit sur la feuille dès que le couvercle est ouvert, et la photo nette remplace le film à la fin
     function suit() { if (fini) return; if (film.currentTime > 1.55) s.classList.add('ouvre'); requestAnimationFrame(suit); }
     film.addEventListener('ended', montre); film.addEventListener('error', montre);
     var vu = new IntersectionObserver(function (E) {
       if (!E[E.length - 1].isIntersecting) return; vu.disconnect();
-      var j = film.play(); if (j && j.catch) j.catch(montre); requestAnimationFrame(suit); setTimeout(function () { if (film.currentTime < .05) montre(); }, 2500); setTimeout(montre, 7000);
+      charge(); var essais = 0;
+      // si le navigateur refuse de lancer le film, on réessaie deux fois avant de montrer la boîte ouverte
+      (function lance() { if (fini) return; var j = film.play(); if (j && j.catch) j.catch(function () { if (++essais < 3) setTimeout(lance, 250); else montre(); }); })();
+      requestAnimationFrame(suit); setTimeout(function () { if (film.currentTime < .05) montre(); }, 4000); setTimeout(montre, 8000);
     }, { threshold: tel ? .32 : .5 }); vu.observe(s);
     matchMedia('(max-width:999px)').addEventListener('change', montre); matchMedia('(max-width:500px)').addEventListener('change', montre);
   })();
