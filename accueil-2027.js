@@ -81,7 +81,7 @@
     function montre() { if (fini) return; fini = true; relache(); s.classList.remove('va'); s.classList.add('la', 'part'); }
     s.classList.add('va'); var tel = innerWidth <= 500;
     // le film se charge un peu avant d'arriver dessus, ou tout de suite si on y saute d'un coup
-    function charge() { if (film.src) return; s.querySelector('img').loading = 'eager'; film.muted = true; film.preload = 'auto'; film.src = 'assets/brief/' + (tel ? 'boite-telephone' : film.parentNode.offsetWidth * (devicePixelRatio || 1) > 2750 ? 'boite-4k' : 'boite-ordi') + '.mp4?v=2'; }
+    function charge() { if (film.src) return; s.querySelector('img').loading = 'eager'; film.muted = true; film.preload = 'auto'; film.src = 'assets/brief/' + (tel ? 'boite-telephone' : film.parentNode.offsetWidth * (devicePixelRatio || 1) > 2750 ? 'boite-4k' : 'boite-ordi') + '.mp4?v=3'; }
     var pres = new IntersectionObserver(function (E) { if (!E[E.length - 1].isIntersecting) return; pres.disconnect(); charge(); }, { rootMargin: '300% 0px' }); pres.observe(s);
     // le formulaire s'écrit sur la feuille dès que le couvercle est ouvert, et la photo nette remplace le film à la fin
     function suit() { if (fini) return; if (film.currentTime > 1.55) s.classList.add('ouvre'); requestAnimationFrame(suit); }
