@@ -4,7 +4,7 @@
       Tout avance seul et ne se joue qu'une fois. Ensuite la pizza et le sommaire sont deux pages posées l'une sous l'autre, et comme tout le monde s'est servi, il ne reste que « Votre part » dans le rond. */
 (function () {
   var mz = document.getElementById('mosaique'); if (!mz) return;
-  var q = function (s) { return mz.querySelector(s); }, scene = q('.mz-s'), txt = q('.mz-t'), pz = q('.mz-p'), film = q('.mz-film'), vert = q('.mz-l'), plein = q('.mz-l i'), vv = q('.mz-l svg'), menu = q('.mz-m'), tete = q('.mz-tt'), barre = document.getElementById('top'), champ = q('.mz-i');
+  var q = function (s) { return mz.querySelector(s); }, scene = q('.mz-s'), txt = q('.mz-t'), pz = q('.mz-p'), film = q('.mz-film'), vert = q('.mz-l'), plein = q('.mz-l i'), vv = q('.mz-l svg'), menu = q('.mz-m'), tete = q('.mz-tt'), barre = document.getElementById('top'), champ = q('.mz-i'), mot = q('.mz-n');
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // chaque part : sa direction vers l'extérieur de la pizza, et son retard à l'arrivée
   var PARTS = { h: [-60, 0], t: [0, .12], r: [120, .24], b: [180, .36], g: [240, .48] };
@@ -30,10 +30,11 @@
   var W, H, T, tel, D, u, cx, cy, haut = 0, fait = false;
   function mesure() {
     W = scene.clientWidth; tel = W <= 800; T = barre ? barre.offsetHeight : 84; mz.style.setProperty('--mh', T + 'px'); H = fait ? (scene.clientHeight + T) / 2 : scene.clientHeight;
-    if (tel) { var b = txt.offsetTop + txt.offsetHeight, r = H - b; D = Math.round(Math.min(W - 40, r - 44, 560)); cx = W / 2; cy = b + r / 2; }
+    if (tel) { var b = txt.offsetTop + txt.offsetHeight, r = H - b; D = Math.round(Math.min(W - 40, r - 44, 560)); cx = W / 2; cy = b + r / 2; if (mz.classList.contains('vide')) { D = Math.min(D, r - 84); cy = b + (r + 40) / 2; } }
     else { D = Math.round(Math.min(W * .352, (H - T) * .74)); cx = W - 40 - D / 2; cy = T + (H - T) / 2; }
     u = D / 940; pz.style.left = cx - D / 2 + 'px'; pz.style.top = cy - D / 2 + 'px'; pz.style.width = pz.style.height = D + 'px';
     vv.style.left = pz.style.left; vv.style.top = pz.style.top; vv.style.width = vv.style.height = D + 'px';
+    mot.style.left = cx + 'px'; mot.style.top = cy - D / 2 - (tel ? 30 : Math.max(28, (cy - D / 2 - T) * .42)) + 'px';
     haut = mz.getBoundingClientRect().top + scrollY; seme();
   }
 
@@ -42,9 +43,10 @@
     var R = D / 2, o = scene.getBoundingClientRect(), zones = [], r = document.createRange();
     [].forEach.call(txt.querySelectorAll('h1,p,p b'), function (s) { [].forEach.call(s.childNodes, function (x) { if (x.nodeType !== 3) return; r.selectNodeContents(x); [].forEach.call(r.getClientRects(), function (b) { if (b.width > 4) zones.push(b); }); }); });
     [].forEach.call(txt.querySelectorAll('.mz-b'), function (b) { zones.push(b.getBoundingClientRect()); });
+    if (mot.offsetWidth) zones.push(mot.getBoundingClientRect());
     var liste = (tel ? LANCERTEL : LANCER).map(function (L, i) { return { f: L[0], x: L[1] * R, y: L[2] * R, z: L[3] * R, a: L[4], o: L[5], n: i }; }).filter(function (g) {
       var x = cx + g.x, y = cy + g.y, j = g.z / 2 + (tel ? 4 : 10);
-      return y > T + g.z / 2 && !zones.some(function (b) { return x > b.left - o.left - j && x < b.right - o.left + j && y > b.top - o.top - j && y < b.bottom - o.top + j; });
+      return y > T + g.z / 2 && (!fait || y < H - g.z / 2 - 6) && !zones.some(function (b) { return x > b.left - o.left - j && x < b.right - o.left + j && y > b.top - o.top - j && y < b.bottom - o.top + j; });
     });
     while (champ.children.length > liste.length) champ.lastChild.remove();
     while (champ.children.length < liste.length) champ.appendChild(document.createElement('span')).appendChild(new Image()).alt = '';
@@ -120,7 +122,7 @@
   }
   function dessine() {
     var k;
-    if (fait) { vert.style.visibility = 'hidden'; menu.style.visibility = 'visible'; menu.style.clipPath = 'none'; champ.style.visibility = pz.style.visibility = txt.style.visibility = ''; if (mz.classList.contains('vide')) q('.mz-p .mz-v').style.opacity = 1; else { arrive = 9; pa = dep = 0; decor(); } cases_(); return; }
+    if (fait) { vert.style.visibility = 'hidden'; menu.style.visibility = 'visible'; menu.style.clipPath = 'none'; champ.style.visibility = pz.style.visibility = txt.style.visibility = ''; arrive = 9; pa = dep = 0; decor(); cases_(); return; }
     decor();
     champ.style.visibility = pz.style.visibility = txt.style.visibility = g >= 1 ? 'hidden' : '';
     vert.style.visibility = g > 0 && h < 1 ? 'visible' : 'hidden'; if (g > 0) quartier(g);

@@ -110,6 +110,8 @@ html:not(.nuit) body .top{background:#fff!important}
 .mz.fait .mz-s{position:relative;height:calc(200vh - var(--mh));height:calc(200svh - var(--mh))}
 .mz.fait .mz-t{bottom:auto;height:calc(100vh - var(--mh));height:calc(100svh - var(--mh))}
 .mz.fait .mz-m{inset:100vh 0 auto;top:100svh;height:calc(100vh - var(--mh));height:calc(100svh - var(--mh))}
-.mz-t2{display:none}.mz-t2 strong{display:block;font-weight:800;letter-spacing:-.055em;line-height:1;font-size:clamp(42px,min(5.4vw,12vh),116px)}
-.mz.vide .mz-t>:not(.mz-t2),.mz.vide .mz-p>img,.mz.vide .mz-film,.mz.vide .mz-i{display:none}.mz.vide .mz-t2{display:block}
-@media(max-width:800px){.mz.fait .mz-t{height:auto}.mz-t2 strong{font-size:clamp(34px,min(10.4vw,6.6vh),76px)}}
+.mz-n{display:none;position:absolute;z-index:3;transform:translate(-50%,-50%);align-items:center;gap:.5em;font-weight:700;font-size:clamp(17px,1.4vw,26px);letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
+.mz-n svg.ch{animation:mz-bas 1.5s ease-in-out infinite alternate}
+.mz.vide .mz-p>img,.mz.vide .mz-film{display:none}.mz.vide .mz-n{display:flex}
+@media(prefers-reduced-motion:reduce){.mz-n svg.ch{animation:none}}
+@media(max-width:800px){.mz.fait .mz-t{height:auto}}

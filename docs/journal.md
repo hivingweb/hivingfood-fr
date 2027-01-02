@@ -2,7 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
-- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la transition des pizzas est plus courte et ne se joue qu’une fois, ensuite la pizza (vide, « Votre part vous attend en bas. ») et le sommaire sont deux pages l’une sous l’autre. Questions et bas de page repris du nouveau hiving.me, espaces de la boîte à brief égalisés.
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la transition des pizzas est plus courte et ne se joue qu’une fois, ensuite la pizza (rond vide, avec « Votre part vous attend en bas » au-dessus) et le sommaire sont deux pages l’une sous l’autre. Questions et bas de page repris du nouveau hiving.me, espaces de la boîte à brief égalisés.
 - 2027-01-02 · Essai accueil : les mains de la pizza et de la boîte refaites (pouce posé en biais, doigts dessous), films plus fins (`assets/brief/boite-4k.mp4` pour les grands écrans, `boite-ordi.mp4` en 2560, `assets/mosaique/partage-1600.mp4`), écran d’attente avant la boîte et descente retenue pendant l’animation.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : le brief est dans une boîte à pizza en 3D sur fond bleu pétrole, « On vous a gardé une part. ». Deux bras apportent la boîte fermée, elle s'ouvre sur la dernière part et sur une feuille où se remplit le vrai formulaire (mêmes champs, même envoi vers /api/brief). Les talents choisis sur le roster s'écrivent dans le couvercle. Les questions passent juste en dessous, le bas de page ne garde que les coordonnées.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la page des résultats du burger est masquée, pas assez de vrais chiffres de campagnes pour un bloc utile. La case « Ce que ça donne » du sommaire devient « Le carnet ».
