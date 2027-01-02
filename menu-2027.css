@@ -1,0 +1,19 @@
+/* Le menu du haut, le même que sur le nouveau hiving.me (essai). Commun à toutes les pages qui ont la barre blanche. */
+html:root body .top{z-index:60}
+html:root body .top nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:20px}
+html:root body .top nav a{display:block;padding:2px 8px;color:#00363E!important;font-size:15px!important;font-weight:700!important;letter-spacing:-.03em!important;line-height:1.55;text-transform:none!important;text-decoration:none!important;opacity:1!important;pointer-events:auto!important;transition:background .2s}
+html:root body .top nav a:hover{background:#DCE7E0}html:root body .top nav a.on{background:#C6EE8B}
+html:root body .top .bt27,.mn27 .bt27{display:inline-flex;align-items:center;gap:10px;height:46px;margin-left:auto;padding:0 20px 0 22px;border-radius:99px;background:#00363E;color:#fff;font:700 15px/1 Poppins,Helvetica,Arial,sans-serif;letter-spacing:-.03em;white-space:nowrap;text-decoration:none;text-transform:none}
+.bt27 svg{width:8px;height:14px;flex:none;color:#C6EE8B;transition:transform .2s}.bt27:hover svg{transform:translateX(3px)}
+.bu27{display:none}
+.mn27{position:fixed;inset:0;z-index:59;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:96px 20px 32px;background:#00363E;color:#fff;font-family:Poppins,Helvetica,Arial,sans-serif}.mn27[hidden]{display:none}
+.mn27 a:not(.bt27){color:#fff;font-weight:800;font-size:46px;letter-spacing:-.065em;line-height:1.24;text-decoration:none}
+.mn27 .bt27{margin:auto 0 0;align-self:flex-start;height:52px;font-size:17px;background:#C6EE8B;color:#00363E}.mn27 .bt27 svg{color:#00363E}
+.bt27:focus-visible,.bu27:focus-visible,.mn27 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:800px){html:root body .top nav{display:none}html:root body .top{gap:8px}
+html:root body .top .bt27{height:42px;padding:0 15px;font-size:14px}html:root body .top .bt27 svg{display:none}
+.bu27{all:unset;box-sizing:border-box;display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:#C6EE8B;color:#00363E;cursor:pointer}.bu27 svg{width:18px}}
+@media(min-width:801px){.mn27{display:none}}
+html.mo27{overflow:hidden}html.mo27 #hv-ret{visibility:hidden}
+html.mo27 body .top{background:#fff!important}
+@media(max-width:375px){html:root body .top .logo img{height:18px}html:root body .top .logo img+img{height:16px}html:root body .top .bt27{padding:0 13px;font-size:13.5px}}

@@ -70,6 +70,7 @@ if(/[àâéèêëîïôùûçÀÂÉÈÊËÎÏÔÙÛÇ]/.test(h.textContent)&&lh/
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Hiving Food Studios", "description": "Location de studios cuisine professionnels équipés pour tournages vidéo, photo et production culinaire.", "address": {"@type": "PostalAddress", "streetAddress": "4 Rue Mozart", "addressLocality": "Clichy", "postalCode": "92110", "addressCountry": "FR"}, "url": "https://www.hivingfood.fr/studios.html", "image": "https://www.hivingfood.fr/img/og-image.jpg", "areaServed": {"@type": "Country", "name": "France"}, "parentOrganization": {"@id": "https://www.hivingfood.fr/#organization"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte une campagne d’influence food ?", "acceptedAnswer": {"@type": "Answer", "text": "Chaque campagne est chiffrée sur mesure, ça dépend du nombre de créateurs, du format (Reel, TikTok, YouTube, UGC, brand content), de la fenêtre paid et de la complexité de production. Briefez-nous sur vos objectifs et votre périmètre, on vous revient avec un devis précis."}}, {"@type": "Question", "name": "Quels créateurs sont en exclusivité chez Hiving Food ?", "acceptedAnswer": {"@type": "Answer", "text": "Nos créateurs sont accompagnés en exclusivité. Qistoh, Dricecook, Cook With Bash, Dorian, Chester Foodies, Andji, Vincent Salur, Swiss Fit Cook, By Flo, Kilian, Timos, Julios, Le Chefologue, Alex et Laura et Abellini. Voir le roster pour découvrir chacun d’eux."}}, {"@type": "Question", "name": "En combien de temps livrez-vous une campagne ?", "acceptedAnswer": {"@type": "Answer", "text": "Le délai dépend du brief, avec le casting des créateurs, complexité de production, exclusivités sectorielles à valider. On vous donne une roadmap précise après le premier échange, et on tient les délais."}}, {"@type": "Question", "name": "Travaillez-vous avec des marques hors France ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nous accompagnons des marques internationales sur leur lancement français (Feastables par exemple) ou européen. Nos studios sont à Paris/Clichy, mais nos campagnes peuvent être tournées partout en Europe."}}, {"@type": "Question", "name": "Quels types de contenus produisez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "TikTok, Instagram Reels, YouTube Shorts, brand content long format, recettes filmées, UGC (User Generated Content), publicités vidéo et photos culinaires. On maîtrise la production de bout en bout, du brief créatif à la publication, dans nos studios à Clichy."}}, {"@type": "Question", "name": "Comment mesurez-vous les performances ?", "acceptedAnswer": {"@type": "Answer", "text": "Reporting de campagne avec engagement organique, vues, reach, CPM, CPV, sentiment audience et, quand le client en a la mesure, impact ventes ou conversion site. On lit toujours le business derrière la metric."}}, {"@type": "Question", "name": "Peut-on louer un studio sans faire appel à vos talents ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Nos 2 studios à Clichy sont ouverts à toutes les marques, agences, photographes, vidéastes et créateurs indépendants. Tarifs à la journée, Studio Pro (80 m²) 850 € HT, Studio Famille (65 m²) 1 000 € HT. Réservation à contact@hivingfood.fr."}}, {"@type": "Question", "name": "Pourquoi choisir Hiving Food plutôt qu’une agence d’influence généraliste ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce qu’on ne fait que de la food. Nos chefs sont nos talents. Nos studios sont conçus pour la cuisine. Notre équipe vit dans la cuisine. Une agence généraliste connaît l’influence ; nous, on connaît la cuisine ET l’influence."}}]}</script>
 <meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/menu-2027.css?v=1">
 </head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -808,7 +809,7 @@ a.dlab:hover b{text-decoration:underline;text-decoration-thickness:2px;text-unde
 <header class="top" id="top">
   <a class="logo" href="#recette" aria-label="Hiving Food"><img src="logo-hiving.png" alt="hiving"><img src="logo-food.png" alt="food"></a>
   <nav id="nav"></nav>
-  <div style="display:flex;gap:8px;"><a class="pill lime" href="#table">CONTACT</a></div>
+  <a class="bt27" href="#table">Lancer un brief<svg viewBox="0 0 11 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l7 7-7 7"/></svg></a>
 </header>
 
 <!-- Accueil 2027 (essai) : la pizza ronde à partager. Mise en forme dans mosaique-2027.css, mouvement dans mosaique-2027.js -->
@@ -1848,7 +1849,7 @@ var R='roster/index.html',C='campagnes/index.html',B='carnet/index.html';
 function ext(a,u){a.href=u;a.removeAttribute('target');a.removeAttribute('rel')}
 /* menu du haut : les pages, plus les sections deja visibles sur l'accueil */
 var nav=document.getElementById('nav');
-if(nav)nav.innerHTML=[['LE ROSTER',R],['LES CAMPAGNES','campagnes/index.html'],['LE CARNET',B]].map(function(l){return '<a class="ext" href="'+l[1]+'">'+l[0]+'</a>'}).join('');
+if(nav)nav.innerHTML=[['Talents',R],['Campagnes','campagnes/index.html'],['Carnet',B]].map(function(l){return '<a class="ext" href="'+l[1]+'">'+l[0]+'</a>'}).join('');
 /* boutons vers le roster et les contenus */
 [].forEach.call(document.querySelectorAll('a'),function(a){var t=a.textContent.trim();
  if(/VOIR TOUT LE ROSTER/.test(t))ext(a,R);
@@ -2058,4 +2059,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <link rel="stylesheet" href="/accueil-2027.css?v=34">
 <script src="/accueil-2027.js?v=29" defer></script>
 <script src="/mosaique-2027.js?v=32"></script>
+<script src="/menu-2027.js?v=1"></script>
 </body></html>

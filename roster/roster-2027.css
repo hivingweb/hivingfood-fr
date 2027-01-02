@@ -42,3 +42,7 @@
 .ro-pz+h1{max-width:none}.ro-h>.ro-pz{display:none}.ro-b{gap:10px;padding-left:104px}.ro-b p{font-size:15px}.ro-b .pill{font-size:13.5px;padding:10px 14px}.ro-b .ro-bx{height:32px}}
 @media(max-width:600px){.ro-g{grid-template-columns:1fr 1fr;gap:14px 12px;--h:51vw}}
 @media(max-width:380px){.ro-b{gap:7px;padding-left:96px}.ro-b p{font-size:14px}.ro-b .pill{font-size:12.5px;padding:9px 12px}.ro-b .ro-bx{height:28px}}
+
+/* le titre tient en deux lignes sur téléphone */
+@media(max-width:600px){.ro-h h1{font-size:min(7.4vw,34px)}}
+@media(min-width:1101px) and (max-width:1349px){.ro-c p{font-size:13px}.ro-c{gap:16px}}
