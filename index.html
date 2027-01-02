@@ -1784,7 +1784,7 @@ function commande(){var l=choisis(),c=document.getElementById('bfCmd');c.hidden=
  if(l.length&&!val('type')){var t=[].filter.call(f.elements.type,function(x){return x.value===TYPES[3]})[0];if(t)t.checked=true}}
 commande();addEventListener('pageshow',commande);
 /* arrivée depuis le roster : le formulaire est créé par ce script et la page s'allonge au chargement, on se recale dessus */
-if(location.hash==='#brief'){var va=function(){(innerWidth<1000?box:box.closest('.bx')||box).scrollIntoView({behavior:'instant',block:'start'})};va();addEventListener('load',function(){va();setTimeout(va,250)})}
+if(/^#(brief|table)$/.test(location.hash)){var va=function(){(innerWidth<1000?box:box.closest('.bx')||box).scrollIntoView({behavior:'instant',block:'start'})};va();addEventListener('load',function(){va();setTimeout(va,250)})}
 back.addEventListener('click',function(){show(step-1)});
 /* « Envoyer un autre message » : formulaire vide, prêt à resservir */
 addEventListener('brief-nouveau',function(){f.reset();go.disabled=false;box.classList.remove('sent');show(1);commande()});
@@ -2065,7 +2065,7 @@ addEventListener('scroll',plus,{passive:true});addEventListener('resize',plus);a
 <link rel="stylesheet" href="/da-2027.css?v=1">
 <link rel="stylesheet" href="/mosaique-2027.css?v=32">
 <link rel="stylesheet" href="/accueil-2027.css?v=30">
-<script src="/accueil-2027.js?v=22" defer></script>
+<script src="/accueil-2027.js?v=23" defer></script>
 <script src="/mosaique-2027.js?v=31"></script>
 <script src="/nuit.js?v=3"></script>
 </body></html>

@@ -58,7 +58,7 @@
     var s = document.querySelector('.bx'), f = document.getElementById('brief'); if (!s || !f) return;
     var film = s.querySelector('video'), cmd = document.getElementById('bfCmd'), fini = false;
     s.querySelector('.bx-f').appendChild(f); if (cmd) s.appendChild(cmd);
-    if (calme || innerWidth > 500 && innerWidth < 1000 || location.hash === '#brief') return;
+    if (calme || innerWidth > 500 && innerWidth < 1000 || /^#(brief|table)$/.test(location.hash)) return;
     // pendant l'animation la page se cale sur la boîte et on ne peut pas descendre. Remonter reste possible, et tout se relâche au plus tard après 3,2 s
     var tenu = false, geste = 0, doigt = 0;
     function cote() { var b = document.getElementById('top'); return Math.round(s.getBoundingClientRect().top + scrollY - (b ? b.offsetHeight : 80)); }
@@ -127,7 +127,7 @@
         moto.animate([{ transform: 'translateX(' + -g * 1.5 + 'px)', easing: 'cubic-bezier(.15,.7,.3,1)' }, { transform: 'translateX(' + c + 'px)', offset: .4 }, { transform: 'translateX(' + (c + 6) + 'px)', offset: .58, easing: 'ease-in-out' }, { transform: 'translateX(' + (c - g * .05) + 'px)', offset: .68, easing: 'cubic-bezier(.6,0,.85,.4)' }, { transform: 'translateX(' + (w + g * .6) + 'px) rotate(-5deg)' }], { duration: 3100, fill: 'both' });
         dans(3000, function () { pose(mail); });
       }
-      if (film) { film.currentTime = 0; film.onplaying = function () { s.classList.add('film'); }; film.onended = route; film.onerror = route; var j = film.play(); if (j && j.catch) j.catch(route); dans(4000, route); } else dans(900, route);
+      if (film) { film.currentTime = 0; film.onplaying = function () { s.classList.add('film'); }; film.onended = route; (function suit() { if (suite) return; if (film.currentTime > 1.42) return route(); requestAnimationFrame(suit); })(); film.onerror = route; var j = film.play(); if (j && j.catch) j.catch(route); dans(4000, route); } else dans(900, route);
     }
     // la petite bande qui reste
     function pose(mail) {
