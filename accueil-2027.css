@@ -228,3 +228,5 @@ html.nuit:not(.hv-clair) #top{background:#0B1626}
 @media(max-width:500px){.lv-a{top:calc(70*var(--u))}}
 @media(max-width:700px){.bx.court .lv-s{left:50%;right:auto;margin:0 0 0 -95px;bottom:auto;top:30px;width:190px}.lv-f{left:20px;right:20px;top:172px;transform:none;text-align:center}.lv-f strong{font-size:34px;text-wrap:balance}}
 @media(prefers-reduced-motion:reduce){.bx,.lv *{transition:none!important;animation:none!important}}
+/* l'intérieur du bloc ne glisse jamais, même quand on arrive directement sur le formulaire */
+.bx,.lv{overflow:clip}
