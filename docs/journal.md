@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la boîte du brief se referme plus doucement et le scooter part plus tôt.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : après l’envoi du brief les mains s’en vont, la boîte se ferme et saute sur le scooter. Plus d’air sur l’accueil et autour du brief, rond et carton plus petits, mêmes marges à gauche et à droite.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : après l’envoi du brief la boîte se referme, un scooter l’emporte, puis le bloc devient une petite bande avec « Envoyer un autre message ». Sur l’accueil, une fois les pizzas parties, un carton fermé prend la place du rond.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la transition des pizzas est plus courte et ne se joue qu’une fois, ensuite la pizza (rond vide, avec « Votre part vous attend en bas » au-dessus) et le sommaire sont deux pages l’une sous l’autre. Questions et bas de page repris du nouveau hiving.me, espaces de la boîte à brief égalisés.
