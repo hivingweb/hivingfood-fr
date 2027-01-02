@@ -2,6 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : talents et campagnes de l'accueil, le texte se rapproche des photos et des vidéos, même petit écart partout, l'ensemble centré dans l'écran.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : sur l'accueil, les talents puis les campagnes prennent chacun exactement un écran, avec des écarts égaux, et sur ordinateur la page se pose sur le bloc le plus proche quand on s'arrête entre deux. Tous les gros titres réduits (premier écran, sommaire, talents, campagnes).
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : les aliments qui flottent restent seulement sur le premier écran de l'accueil, autour de la pizza. Enlevés du sommaire, des talents et du bas de page.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : la mosaïque des talents de l'accueil tient entre les deux mêmes bords que le reste de la page, sans glisser ni couper personne. Sept talents tirés au hasard parmi les quinze à chaque visite, et un carré vert « Tous les talents » vers le roster.
