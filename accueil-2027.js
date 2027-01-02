@@ -100,22 +100,23 @@
     matchMedia('(max-width:999px)').addEventListener('change', montre); matchMedia('(max-width:500px)').addEventListener('change', montre);
   })();
 
-  // le brief est bien parti : la boîte se referme, le scooter l'emporte, puis le bloc rétrécit et laisse un bouton
+  // le brief est bien parti : les mains lâchent, la boîte se ferme et saute sur le scooter, puis le bloc rétrécit et laisse un bouton
   (function () {
     var s = document.querySelector('.bx'); if (!s) return;
-    var tel = innerWidth <= 500, film, minut = [], ch = '<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>';
+    var tel = innerWidth <= 500, film, minut = [], BO = [.2684, .2953, .4633, .393], BT = [0.0922, 0.2101, 0.8167, 0.5631], // place de la boîte fermée dans le film (gauche, haut, largeur, hauteur)
+       ch = '<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>';
     var l = document.createElement('div'); l.className = 'lv'; l.hidden = true;
     l.innerHTML = '<div class="lv-t lv-a" aria-hidden="true"><strong>C’est dans la boîte.</strong></div><div class="lv-t lv-b" aria-hidden="true"><strong>Votre part est <br>en route.</strong><p>Direction <b></b></p></div>'
-      + '<div class="lv-s" aria-hidden="true"><i></i><i></i><i></i><img alt="" width="1283" height="907"></div>'
+      + '<div class="lv-s" aria-hidden="true"><i></i><i></i><i></i><img class="lv-vi" alt="" width="1283" height="907"><img class="lv-pl" alt="" width="1283" height="907"></div><div class="lv-c" aria-hidden="true"><img alt=""><img alt=""></div>'
       + '<div class="lv-f"><div role="status"></div><button type="button">Envoyer un autre message ' + ch + '</button></div>';
-    s.appendChild(l); var moto = l.querySelector('.lv-s'), fin = l.querySelector('.lv-f'), dit = fin.firstChild;
+    s.appendChild(l); var moto = l.querySelector('.lv-s'), colis = l.querySelector('.lv-c'), fin = l.querySelector('.lv-f'), dit = fin.firstChild;
     function dans(ms, f) { minut.push(setTimeout(f, ms)); }
     // le film et le scooter se chargent dès la dernière étape du formulaire
     function charge() {
-      var i = moto.querySelector('img'); if (!i.src) i.src = 'assets/brief/scooter.webp';
-      tel = innerWidth <= 500; if (calme || film || innerWidth > 500 && innerWidth < 1000) return;
+      tel = innerWidth <= 500; var i = l.querySelectorAll('img'), A = 'assets/brief/';
+      if (!i[0].src) { i[0].src = A + 'scooter-vide.webp'; i[1].src = A + 'scooter.webp'; i[2].src = A + 'boite-fermee-' + (tel ? 'telephone' : 'ordi') + '.webp'; i[3].src = A + 'colis.webp'; } if (calme || film || innerWidth > 500 && innerWidth < 1000) return;
       film = document.createElement('video'); film.muted = true; film.playsInline = true; film.preload = 'auto'; film.className = 'lv-v'; film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
-      film.src = 'assets/brief/fermeture-' + (tel ? 'telephone' : 'ordi') + '.mp4'; s.querySelector('.bx-s').appendChild(film);
+      film.src = 'assets/brief/fermeture-' + (tel ? 'telephone' : 'ordi') + '.mp4?v=2'; s.querySelector('.bx-s').appendChild(film);
     }
     function cale() { var b = document.getElementById('top'), y = Math.round(s.getBoundingClientRect().top + scrollY - (b ? b.offsetHeight : 80)); if (window.hvLenis) hvLenis.scrollTo(y, { duration: .6 }); else scrollTo({ top: y, behavior: calme ? 'instant' : 'smooth' }); }
     function parti(mail) {
@@ -123,16 +124,31 @@
       if (calme) return pose(mail);
       s.classList.add('ferme'); var suite = false;
       function route() {
-        if (suite) return; suite = true; s.classList.add('route'); var w = s.offsetWidth, g = moto.offsetWidth, c = (w - g) / 2;
-        moto.animate([{ transform: 'translateX(' + -g * 1.5 + 'px)', easing: 'cubic-bezier(.15,.7,.3,1)' }, { transform: 'translateX(' + c + 'px)', offset: .4 }, { transform: 'translateX(' + (c + 6) + 'px)', offset: .58, easing: 'ease-in-out' }, { transform: 'translateX(' + (c - g * .05) + 'px)', offset: .68, easing: 'cubic-bezier(.6,0,.85,.4)' }, { transform: 'translateX(' + (w + g * .6) + 'px) rotate(-5deg)' }], { duration: 3100, fill: 'both' });
-        dans(3000, function () { pose(mail); });
+        if (suite) return; suite = true;
+        var w = s.offsetWidth, g = moto.offsetWidth, h = moto.offsetHeight, c = (w - g) / 2, o = s.getBoundingClientRect(), F = film && s.classList.contains('film') ? film.getBoundingClientRect() : null, Z = tel ? BT : BO;
+        // la boîte fermée, exactement là où le film s'arrête (sans film, elle apparaît au milieu)
+        var k = F ? { x: F.left - o.left + F.width * Z[0], y: F.top - o.top + F.height * Z[1], w: F.width * Z[2], h: F.height * Z[3] } : { x: w * .2, y: moto.offsetTop, w: w * .6, h: w * .6 / 2.36 };
+        colis.style.cssText = 'left:' + k.x + 'px;top:' + k.y + 'px;width:' + k.w + 'px;height:' + k.h + 'px';
+        // sa place sur le porte-bagages. Sur téléphone elle est debout, elle fait un quart de tour en sautant
+        var tourne = F && tel, pw = g * .3757, ph = h * .2238, dx = c + pw / 2 - k.x - k.w / 2, dy = moto.offsetTop + h * .2205 + ph / 2 - k.y - k.h / 2, r = tourne ? 90 : 0, sx = tourne ? ph / k.w : pw / k.w, sy = tourne ? pw / k.h : ph / k.h, haut = h * .3, im = colis.lastChild;
+        im.style.cssText = tourne ? 'width:' + k.h + 'px;height:' + k.w + 'px;left:' + (k.w - k.h) / 2 + 'px;top:' + (k.h - k.w) / 2 + 'px;transform:rotate(-90deg)' : '';
+        function pos(x, y, a, z) { return 'translate(' + x + 'px,' + y + 'px) rotate(' + a + 'deg) scale(' + (sx * z) + ',' + (sy * z) + ')'; }
+        s.classList.add('route');
+        colis.animate([{ transform: 'none', opacity: F ? 1 : 0, easing: 'cubic-bezier(.45,0,.2,1)' }, { transform: pos(dx, dy - haut, r - 7, 1.12), opacity: 1, offset: .6, easing: 'ease-in-out' }, { transform: pos(dx, dy - haut * 1.06, r - 3, 1.1), opacity: 1, offset: .8, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: pos(dx, dy, r, 1), opacity: 1 }], { duration: 1190, fill: 'both' });
+        im.animate([{ opacity: 0 }, { opacity: 0, offset: .36 }, { opacity: 1, offset: .44 }, { opacity: 1 }], { duration: 1190, fill: 'both' });
+        var X = function (x, y, a) { return 'translate(' + x + 'px,' + (y || 0) + 'px) rotate(' + (a || 0) + 'deg)'; };
+        moto.animate([{ transform: X(-g * 1.5) }, { transform: X(-g * 1.5), offset: .07, easing: 'cubic-bezier(.15,.7,.3,1)' }, { transform: X(c), offset: .28 }, { transform: X(c), offset: .322, easing: 'ease-out' }, { transform: X(c, h * .02, -1.2), offset: .345, easing: 'ease-in-out' }, { transform: X(c, -h * .008, .4), offset: .375 }, { transform: X(c), offset: .4 }, { transform: X(c), offset: .6, easing: 'ease-in-out' }, { transform: X(c - g * .05), offset: .69, easing: 'cubic-bezier(.6,0,.85,.4)' }, { transform: X(w + g * .6, 0, -5) }], { duration: 3700, fill: 'both' });
+        // les traits de vitesse s'effacent quand le scooter est à l'arrêt
+        [].forEach.call(moto.querySelectorAll('i'), function (e) { e.animate([{ opacity: .35 }, { opacity: .35, offset: .2 }, { opacity: 0, offset: .29 }, { opacity: 0, offset: .7 }, { opacity: .35, offset: .78 }, { opacity: .35 }], { duration: 3700 }); });
+        dans(1190, function () { s.classList.add('charge'); });
+        dans(3600, function () { pose(mail); });
       }
-      if (film) { film.currentTime = 0; film.onplaying = function () { s.classList.add('film'); }; film.onended = route; (function suit() { if (suite) return; if (film.currentTime > 1.42) return route(); requestAnimationFrame(suit); })(); film.onerror = route; var j = film.play(); if (j && j.catch) j.catch(route); dans(4000, route); } else dans(900, route);
+      if (film) { film.currentTime = 0; film.onplaying = function () { s.classList.add('film'); }; film.onended = route; (function suit() { if (suite) return; if (film.currentTime > .82) return route(); requestAnimationFrame(suit); })(); film.onerror = route; var j = film.play(); if (j && j.catch) j.catch(route); dans(4000, route); } else dans(200, route);
     }
     // la petite bande qui reste
     function pose(mail) {
       moto.getAnimations().forEach(function (a) { a.cancel(); });
-      s.style.height = s.offsetHeight + 'px'; s.offsetHeight; s.classList.add('court'); s.classList.remove('film');
+      s.style.height = s.offsetHeight + 'px'; s.offsetHeight; s.classList.add('court', 'charge'); s.classList.remove('film');
       dit.innerHTML = '<strong>Votre brief est bien parti.</strong><p>On vous répond <b>sous 48h</b> sur <span></span></p>'; dit.querySelector('span').textContent = mail;
       s.style.height = (tel ? fin.offsetHeight + 196 : Math.max(280, Math.min(380, innerWidth * .19))) + 'px';
       if (!calme) moto.animate([{ transform: 'translateX(' + -(moto.offsetLeft + moto.offsetWidth * 1.2) + 'px)' }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' });
@@ -140,7 +156,8 @@
     }
     fin.querySelector('button').addEventListener('click', function () {
       minut.forEach(clearTimeout); minut = []; dispatchEvent(new Event('brief-nouveau'));
-      s.classList.remove('dit', 'court', 'route', 'ferme', 'film'); l.hidden = true;
+      [colis, colis.lastChild].forEach(function (e) { e.getAnimations().forEach(function (a) { a.cancel(); }); });
+      s.classList.remove('dit', 'court', 'charge', 'route', 'ferme', 'film'); l.hidden = true;
       var h0 = s.offsetHeight; s.style.height = ''; var h1 = s.offsetHeight; s.style.height = h0 + 'px'; s.offsetHeight; s.style.height = h1 + 'px'; cale();
       setTimeout(function () { s.style.height = ''; var p = s.querySelector('.bf input'); if (p && !tel) p.focus({ preventScroll: true }); }, calme ? 0 : 750);
     });

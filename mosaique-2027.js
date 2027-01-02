@@ -4,7 +4,7 @@
       Tout avance seul et ne se joue qu'une fois. Ensuite la pizza et le sommaire sont deux pages posées l'une sous l'autre, et comme tout le monde s'est servi, il ne reste que « Votre part » dans le rond. */
 (function () {
   var mz = document.getElementById('mosaique'); if (!mz) return;
-  var q = function (s) { return mz.querySelector(s); }, scene = q('.mz-s'), txt = q('.mz-t'), pz = q('.mz-p'), film = q('.mz-film'), vert = q('.mz-l'), plein = q('.mz-l i'), vv = q('.mz-l svg'), menu = q('.mz-m'), tete = q('.mz-tt'), barre = document.getElementById('top'), champ = q('.mz-i'), mot = q('.mz-n'), carton = q('.mz-k');
+  var q = function (s) { return mz.querySelector(s); }, scene = q('.mz-s'), txt = q('.mz-t'), pz = q('.mz-p'), film = q('.mz-film'), vert = q('.mz-l'), plein = q('.mz-l i'), vv = q('.mz-l svg'), menu = q('.mz-m'), tete = q('.mz-tt'), barre = document.getElementById('top'), champ = q('.mz-i'), mot = q('.mz-n'), carton = q('.mz-carton');
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // chaque part : sa direction vers l'extérieur de la pizza, et son retard à l'arrivée
   var PARTS = { h: [-60, 0], t: [0, .12], r: [120, .24], b: [180, .36], g: [240, .48] };
@@ -29,12 +29,13 @@
 
   var W, H, T, tel, D, u, cx, cy, haut = 0, fait = false;
   function mesure() {
+    var vide = mz.classList.contains('vide');
     W = scene.clientWidth; tel = W <= 800; T = barre ? barre.offsetHeight : 84; mz.style.setProperty('--mh', T + 'px'); H = fait ? (scene.clientHeight + T) / 2 : scene.clientHeight;
-    if (tel) { var b = txt.offsetTop + txt.offsetHeight, r = H - b; D = Math.round(Math.min(W - 40, r - 44, 560)); cx = W / 2; cy = b + r / 2; if (mz.classList.contains('vide')) { D = Math.min(D, r - 118, W - 84); cy = b + 52 + D / 2; } }
-    else { D = Math.round(Math.min(W * .352, (H - T) * .74)); cx = W - 40 - D / 2; cy = T + (H - T) / 2; }
+    if (tel) { var b = txt.offsetTop + txt.offsetHeight, r = H - b; D = Math.round(Math.min(W - 64, r - 72, 520)); cx = W / 2; cy = b + r / 2; if (vide) { D = Math.min(D, r - 150, W - 120); cy = b + 98 + D / 2; } }
+    else { D = Math.round(Math.min(W * .32, (H - T) * (vide ? .6 : .68))); cx = W - Math.max(40, Math.min(W * .06, 130)) - D / 2; cy = T + (H - T) / 2 + (vide ? D * .06 : 0); }
     u = D / 940; pz.style.left = cx - D / 2 + 'px'; pz.style.top = cy - D / 2 + 'px'; pz.style.width = pz.style.height = D + 'px';
     vv.style.left = pz.style.left; vv.style.top = pz.style.top; vv.style.width = vv.style.height = D + 'px';
-    mot.style.left = cx + 'px'; mot.style.top = cy - D / 2 - (tel ? 30 : Math.max(28, (cy - D / 2 - T) * .42)) + 'px';
+    mot.style.left = cx + 'px'; mot.style.top = cy - D / 2 - (tel ? 46 : Math.max(48, D * .13)) + 'px';
     // une fois les pizzas parties, le carton fermé prend exactement la place du rond, son bras sort du bas de l'écran
     var kh = cy - D * .485; carton.style.left = cx - D / 2 + 'px'; carton.style.width = D + 'px'; carton.style.top = kh + 'px'; carton.style.height = H - kh + 'px';
     haut = mz.getBoundingClientRect().top + scrollY; seme();
@@ -46,7 +47,7 @@
     [].forEach.call(txt.querySelectorAll('h1,p,p b'), function (s) { [].forEach.call(s.childNodes, function (x) { if (x.nodeType !== 3) return; r.selectNodeContents(x); [].forEach.call(r.getClientRects(), function (b) { if (b.width > 4) zones.push(b); }); }); });
     [].forEach.call(txt.querySelectorAll('.mz-b'), function (b) { zones.push(b.getBoundingClientRect()); });
     if (mot.offsetWidth) zones.push(mot.getBoundingClientRect(), carton.getBoundingClientRect());
-    var liste = (tel ? LANCERTEL : LANCER).map(function (L, i) { return { f: L[0], x: L[1] * R, y: L[2] * R, z: L[3] * R, a: L[4], o: L[5], n: i }; }).filter(function (g) {
+    var vide = mz.classList.contains('vide'), liste = (tel ? vide ? [] : LANCERTEL : LANCER).map(function (L, i) { return { f: L[0], x: L[1] * R * (vide ? 1.16 : 1), y: L[2] * R, z: L[3] * R, a: L[4], o: L[5], n: i }; }).filter(function (g) {
       var x = cx + g.x, y = cy + g.y, j = g.z / 2 + (tel ? 4 : 10);
       return y > T + g.z / 2 && (!fait || y < H - g.z / 2 - 6) && !zones.some(function (b) { return x > b.left - o.left - j && x < b.right - o.left + j && y > b.top - o.top - j && y < b.bottom - o.top + j; });
     });

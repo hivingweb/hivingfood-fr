@@ -12,8 +12,8 @@ html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
 .mz a:focus-visible{outline:3px solid #C6EE8B;outline-offset:-3px}
 
 /* 1. Hiving d'abord, la pizza à côté */
-.mz-t{position:absolute;left:40px;top:var(--mh);bottom:0;width:60%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.mz-t h1{font-size:clamp(50px,min(6.6vw,14vh),140px);white-space:nowrap}
+.mz-t{position:absolute;left:clamp(40px,6vw,130px);top:var(--mh);bottom:0;width:60%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.mz-t h1{font-size:clamp(50px,min(6vw,13vh),128px);white-space:nowrap}
 .mz-t p{margin:32px 0 0;max-width:25em;font-size:clamp(16px,1.32vw,23px);line-height:1.5;color:var(--gris);text-wrap:balance}
 .mz-t p b{color:var(--ink);font-weight:700}
 .mz-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:32px}
@@ -112,7 +112,7 @@ html:not(.nuit) body .top{background:#fff!important}
 .mz.fait .mz-m{inset:100vh 0 auto;top:100svh;height:calc(100vh - var(--mh));height:calc(100svh - var(--mh))}
 .mz-n{display:none;position:absolute;z-index:3;transform:translate(-50%,-50%);align-items:center;gap:.5em;font-weight:700;font-size:clamp(17px,1.4vw,26px);letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
 .mz-n svg.ch{animation:mz-bas 1.5s ease-in-out infinite alternate}
-.mz-k{display:none;position:absolute;z-index:2;overflow:hidden}.mz-k img{display:block;width:100%;height:auto;max-width:none}
-.mz.vide .mz-p{display:none}.mz.vide .mz-k{display:block}.mz.vide .mz-n{display:flex}
+.mz-carton{display:none;position:absolute;z-index:2;overflow:hidden}.mz-carton img{display:block;width:100%;height:auto;max-width:none}
+.mz.vide .mz-p{display:none}.mz.vide .mz-carton{display:block}.mz.vide .mz-n{display:flex}
 @media(prefers-reduced-motion:reduce){.mz-n svg.ch{animation:none}}
 @media(max-width:800px){.mz.fait .mz-t{height:auto}}
