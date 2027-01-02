@@ -17,3 +17,4 @@ html:root body .top .bt27{height:42px;padding:0 15px;font-size:14px}html:root bo
 html.mo27{overflow:hidden}html.mo27 #hv-ret{visibility:hidden}
 html.mo27 body .top{background:#fff!important}
 @media(max-width:375px){html:root body .top .logo img{height:18px}html:root body .top .logo img+img{height:16px}html:root body .top .bt27{padding:0 13px;font-size:13.5px}}
+@media(min-width:801px) and (max-width:960px){html:root body .top nav{gap:4px}html:root body .top nav a{font-size:14px!important}html:root body .top .bt27{padding:0 16px;font-size:14px}html:root body .top .bt27 svg{display:none}}

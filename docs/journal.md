@@ -2,7 +2,7 @@
 
 Le plus récent en haut : date, qui, quoi.
 
-- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : menu du haut repris du nouveau hiving.me sur les 59 pages à barre blanche (menu-2027.css et menu-2027.js), avec un vrai menu sur téléphone. Titre du roster « Faites votre commande. ».
+- 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : menu du haut repris du nouveau hiving.me sur les 59 pages à barre blanche (menu-2027.css et menu-2027.js), avec un vrai menu sur téléphone. Lien Cuisines ajouté, vers studios.html. Titre du roster « Faites votre commande. ».
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : roster, la sélection devient une pizza sur une pelle, une part par talent. À six elle cuit, la pelle part et revient vide, une boîte se range à côté du texte. Images dans assets/roster/.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : mode nuit supprimé de toutes les pages, bouton compris. Accents remis dans les mentions légales et la confidentialité, aucun mot changé.
 - 2027-01-02 · Victor (avec Claude) · ESSAI, pas en ligne : les 15 pages talents, la page campagnes et les 28 campagnes reprennent celles du nouveau hiving.me. Un clic sur une campagne ouvre sa page, la vidéo joue dedans. Brief court sur chaque page talent, même envoi que l’accueil. Mentions légales, confidentialité et page introuvable dans le même style, textes légaux inchangés. Adresses, titres et descriptions inchangés.
