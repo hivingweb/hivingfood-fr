@@ -86,17 +86,17 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 .bx{--u:max(.88px,min(100vw/1130,(100vh - 81px)/703));position:relative;z-index:7;overflow:hidden;min-height:max(calc(100vh - 81px),703*var(--u));scroll-margin-top:81px;background:#00363E;color:#fff;font-family:Poppins,sans-serif}
 .bx *{box-sizing:border-box}
 .bx-s,.bx-f,.bx-t{position:absolute;left:50%;top:50%}
-.bx-s{width:calc(2000*var(--u));height:calc(1000*var(--u));transform:translate(-50%,-50%)}
+.bx-s{width:calc(2000*var(--u));height:calc(1000*var(--u));margin-top:calc(-14.5*var(--u));transform:translate(-50%,-50%)}
 .bx-s img,.bx-s video{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none}
 .bx-s video{opacity:0}
 .bx.va .bx-s img{opacity:0}.bx.va .bx-s video{opacity:1}
-.bx-t{z-index:2;width:min(100vw,1100*var(--u));margin-top:calc(-325*var(--u));transform:translateX(-50%);text-align:center}
+.bx-t{z-index:2;width:min(100vw,1100*var(--u));margin-top:calc(-317.5*var(--u));transform:translateX(-50%);text-align:center}
 .bx-t h2{margin:0;font-weight:800;font-size:calc(54*var(--u));line-height:1;letter-spacing:-.055em!important;text-transform:none;color:#fff}.bx-t br{display:none}
 .bx-t p{margin:calc(9*var(--u)) 0 0;font-weight:500;font-size:calc(17*var(--u));line-height:1.45;color:#b9cdc8}.bx-t b{font-weight:700;color:#fff}
-.bx-f{z-index:3;width:calc(474*var(--u));height:calc(304*var(--u));margin:calc(-16*var(--u)) 0 0 calc(-101.5*var(--u));transition:opacity .45s}
+.bx-f{z-index:3;width:calc(474*var(--u));height:calc(304*var(--u));margin:calc(-30.5*var(--u)) 0 0 calc(-101.5*var(--u));transition:opacity .45s}
 .bx.va:not(.ouvre) .bx-f,.bx.va:not(.ouvre) .bf-cmd{opacity:0;visibility:hidden}
 /* tant que le bloc n'est pas en place, l'écran vert invite à descendre. Ensuite le titre prend sa place et la boîte arrive */
-.bx-a{display:none;position:absolute;z-index:2;left:0;right:0;top:50%;margin-top:calc(-325*var(--u));text-align:center;color:#fff;text-decoration:none}
+.bx-a{display:none;position:absolute;z-index:2;left:0;right:0;top:50%;margin-top:calc(-317.5*var(--u));text-align:center;color:#fff;text-decoration:none}
 .bx.va .bx-a{display:block;transition:opacity .3s,transform .45s,visibility .45s}.bx.va .bx-t{transition:opacity .45s .12s}
 .bx.va:not(.part) .bx-t{opacity:0}.bx.va.part .bx-a{opacity:0;visibility:hidden;transform:translateY(calc(-26*var(--u)))}
 .bx-a strong{display:block;font-weight:800;font-size:calc(54*var(--u));line-height:1;letter-spacing:-.055em}.bx-a br{display:none}
@@ -104,7 +104,7 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 .bx-a i{display:flex;align-items:center;justify-content:center;width:calc(52*var(--u));height:calc(52*var(--u));margin:calc(22*var(--u)) auto 0;border-radius:50%;background:#C6EE8B;color:#00363E;font-size:calc(30*var(--u));animation:bx-bas 1.5s ease-in-out infinite}
 @keyframes bx-bas{50%{transform:translateY(calc(9*var(--u)))}}
 /* les talents choisis sur le roster s'écrivent dans le couvercle */
-.bx .bf-cmd{position:absolute;z-index:3;left:50%;top:50%;width:calc(760*var(--u));margin:calc(-118*var(--u)) 0 0;transform:translate(-50%,-50%);padding:0;border-radius:0;background:none;text-align:center;color:#00363E;font-weight:500;font-size:calc(16*var(--u));line-height:1.4;letter-spacing:-.01em;transition:opacity .45s}
+.bx .bf-cmd{position:absolute;z-index:3;left:50%;top:50%;width:calc(760*var(--u));margin:calc(-132.5*var(--u)) 0 0;transform:translate(-50%,-50%);padding:0;border-radius:0;background:none;text-align:center;color:#00363E;font-weight:500;font-size:calc(16*var(--u));line-height:1.4;letter-spacing:-.01em;transition:opacity .45s}
 .bx .bf-cmd b{display:inline;font-size:1em;letter-spacing:-.02em}
 .bx .bf{position:static;height:100%;padding:0;border-radius:0;background:none;box-shadow:none;color:#00363E}
 .bx .bf form{height:100%;display:flex;flex-direction:column;justify-content:center}
@@ -132,12 +132,12 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 .bx :focus-visible{outline:2px solid #00363E;outline-offset:2px}
 /* téléphone et tablette : la boîte passe en hauteur, la part puis la feuille */
 @media(max-width:999px){
-.bx{--u:min(100vw/390,1.35px);min-height:0;height:calc(1085*var(--u));scroll-margin-top:74px}
-.bx-s{width:calc(750*var(--u));height:100%}
-.bx-t{width:calc(330*var(--u));margin-top:calc(-516*var(--u))}.bx-t h2{font-size:calc(36*var(--u))}.bx-a{margin-top:calc(-516*var(--u))}.bx-a strong{font-size:calc(36*var(--u))}.bx-a span{font-size:calc(15*var(--u))}.bx-t br,.bx-a br{display:inline}.bx-t p{margin-top:calc(8*var(--u));font-size:calc(15*var(--u));line-height:1.4}
-.bx-f{width:calc(208*var(--u));height:calc(384*var(--u));margin:calc(113*var(--u)) 0 0 calc(-104*var(--u))}.bx .bf-act .dark span{display:none}
+.bx{--u:min(100vw/390,1.35px);min-height:0;height:calc(1081*var(--u));scroll-margin-top:74px}
+.bx-s{width:calc(750*var(--u));height:calc(1085*var(--u));margin-top:calc(-19*var(--u))}
+.bx-t{width:calc(330*var(--u));margin-top:calc(-508.5*var(--u))}.bx-t h2{font-size:calc(36*var(--u))}.bx-a{margin-top:calc(-508.5*var(--u))}.bx-a strong{font-size:calc(36*var(--u))}.bx-a span{font-size:calc(15*var(--u))}.bx-t br,.bx-a br{display:inline}.bx-t p{margin-top:calc(8*var(--u));font-size:calc(15*var(--u));line-height:1.4}
+.bx-f{width:calc(208*var(--u));height:calc(384*var(--u));margin:calc(94*var(--u)) 0 0 calc(-104*var(--u))}.bx .bf-act .dark span{display:none}
 .bx .bf{scroll-margin-top:96px}
-.bx .bf-cmd{width:calc(240*var(--u));margin-top:calc(-215*var(--u));font-size:calc(14*var(--u))}
+.bx .bf-cmd{width:calc(240*var(--u));margin-top:calc(-234*var(--u));font-size:calc(14*var(--u))}
 .bx .bf-k{font-size:calc(23*var(--u))!important}.bx .bf-bar{margin-bottom:calc(9*var(--u))}
 .bx .bf-st.on{gap:calc(8*var(--u)) calc(6*var(--u))}
 .bx .bf-st[data-s] .bf-f:nth-child(n):nth-child(n){grid-column:1/-1;order:0}
@@ -151,13 +151,23 @@ html .ac-ca,html.nuit .ac-ca{--bg:#00363E;--ink:#fff;--gris:#b9cdc8;--pl:#C6EE8B
 }
 @media(max-width:500px){.bx-s{width:calc(390*var(--u))}}
 
-/* les questions, juste en dessous, calées sur les mêmes bords que le reste */
-body #faq.fq{padding:clamp(48px,7vh,76px) 40px!important}
-html:not(.nuit) body #faq.fq{background:#fff}body #faq .fq-in{max-width:none!important;width:100%!important;padding:0!important}body #faq .fq-hd .tg{display:none}body #faq .fq-hd h2{margin:0;font-size:clamp(30px,2.8vw,54px);line-height:1.02;letter-spacing:-.055em!important;white-space:nowrap}body #faq .fq-hd p{margin-top:14px}
-body #faq .fq-q span:nth-child(2){text-wrap:balance}
-@media(max-width:800px){body #faq.fq{padding:46px 20px!important}body #faq .fq-in{gap:24px}body #faq .fq-hd h2{font-size:clamp(28px,7.9vw,56px)}}
-/* le formulaire n'est plus dans le bas de page, il n'y reste que les coordonnées */
-#fin{display:none!important}.foot .foot-hero{display:block!important}.foot{padding-top:64px!important}.foot .fin-contact{margin:0}
+/* les questions et le bas de page, comme sur le nouveau hiving.me. --p vaut 1 pixel de sa maquette */
+.q27,.f27{--p:clamp(.5px,min(.0585vw,.1055svh),1.3px);position:relative;z-index:2;box-sizing:border-box;font-family:Poppins,sans-serif;font-weight:500;letter-spacing:-.03em}
+.q27 *,.f27 *{box-sizing:border-box}
+.q27{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(80*var(--p));padding:calc(56*var(--p)) 40px calc(70*var(--p));background:#fff;color:#00363E}
+.q27 details{align-self:start}.q27 summary{display:flex;justify-content:space-between;align-items:center;gap:20px;list-style:none;cursor:pointer;padding:calc(15*var(--p)) 0;font-weight:700;font-size:max(15px,calc(20*var(--p)));line-height:1.5;letter-spacing:-.045em}
+.q27 summary::-webkit-details-marker{display:none}
+.q27 svg.ch{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.q27 details[open] svg.ch{transform:rotate(90deg)}
+.q27 p{margin:0;padding:0 40px 18px 0;font-size:max(16px,calc(18*var(--p)));line-height:1.5;letter-spacing:-.02em;color:#5A6383}
+.q27 :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+html.nuit .q27{background:var(--n-bg,#00252b);color:#fff}html.nuit .q27 p{color:#b9cdc8}
+.foot.f27{background:#00363E;color:#fff;padding:calc(80*var(--p)) 40px 0!important;overflow:hidden}
+.f27 .foot-hero{display:none!important}
+.f27 .f1{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;font-size:max(15px,calc(18*var(--p)));line-height:1.75}
+.f27 .f1 a,.f27 .f1 span,.f27 .f1 button{display:block;width:fit-content;color:inherit;text-decoration:none}.f27 .f1 button{margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
+.f27 .f1 a:hover,.f27 .f1 button:hover{text-decoration:underline;text-underline-offset:.25em}.f27 :focus-visible{outline:2px solid #C6EE8B;outline-offset:2px}
+.f27 .f2{display:flex;align-items:flex-start;justify-content:space-between;margin:calc(70*var(--p)) 0 -2.3%}.f27 .f2 img{display:block;height:auto}.f27 .f2 img:first-child{width:48.5%}.f27 .f2 img:last-child{width:47.5%}
+@media(max-width:800px){.q27,.f27{--p:1px}.q27{grid-template-columns:1fr;padding:48px 20px 70px}.q27 summary{font-size:18px;padding:15px 0;line-height:1.35}.foot.f27{padding:50px 20px 0!important}.f27 .f1{grid-template-columns:1fr 1fr;gap:24px;font-size:15px}.f27 .f2{margin-top:44px}}
 
 /* les anciennes pages du burger, plus bas, feraient doublon */
 #p-studio,#p-brief,#p-talents,#p-idee,#p-fraicheur,#p-diffusion,#p-resultats{display:none!important}

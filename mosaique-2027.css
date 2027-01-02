@@ -1,7 +1,7 @@
 /* Accueil 2027 : la pizza ronde à partager (essai).
    Une scène fixée à l'écran : 1. la pizza ronde, il reste la part de la marque  2. chacun repart avec sa part, l'écran devient vert puis blanc   3. le site commence avec le sommaire.
    Les tailles sont posées par mosaique-2027.js, qui fait avancer la scène. */
-.mz{position:relative;z-index:7;overflow-anchor:none;height:220vh;--mh:84px;--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
+.mz{position:relative;z-index:7;overflow-anchor:none;--mh:84px;height:calc(200vh - var(--mh));--bg:#fff;--ink:#00363E;--gris:#5A6383;background:var(--bg)}
 html.nuit .mz{--bg:var(--n-bg,#00252b);--ink:#fff;--gris:#b9cdc8}
 .mz *{box-sizing:border-box}
 .mz-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--ink);background:var(--bg)}
@@ -92,7 +92,7 @@ html:not(.nuit) body .top{background:#fff!important}
 @media(min-width:801px){html body .top{padding-left:40px!important;padding-right:40px!important}}
 
 @media(max-width:800px){
-.mz{height:220vh;height:220svh;--mh:64px}
+.mz{--mh:64px;height:calc(200vh - var(--mh));height:calc(200svh - var(--mh))}
 .mz-t{left:20px;right:20px;width:auto;bottom:auto;padding-top:clamp(20px,4vh,48px);display:block}
 .mz-t h1{font-size:clamp(40px,min(12.6vw,7.8vh),90px)}
 .mz-t p{margin-top:16px;font-size:clamp(15px,2.2vw,20px)}
@@ -105,3 +105,11 @@ html:not(.nuit) body .top{background:#fff!important}
 .mz-dd{right:20px}
 .mz-k b{padding:.45em .6em}
 }
+
+/* après l'animation : la pizza en haut, le sommaire juste dessous, deux vraies pages. Les parts sont parties, il reste celle de la marque */
+.mz.fait .mz-s{position:relative;height:calc(200vh - var(--mh));height:calc(200svh - var(--mh))}
+.mz.fait .mz-t{bottom:auto;height:calc(100vh - var(--mh));height:calc(100svh - var(--mh))}
+.mz.fait .mz-m{inset:100vh 0 auto;top:100svh;height:calc(100vh - var(--mh));height:calc(100svh - var(--mh))}
+.mz-t2{display:none}.mz-t2 strong{display:block;font-weight:800;letter-spacing:-.055em;line-height:1;font-size:clamp(42px,min(5.4vw,12vh),116px)}
+.mz.vide .mz-t>:not(.mz-t2),.mz.vide .mz-p>img,.mz.vide .mz-film,.mz.vide .mz-i{display:none}.mz.vide .mz-t2{display:block}
+@media(max-width:800px){.mz.fait .mz-t{height:auto}.mz-t2 strong{font-size:clamp(34px,min(10.4vw,6.6vh),76px)}}
