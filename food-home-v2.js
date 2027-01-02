@@ -409,7 +409,7 @@ function FoodCursor() {
 
 // ── STATUS BAR ──────────────────────────────────────────────────────
 function FoodStatus() {
-  const items = ['AGENCE INFLUENCE FOOD #01', '⊹ CLICHY · 92 ⊹', 'CRÉATEURS EXCLUSIFS', '★ +420M VUES GÉNÉRÉES ★', '2 STUDIOS PRO', 'DEPUIS 2022'];
+  const items = ['AGENCE INFLUENCE FOOD #01', '⊹ CLICHY · 92 ⊹', 'CRÉATEURS EXCLUSIFS', '★ +420M VUES GÉNÉRÉES ★', '2 STUDIOS PRO', 'DEPUIS 2025'];
   return /*#__PURE__*/React.createElement("div", {
     style: {
       background: FOOD_PAL.lime,
@@ -3579,7 +3579,7 @@ function FoodFooter2() {
       lineHeight: 1.55,
       color: FOOD_PAL.ink
     }
-  }, "Brief en 30 min. Devis sous 48h. Une équipe qui ne fait que ça depuis 2022. Si la food, c'est ta marque, c'est notre métier."), /*#__PURE__*/React.createElement("div", {
+  }, "Brief en 30 min. Devis sous 48h. Une équipe qui ne fait que ça depuis 2025. Si la food, c'est ta marque, c'est notre métier."), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       gap: 16,
@@ -4068,7 +4068,7 @@ function FoodFooter2() {
       letterSpacing: '-0.04em',
       margin: '4px 0'
     }
-  }, "2022"), /*#__PURE__*/React.createElement("div", {
+  }, "2025"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: FOOD_PAL.hand,
       fontWeight: 700,

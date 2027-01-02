@@ -90,7 +90,7 @@ function FoodAgencePage2() {
                     color: PP.inkSoft, textTransform: 'uppercase', display: 'flex', justifyContent: 'space-between',
                   }}>
                     <span>Maison Hiving</span>
-                    <span>Depuis 2022</span>
+                    <span>Depuis 2025</span>
                   </div>
                 </div>
               );
@@ -165,7 +165,7 @@ function FoodAgencePage2() {
             eyebrow="L'équipe"
             title="On gère le ballet"
             italic="entre marques & créateurs."
-            kicker="Talent management, production, post-prod, stratégie. Tous food-obsessed depuis 2022."
+            kicker="Talent management, production, post-prod, stratégie. Tous food-obsessed depuis 2025."
           />
 
           {/* Note du chef — sticky note bas */}
@@ -185,7 +185,7 @@ function FoodAgencePage2() {
 
       <PageCTA
         title="On construit votre campagne food ?"
-        subtitle="des créateurs exclusifs, 2 studios pro, et une équipe qui ne fait que ça depuis 2022."
+        subtitle="des créateurs exclusifs, 2 studios pro, et une équipe qui ne fait que ça depuis 2025."
         primary={{ label: 'Discuter du projet', href: '/#contact' }}
         secondary={{ label: 'Voir nos campagnes', href: 'campagnes.html' }}
       />
@@ -564,7 +564,7 @@ function FoodCampagnesPage2() {
               fontFamily: PP.serif, fontStyle: 'italic', fontSize: 14, color: PP.inkSoft,
             }}>
               <span style={{ width: 32, height: 1, background: PP.ink, opacity: 0.3 }} />
-              La carte des campagnes · service continu depuis 2022
+              La carte des campagnes · service continu depuis 2025
               <span style={{ width: 32, height: 1, background: PP.ink, opacity: 0.3 }} />
             </div>
           </div>

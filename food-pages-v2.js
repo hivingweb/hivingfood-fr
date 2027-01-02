@@ -140,7 +140,7 @@ function FoodAgencePage2() {
         display: 'flex',
         justifyContent: 'space-between'
       }
-    }, /*#__PURE__*/React.createElement("span", null, "Maison Hiving"), /*#__PURE__*/React.createElement("span", null, "Depuis 2022")));
+    }, /*#__PURE__*/React.createElement("span", null, "Maison Hiving"), /*#__PURE__*/React.createElement("span", null, "Depuis 2025")));
   }))), /*#__PURE__*/React.createElement("style", null, `
           @media (max-width: 1024px) { .food2-why-grid { grid-template-columns: repeat(2, 1fr) !important; } }
           @media (max-width: 600px)  { .food2-why-grid { grid-template-columns: 1fr !important; } }
@@ -246,7 +246,7 @@ function FoodAgencePage2() {
     eyebrow: "L'équipe",
     title: "On gère le ballet",
     italic: "entre marques & créateurs.",
-    kicker: "Talent management, production, post-prod, stratégie. Tous food-obsessed depuis 2022."
+    kicker: "Talent management, production, post-prod, stratégie. Tous food-obsessed depuis 2025."
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 64,
@@ -277,7 +277,7 @@ function FoodAgencePage2() {
           @media (max-width: 900px) { .food2-team-grid { grid-template-columns: repeat(2, 1fr) !important; } }
         `)), /*#__PURE__*/React.createElement(PageCTA, {
     title: "On construit votre campagne food ?",
-    subtitle: "des créateurs exclusifs, 2 studios pro, et une équipe qui ne fait que ça depuis 2022.",
+    subtitle: "des créateurs exclusifs, 2 studios pro, et une équipe qui ne fait que ça depuis 2025.",
     primary: {
       label: 'Discuter du projet',
       href: '/#contact'
@@ -1018,7 +1018,7 @@ function FoodCampagnesPage2() {
       background: PP.ink,
       opacity: 0.3
     }
-  }), "La carte des campagnes · service continu depuis 2022", /*#__PURE__*/React.createElement("span", {
+  }), "La carte des campagnes · service continu depuis 2025", /*#__PURE__*/React.createElement("span", {
     style: {
       width: 32,
       height: 1,

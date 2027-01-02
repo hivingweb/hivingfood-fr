@@ -251,7 +251,7 @@ function FoodStatus() {
     'CRÉATEURS EXCLUSIFS',
     '★ +420M VUES GÉNÉRÉES ★',
     '2 STUDIOS PRO',
-    'DEPUIS 2022',
+    'DEPUIS 2025',
   ];
   return (
     <div style={{
@@ -2025,7 +2025,7 @@ function FoodFooter2() {
             fontFamily: FOOD_PAL.serif, fontStyle: 'italic',
             fontSize: 'clamp(18px, 1.6vw, 22px)', lineHeight: 1.55, color: FOOD_PAL.ink,
           }}>
-            Brief en 30 min. Devis sous 48h. Une équipe qui ne fait que ça depuis 2022.
+            Brief en 30 min. Devis sous 48h. Une équipe qui ne fait que ça depuis 2025.
             Si la food, c'est ta marque, c'est notre métier.
           </p>
 
@@ -2263,7 +2263,7 @@ function FoodFooter2() {
                   fontFamily: FOOD_PAL.display, fontWeight: 700,
                   fontSize: 96, lineHeight: 0.9, letterSpacing: '-0.04em',
                   margin: '4px 0',
-                }}>2022</div>
+                }}>2025</div>
                 <div style={{
                   fontFamily: FOOD_PAL.hand, fontWeight: 700, fontSize: 28,
                   transform: 'rotate(-4deg)', display: 'inline-block', marginTop: -4,
