@@ -112,6 +112,7 @@ html:not(.nuit) body .top{background:#fff!important}
 .mz.fait .mz-m{inset:100vh 0 auto;top:100svh;height:calc(100vh - var(--mh));height:calc(100svh - var(--mh))}
 .mz-n{display:none;position:absolute;z-index:3;transform:translate(-50%,-50%);align-items:center;gap:.5em;font-weight:700;font-size:clamp(17px,1.4vw,26px);letter-spacing:-.045em;line-height:1.2;white-space:nowrap}
 .mz-n svg.ch{animation:mz-bas 1.5s ease-in-out infinite alternate}
-.mz.vide .mz-p>img,.mz.vide .mz-film{display:none}.mz.vide .mz-n{display:flex}
+.mz-k{display:none;position:absolute;z-index:2;overflow:hidden}.mz-k img{display:block;width:100%;height:auto;max-width:none}
+.mz.vide .mz-p{display:none}.mz.vide .mz-k{display:block}.mz.vide .mz-n{display:flex}
 @media(prefers-reduced-motion:reduce){.mz-n svg.ch{animation:none}}
 @media(max-width:800px){.mz.fait .mz-t{height:auto}}

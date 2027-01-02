@@ -100,6 +100,53 @@
     matchMedia('(max-width:999px)').addEventListener('change', montre); matchMedia('(max-width:500px)').addEventListener('change', montre);
   })();
 
+  // le brief est bien parti : la boîte se referme, le scooter l'emporte, puis le bloc rétrécit et laisse un bouton
+  (function () {
+    var s = document.querySelector('.bx'); if (!s) return;
+    var tel = innerWidth <= 500, film, minut = [], ch = '<svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l8 8-8 8"/></svg>';
+    var l = document.createElement('div'); l.className = 'lv'; l.hidden = true;
+    l.innerHTML = '<div class="lv-t lv-a" aria-hidden="true"><strong>C’est dans la boîte.</strong></div><div class="lv-t lv-b" aria-hidden="true"><strong>Votre part est <br>en route.</strong><p>Direction <b></b></p></div>'
+      + '<div class="lv-s" aria-hidden="true"><i></i><i></i><i></i><img alt="" width="1283" height="907"></div>'
+      + '<div class="lv-f"><div role="status"></div><button type="button">Envoyer un autre message ' + ch + '</button></div>';
+    s.appendChild(l); var moto = l.querySelector('.lv-s'), fin = l.querySelector('.lv-f'), dit = fin.firstChild;
+    function dans(ms, f) { minut.push(setTimeout(f, ms)); }
+    // le film et le scooter se chargent dès la dernière étape du formulaire
+    function charge() {
+      var i = moto.querySelector('img'); if (!i.src) i.src = 'assets/brief/scooter.webp';
+      tel = innerWidth <= 500; if (calme || film || innerWidth > 500 && innerWidth < 1000) return;
+      film = document.createElement('video'); film.muted = true; film.playsInline = true; film.preload = 'auto'; film.className = 'lv-v'; film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
+      film.src = 'assets/brief/fermeture-' + (tel ? 'telephone' : 'ordi') + '.mp4'; s.querySelector('.bx-s').appendChild(film);
+    }
+    function cale() { var b = document.getElementById('top'), y = Math.round(s.getBoundingClientRect().top + scrollY - (b ? b.offsetHeight : 80)); if (window.hvLenis) hvLenis.scrollTo(y, { duration: .6 }); else scrollTo({ top: y, behavior: calme ? 'instant' : 'smooth' }); }
+    function parti(mail) {
+      charge(); l.hidden = false; l.querySelector('.lv-b b').textContent = mail; cale();
+      if (calme) return pose(mail);
+      s.classList.add('ferme'); var suite = false;
+      function route() {
+        if (suite) return; suite = true; s.classList.add('route'); var w = s.offsetWidth, g = moto.offsetWidth, c = (w - g) / 2;
+        moto.animate([{ transform: 'translateX(' + -g * 1.5 + 'px)', easing: 'cubic-bezier(.15,.7,.3,1)' }, { transform: 'translateX(' + c + 'px)', offset: .4 }, { transform: 'translateX(' + (c + 6) + 'px)', offset: .58, easing: 'ease-in-out' }, { transform: 'translateX(' + (c - g * .05) + 'px)', offset: .68, easing: 'cubic-bezier(.6,0,.85,.4)' }, { transform: 'translateX(' + (w + g * .6) + 'px) rotate(-5deg)' }], { duration: 3100, fill: 'both' });
+        dans(3000, function () { pose(mail); });
+      }
+      if (film) { film.currentTime = 0; film.onplaying = function () { s.classList.add('film'); }; film.onended = route; film.onerror = route; var j = film.play(); if (j && j.catch) j.catch(route); dans(4000, route); } else dans(900, route);
+    }
+    // la petite bande qui reste
+    function pose(mail) {
+      moto.getAnimations().forEach(function (a) { a.cancel(); });
+      s.style.height = s.offsetHeight + 'px'; s.offsetHeight; s.classList.add('court'); s.classList.remove('film');
+      dit.innerHTML = '<strong>Votre brief est bien parti.</strong><p>On vous répond <b>sous 48h</b> sur <span></span></p>'; dit.querySelector('span').textContent = mail;
+      s.style.height = (tel ? fin.offsetHeight + 196 : Math.max(280, Math.min(380, innerWidth * .19))) + 'px';
+      if (!calme) moto.animate([{ transform: 'translateX(' + -(moto.offsetLeft + moto.offsetWidth * 1.2) + 'px)' }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' });
+      dans(calme ? 0 : 900, function () { s.classList.add('dit'); });
+    }
+    fin.querySelector('button').addEventListener('click', function () {
+      minut.forEach(clearTimeout); minut = []; dispatchEvent(new Event('brief-nouveau'));
+      s.classList.remove('dit', 'court', 'route', 'ferme', 'film'); l.hidden = true;
+      var h0 = s.offsetHeight; s.style.height = ''; var h1 = s.offsetHeight; s.style.height = h0 + 'px'; s.offsetHeight; s.style.height = h1 + 'px'; cale();
+      setTimeout(function () { s.style.height = ''; var p = s.querySelector('.bf input'); if (p && !tel) p.focus({ preventScroll: true }); }, calme ? 0 : 750);
+    });
+    addEventListener('brief-bientot', charge); addEventListener('brief-parti', function (e) { parti(e.detail); });
+  })();
+
   // les campagnes
   (function () {
     var s = document.querySelector('.ac-ca'); if (!s) return;
