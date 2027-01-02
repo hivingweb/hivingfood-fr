@@ -114,9 +114,17 @@
     // le film et le scooter se chargent dès la dernière étape du formulaire
     function charge() {
       tel = innerWidth <= 500; var i = l.querySelectorAll('img'), A = 'assets/brief/';
-      if (!i[0].src) { i[0].src = A + 'scooter-vide.webp'; i[1].src = A + 'scooter.webp'; i[2].src = A + 'boite-fermee-' + (tel ? 'telephone' : 'ordi') + '.webp?v=2'; i[3].src = A + 'colis.webp'; } if (calme || film || innerWidth > 500 && innerWidth < 1000) return;
+      if (!i[0].src) { i[0].src = A + 'scooter-vide.webp'; i[1].src = A + 'scooter.webp'; i[2].src = A + 'boite-fermee-' + (tel ? 'telephone' : 'ordi') + '.webp?v=2'; i[3].src = A + 'colis.webp'; } 
+      if (calme) return; l.hidden = false; if (film || innerWidth > 500 && innerWidth < 1000) { place(film); return; }
       film = document.createElement('video'); film.muted = true; film.playsInline = true; film.preload = 'auto'; film.className = 'lv-v'; film.setAttribute('aria-hidden', 'true'); film.tabIndex = -1;
-      film.src = 'assets/brief/fermeture-' + (tel ? 'telephone' : 'ordi') + '.mp4?v=3'; s.querySelector('.bx-s').appendChild(film);
+      film.src = 'assets/brief/fermeture-' + (tel ? 'telephone' : 'ordi') + '.mp4?v=3'; s.querySelector('.bx-s').appendChild(film); place(film);
+    }
+    // la boîte fermée, exactement là où le film s'arrête (sans film, elle apparaît au milieu). Placée dès le chargement, pour que tout soit déjà dessiné, invisible, avant le saut
+    function place(F) {
+      var w = s.offsetWidth, o = s.getBoundingClientRect(), r = F && film.getBoundingClientRect(), Z = tel ? BT : BO;
+      var k = r ? { x: r.left - o.left + r.width * Z[0], y: r.top - o.top + r.height * Z[1], w: r.width * Z[2], h: r.height * Z[3] } : { x: w * .2, y: moto.offsetTop, w: w * .6, h: w * .6 / 2.36 };
+      colis.style.cssText = 'left:' + k.x + 'px;top:' + k.y + 'px;width:' + k.w + 'px;height:' + k.h + 'px';
+      return k;
     }
     function cale() { var b = document.getElementById('top'), y = Math.round(s.getBoundingClientRect().top + scrollY - (b ? b.offsetHeight : 80)); if (window.hvLenis) hvLenis.scrollTo(y, { duration: .6 }); else scrollTo({ top: y, behavior: calme ? 'instant' : 'smooth' }); }
     function parti(mail) {
@@ -125,10 +133,7 @@
       s.classList.add('ferme'); var suite = false;
       function route() {
         if (suite) return; suite = true;
-        var w = s.offsetWidth, g = moto.offsetWidth, h = moto.offsetHeight, c = (w - g) / 2, o = s.getBoundingClientRect(), F = film && s.classList.contains('film') ? film.getBoundingClientRect() : null, Z = tel ? BT : BO;
-        // la boîte fermée, exactement là où le film s'arrête (sans film, elle apparaît au milieu)
-        var k = F ? { x: F.left - o.left + F.width * Z[0], y: F.top - o.top + F.height * Z[1], w: F.width * Z[2], h: F.height * Z[3] } : { x: w * .2, y: moto.offsetTop, w: w * .6, h: w * .6 / 2.36 };
-        colis.style.cssText = 'left:' + k.x + 'px;top:' + k.y + 'px;width:' + k.w + 'px;height:' + k.h + 'px';
+        var w = s.offsetWidth, g = moto.offsetWidth, h = moto.offsetHeight, c = (w - g) / 2, F = film && s.classList.contains('film'), k = place(F);
         // sa place sur le porte-bagages. Sur téléphone elle est debout, elle fait un quart de tour en sautant
         var tourne = F && tel, pw = g * .3757, ph = h * .2238, dx = c + pw / 2 - k.x - k.w / 2, dy = moto.offsetTop + h * .2205 + ph / 2 - k.y - k.h / 2, r = tourne ? 90 : 0, sx = tourne ? ph / k.w : pw / k.w, sy = tourne ? pw / k.h : ph / k.h, haut = h * .3, im = colis.lastChild;
         im.style.cssText = tourne ? 'width:' + k.h + 'px;height:' + k.w + 'px;left:' + (k.w - k.h) / 2 + 'px;top:' + (k.h - k.w) / 2 + 'px;transform:rotate(-90deg)' : '';
