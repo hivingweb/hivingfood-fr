@@ -24,7 +24,7 @@
     var v = s.querySelector('.ac-v'), K = [].slice.call(s.querySelectorAll('.ac-k')), n = K.length;
     var pas = 0, larg = 0, marge = 0, ou = 0, but = null, elan = 0, vit = 0, vu = false, survol = false, avant = 0, tour = 0;
     var tient = false, x0 = 0, xd = 0, td = 0, glisse = 0;
-    function mesure() { var w = K[0].offsetWidth, p = w + (innerWidth <= 800 ? 12 : Math.max(18, innerWidth * .0139)); if (pas) { ou *= p / pas; if (but !== null) but *= p / pas; } larg = w; pas = p; marge = innerWidth <= 800 ? 20 : 40; pose(); }
+    function mesure() { var w = K[0].offsetWidth, p = w + (innerWidth <= 800 ? 16 : Math.max(22, innerWidth * .02)); if (pas) { ou *= p / pas; if (but !== null) but *= p / pas; } larg = w; pas = p; marge = innerWidth <= 800 ? 20 : 40; pose(); }
     function pose() { var L = n * pas; K.forEach(function (k, i) { k.x = (((i * pas - ou + marge + pas) % L) + L) % L - pas; k.style.transform = 'translate3d(' + k.x.toFixed(2) + 'px,0,0)'; }); }
     // seules les vidéos à l'écran tournent, et la photo reste le temps que l'image arrive (certaines commencent par du noir)
     function lecture() {
@@ -38,7 +38,7 @@
     function image(t) {
       tour = 0; if (!vu || document.hidden) return;
       var dt = Math.min(.05, (t - (avant || t)) / 1000); avant = t;
-      var cible = calme || survol || tient || but !== null ? 0 : innerWidth <= 800 ? 34 : 52; vit += (cible - vit) * Math.min(1, dt * 4);
+      var cible = calme || survol || tient || but !== null ? 0 : innerWidth <= 800 ? 30 : 44; vit += (cible - vit) * Math.min(1, dt * 4);
       if (!tient) {
         if (but !== null) { var r = but - ou; ou += r * Math.min(1, dt * 7); if (Math.abs(r) < .5) { ou = but; but = null; } }
         else { ou += (vit + elan) * dt; elan *= Math.exp(-dt * 3.2); if (Math.abs(elan) < 4) elan = 0; }
